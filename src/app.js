@@ -23,7 +23,7 @@ const INTRO_MECHANIC_BY_LEVEL = {
   '2-1': 'ratchet',
   '3-1': 'vertex',
   '4-1': 'link',
-  '4-2': 'link',
+  '4-3': 'link',
 };
 
 export class VernierApp {
@@ -35,7 +35,7 @@ export class VernierApp {
     this.audio = new HorologyAudio();
 
     // Persistence (safe for sandboxed iframes)
-    this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n }, _meta?: { maxReachedIdx } }
+    this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n } }
     this.currentIdx = this._getInitialLevelIndex();
 
     // Runtime play state
@@ -50,7 +50,7 @@ export class VernierApp {
     this.selectedPivot = null;
     this.selectionSource = null; // 'pointer' | 'touch' | 'keyboard' | 'hint' | null
     this.lastPointerPos = null;
-    this.previewDir = 1; // +1 CW, -1 CCW
+    this.previewDir = null; // null | +1 (CW) | -1 (CCW) — isolated to focused control
     this.hintMove = null;
     this.statusToast = '';
     this.toastTimer = null;
@@ -103,22 +103,16 @@ export class VernierApp {
     }
   }
 
-  _getMaxReachedIdx() {
-    let maxIdx = this.progress._meta?.maxReachedIdx ?? 0;
+  /**
+   * Highest level index legitimately reached through sequential completion
+   * (first unsolved plate in campaign order). Jumping ahead via the open Atlas
+   * does NOT advance this frontier.
+   */
+  _getSequentialFrontierIdx() {
     for (let i = 0; i < LEVELS.length; i++) {
-      if (this.progress[LEVELS[i].id]?.solved && i > maxIdx) {
-        maxIdx = i;
-      }
+      if (!this.progress[LEVELS[i].id]?.solved) return i;
     }
-    return Math.max(maxIdx, this.currentIdx);
-  }
-
-  _recordReached(idx) {
-    const prev = this.progress._meta?.maxReachedIdx ?? 0;
-    if (idx > prev) {
-      this.progress._meta = { ...(this.progress._meta || {}), maxReachedIdx: idx };
-      this._saveProgress();
-    }
+    return LEVELS.length - 1;
   }
 
   _getInitialLevelIndex() {
@@ -171,7 +165,18 @@ export class VernierApp {
 
     q('#btn-undo').addEventListener('click', () => this.undo());
     q('#btn-reset').addEventListener('click', () => this.resetLevel());
-    q('#btn-hint').addEventListener('click', () => this.requestHint());
+    const hintBtn = q('#btn-hint');
+    const hintWrap = q('.hint-wrap');
+    hintBtn.addEventListener('click', () => {
+      if (hintWrap) hintWrap.classList.add('popover-suppressed');
+      hintBtn.blur();
+      this.requestHint();
+    });
+    if (hintWrap) {
+      hintWrap.addEventListener('pointerleave', () => {
+        hintWrap.classList.remove('popover-suppressed');
+      });
+    }
     q('#btn-prev').addEventListener('click', () => {
       if (this.currentIdx > 0) this._loadLevel(this.currentIdx - 1);
     });
@@ -203,6 +208,7 @@ export class VernierApp {
     if (this.solved || !this.levelCtx || !this.state) {
       this.hoveredPivot = null;
       this.selectedPivot = null;
+      this.previewDir = null;
       this.canvas.style.cursor = 'default';
       return;
     }
@@ -211,6 +217,7 @@ export class VernierApp {
     const hit = this.renderer.hitTest(this.levelCtx, this.state, x, y, active);
 
     if (hit && hit.type === 'wing') {
+      // Hovering a specific CW/CCW control isolates ONLY that direction's sweep preview
       this.hoveredPivot = hit.pivotIdx;
       this.previewDir = hit.turnDir;
       this.selectionSource = 'pointer';
@@ -227,22 +234,22 @@ export class VernierApp {
       if (engaged) {
         this.introKind = null;
         this.canvas.style.cursor = 'pointer';
+        // One-way ratchets only have a single legal direction; bidirectional pins wait for wing hover
         if (pv.dir === 'cw') this.previewDir = 1;
         else if (pv.dir === 'ccw') this.previewDir = -1;
-        else {
-          const [px] = this.renderer.gridToScreen(pv.px, pv.py);
-          this.previewDir = x < px - 4 ? -1 : 1;
-        }
+        else this.previewDir = null;
       } else {
         this.selectedPivot = null;
+        this.previewDir = null;
         this.canvas.style.cursor = 'default';
       }
     } else {
       // Cursor left the tile & all of its controls -> dismiss controls immediately!
       this.hoveredPivot = null;
-      if (this.selectionSource !== 'keyboard') {
+      if (this.selectionSource !== 'keyboard' && this.selectionSource !== 'hint') {
         this.selectedPivot = null;
         this.selectionSource = null;
+        this.previewDir = null;
       }
       this.canvas.style.cursor = 'default';
     }
@@ -266,9 +273,10 @@ export class VernierApp {
       if (ev.pointerType === 'touch') return;
       this.lastPointerPos = null;
       this.hoveredPivot = null;
-      if (this.selectionSource !== 'keyboard') {
+      if (this.selectionSource !== 'keyboard' && this.selectionSource !== 'hint') {
         this.selectedPivot = null;
         this.selectionSource = null;
+        this.previewDir = null;
       }
       this.canvas.style.cursor = 'default';
     });
@@ -306,6 +314,7 @@ export class VernierApp {
         this.selectedPivot = null;
         this.hoveredPivot = null;
         this.selectionSource = null;
+        this.previewDir = null;
         return;
       }
 
@@ -313,6 +322,7 @@ export class VernierApp {
 
       if (hit.type === 'wing') {
         this.selectedPivot = hit.pivotIdx;
+        this.previewDir = hit.turnDir;
         this.selectionSource = isTouch ? 'touch' : 'pointer';
         this._attemptTurn(hit.pivotIdx, hit.turnDir);
         return;
@@ -324,6 +334,7 @@ export class VernierApp {
       if (!engaged) {
         this.selectedPivot = null;
         this.selectionSource = null;
+        this.previewDir = null;
         this._showToast('No arm on that pin.');
         return;
       }
@@ -336,14 +347,14 @@ export class VernierApp {
       } else if (pv.dir === 'ccw') {
         this.selectedPivot = hit.pivotIdx;
         this._attemptTurn(hit.pivotIdx, -1);
-      } else if (isTouch && this.selectedPivot !== hit.pivotIdx) {
-        // First tap on touch opens the ↺ / ↻ wing handles clearly
+      } else if (isTouch) {
+        // Tap on touch opens the ↺ / ↻ wing handles clearly without guessing a direction
         this.selectedPivot = hit.pivotIdx;
-        this.previewDir = 1;
+        this.previewDir = null;
       } else {
-        // Desktop click on bidirectional pin: uses side-bias / CW default
+        // Desktop click on bidirectional pin center pins the ↺ / ↻ wing controls cleanly
         this.selectedPivot = hit.pivotIdx;
-        this._attemptTurn(hit.pivotIdx, this.previewDir || 1);
+        this.previewDir = null;
       }
     });
   }
@@ -420,15 +431,16 @@ export class VernierApp {
     const cur = this.selectedPivot ?? this.hoveredPivot;
     const pos = engaged.indexOf(cur);
     const next = engaged[(pos + delta + engaged.length) % engaged.length];
+    const pv = this.levelCtx.pivots[next];
     this.selectedPivot = next;
     this.hoveredPivot = null;
     this.selectionSource = 'keyboard';
+    this.previewDir = pv.dir === 'cw' ? 1 : pv.dir === 'ccw' ? -1 : null;
     this.introKind = null;
   }
 
   _loadLevel(index) {
     this.currentIdx = Math.max(0, Math.min(LEVELS.length - 1, index));
-    this._recordReached(this.currentIdx);
     const def = LEVELS[this.currentIdx];
     this.levelCtx = createLevelContext(def);
     this.state = cloneState(this.levelCtx.initialState);
@@ -439,12 +451,16 @@ export class VernierApp {
     this.hoveredPivot = null;
     this.selectedPivot = null;
     this.selectionSource = null;
-    this.previewDir = 1;
+    this.previewDir = null;
     this.hintMove = null;
     this.solveCelebration = 0;
     this.introKind = INTRO_MECHANIC_BY_LEVEL[def.id] || null;
     this.introStartTime = performance.now();
     this._clearToast();
+    const hintWrap = this.root.querySelector('.hint-wrap');
+    if (hintWrap) hintWrap.classList.remove('popover-suppressed');
+    const hintBtn = this.root.querySelector('#btn-hint');
+    if (hintBtn && document.activeElement === hintBtn) hintBtn.blur();
     this._closeModals();
     this._resizeCanvas();
     this._updateHUD();
@@ -547,15 +563,17 @@ export class VernierApp {
 
   resetLevel() {
     if (this.anim) return;
-    if (this.moves === 0 && !this.solved) return;
+    const hadHintOrToast = Boolean(this.hintMove || this.statusToast);
+    if (this.moves === 0 && !this.solved && !hadHintOrToast) return;
     this.state = cloneState(this.levelCtx.initialState);
     this.history = [];
     this.moves = 0;
     this.solved = false;
     this.solveCelebration = 0;
     this.hintMove = null;
+    this.previewDir = null;
     this._clearToast();
-    this.audio.playUndo();
+    if (hadHintOrToast || this.moves > 0) this.audio.playUndo();
     if (this.lastPointerPos) {
       this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
     } else if (this.selectionSource !== 'keyboard') {
@@ -590,6 +608,7 @@ export class VernierApp {
           : 'pin';
       const dirLabel = next.turnDir === 1 ? 'clockwise (↻)' : 'counter-clockwise (↺)';
       this._showToast(`Hint: Turn the highlighted ${kindLabel} ${dirLabel}.`, 5200);
+      this._updateHUD();
     } else if (!res.solvable) {
       this._showToast('Dead end — press Undo (Z) or Reset (R).', 4200);
     }
@@ -613,6 +632,7 @@ export class VernierApp {
     const el = this.root.querySelector('#status-toast');
     if (el) {
       el.classList.remove('visible');
+      el.textContent = '';
     }
   }
 
@@ -622,13 +642,14 @@ export class VernierApp {
     this.hoveredPivot = null;
     this.selectedPivot = null;
     this.selectionSource = null;
+    this.previewDir = null;
     this.hintMove = null;
+    this._clearToast();
 
     const id = this.levelCtx.id;
     const prev = this.progress[id];
     const bestMoves = prev ? Math.min(prev.bestMoves, this.moves) : this.moves;
     this.progress[id] = { solved: true, bestMoves };
-    this._recordReached(Math.min(LEVELS.length - 1, this.currentIdx + 1));
     this._saveProgress();
     this._updateHUD();
   }
@@ -657,6 +678,7 @@ export class VernierApp {
               this.hoveredPivot = null;
               this.selectedPivot = null;
               this.selectionSource = null;
+              this.previewDir = null;
             }
             this._updateHUD();
           }
@@ -672,6 +694,7 @@ export class VernierApp {
             this.hoveredPivot = null;
             this.selectedPivot = null;
             this.selectionSource = null;
+            this.previewDir = null;
           }
         }
       }
@@ -744,7 +767,7 @@ export class VernierApp {
 
     // Action button states
     q('#btn-undo').disabled = this.history.length === 0;
-    q('#btn-reset').disabled = this.moves === 0 && !this.solved;
+    q('#btn-reset').disabled = this.moves === 0 && !this.solved && !this.hintMove;
     q('#btn-hint').disabled = this.solved;
     q('#btn-prev').disabled = this.currentIdx === 0;
     q('#btn-next').disabled = this.currentIdx === LEVELS.length - 1;
@@ -754,14 +777,16 @@ export class VernierApp {
     if (this.solved) {
       const exact = this.moves <= this.levelCtx.par;
       const isFinal = this.currentIdx === LEVELS.length - 1;
+      const hasSlate = this.levelCtx.piecesMeta.some((m) => !m.target);
       q('#solve-kicker').textContent = isFinal
         ? 'GRAND COMPLICATION COMPLETE'
         : exact
         ? 'EXACT DETENT'
         : 'MECHANISM ALIGNED';
+      const slateSuffix = hasSlate ? ' All recesses seated — slate can rest anywhere.' : '';
       q('#solve-detail').textContent = exact
-        ? `Solved in exact optimal ${this.moves} turn${this.moves === 1 ? '' : 's'}.`
-        : `Solved in ${this.moves} turns · Best ${rec.bestMoves} · Optimal ${this.levelCtx.par}.`;
+        ? `Solved in exact optimal ${this.moves} turn${this.moves === 1 ? '' : 's'}.${slateSuffix}`
+        : `Solved in ${this.moves} turns · Best ${rec.bestMoves} · Optimal ${this.levelCtx.par}.${slateSuffix}`;
       q('#btn-solve-next').textContent = isFinal ? 'View Atlas' : 'Next Plate →';
       plaque.classList.add('visible');
     } else {
@@ -773,10 +798,16 @@ export class VernierApp {
     this._closeModals();
     if (which === 'atlas') {
       this._renderAtlas();
-      this.root.querySelector('#modal-atlas').classList.add('open');
+      const modal = this.root.querySelector('#modal-atlas');
+      modal.classList.add('open');
+      const body = this.root.querySelector('#atlas-body');
+      if (body) body.scrollTop = 0;
     } else if (which === 'guide') {
       this._renderGuide();
-      this.root.querySelector('#modal-guide').classList.add('open');
+      const modal = this.root.querySelector('#modal-guide');
+      modal.classList.add('open');
+      const body = this.root.querySelector('#guide-body');
+      if (body) body.scrollTop = 0;
     }
   }
 
@@ -784,8 +815,14 @@ export class VernierApp {
     this.root.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
   }
 
+  /**
+   * Progress-based mechanism unlocking for the Field Guide.
+   * The Atlas remains fully open for browsing/jumping, while Guide entries unlock ONLY
+   * once reached sequentially via prior completions (0..frontier) OR by solving a plate
+   * that uses that mechanism — never merely by peeking ahead in Atlas.
+   */
   _getEncounteredMechanics() {
-    const maxIdx = this._getMaxReachedIdx();
+    const frontierIdx = this._getSequentialFrontierIdx();
     const seen = {
       arbor: true,
       jewel: false,
@@ -798,7 +835,7 @@ export class VernierApp {
 
     const inspectLevel = (lvl) => {
       if (lvl.pieces.some((p) => p.jewelIndex != null)) seen.jewel = true;
-      if (lvl.pieces.some((p) => p.color === 'slate')) seen.slate = true;
+      if (lvl.pieces.some((p) => p.color === 'slate' || !p.target)) seen.slate = true;
       if (lvl.pivots.some((p) => p.dir && p.dir !== 'both')) seen.ratchet = true;
       if (lvl.pivots.some((p) => p.kind === 'vertex')) seen.crown = true;
       const groups = new Map();
@@ -816,7 +853,7 @@ export class VernierApp {
       }
     };
 
-    for (let i = 0; i <= maxIdx && i < LEVELS.length; i++) {
+    for (let i = 0; i <= frontierIdx && i < LEVELS.length; i++) {
       inspectLevel(LEVELS[i]);
     }
     for (const lvl of LEVELS) {
@@ -832,8 +869,8 @@ export class VernierApp {
     const entries = [
       {
         unlocked: true,
-        title: 'Brass Pin',
-        desc: 'Turns resting arm 90° along a clear circular arc.',
+        title: 'Brass Pin & Recess',
+        desc: 'Turns resting enamel arms 90° along a clear circular arc into carved brass cavities.',
         svg: `<svg width="26" height="26" viewBox="0 0 28 28">
           <circle cx="14" cy="14" r="9" fill="#C59E52" stroke="#7D5E26" stroke-width="1.6"/>
           <line x1="9" y1="14" x2="19" y2="14" stroke="#7D5E26" stroke-width="2" stroke-linecap="round"/>
@@ -841,17 +878,17 @@ export class VernierApp {
       },
       {
         unlocked: seen.jewel,
-        title: 'Keystone Star',
-        desc: 'Align the gold star onto its matching socket.',
+        title: 'Keystone Star Socket',
+        desc: 'Seat the gold 8-point star jewel directly over its beaded circular star well.',
         svg: `<svg width="26" height="26" viewBox="0 0 28 28">
-          <circle cx="14" cy="14" r="8.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
-          <polygon points="14,7.5 15.6,12.2 20.5,14 15.6,15.8 14,20.5 12.4,15.8 7.5,14 12.4,12.2" fill="#FFE8A3"/>
+          <circle cx="14" cy="14" r="9.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
+          <polygon points="14,7 15.7,12 21,14 15.7,16 14,21 12.3,16 7,14 12.3,12" fill="#FFE8A3"/>
         </svg>`,
       },
       {
         unlocked: seen.ratchet,
         title: 'Ratchet (↻ / ↺)',
-        desc: 'Turns in its engraved direction only.',
+        desc: 'Serrated escapement pin — turns in its engraved direction only.',
         svg: `<svg width="26" height="26" viewBox="0 0 28 28">
           <circle cx="14" cy="14" r="10" fill="#B8643E" stroke="#6E351B" stroke-width="1.6"/>
           <path d="M11.6 18.8 A5.4 5.4 0 1 1 18.8 11.7" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
@@ -860,17 +897,18 @@ export class VernierApp {
       },
       {
         unlocked: seen.slate,
-        title: 'Slate Arm',
-        desc: 'No target — counterweight or obstacle.',
+        title: 'Slate Counterweight',
+        desc: 'Heavy matte chamfered bar with no recess — swing aside and leave anywhere.',
         svg: `<svg width="26" height="26" viewBox="0 0 28 28">
-          <rect x="6" y="6" width="16" height="16" rx="4" fill="#5B616C" stroke="#B7BDC8" stroke-width="1.6"/>
-          <path d="M11 11 L17 17 M17 11 L11 17" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+          <polygon points="9,5 19,5 23,9 23,19 19,23 9,23 5,19 5,9" fill="#4E535C" stroke="#2A2D34" stroke-width="1.8"/>
+          <polygon points="11.5,12 16.5,12 18,18.5 10,18.5" fill="rgba(220,226,236,0.35)" stroke="rgba(220,226,236,0.8)" stroke-width="1.3"/>
+          <circle cx="14" cy="9.7" r="1.7" fill="none" stroke="rgba(220,226,236,0.8)" stroke-width="1.3"/>
         </svg>`,
       },
       {
         unlocked: seen.crown,
         title: 'Vertex Crown',
-        desc: 'Rotates all touching arms together around a corner.',
+        desc: 'Corner gear that flips checkerboard parity and turns all touching arms together.',
         svg: `<svg width="26" height="26" viewBox="0 0 28 28">
           <line x1="6" y1="6" x2="22" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="22" y1="6" x2="6" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
@@ -882,8 +920,8 @@ export class VernierApp {
         unlocked: seen.linkSame || seen.linkCross,
         title: seen.linkCross ? 'Linked Pins (= / ×)' : 'Parallel Link (=)',
         desc: seen.linkCross
-          ? 'Turn pairs in unison (=) or opposite (×). Straddling jams.'
-          : 'Turns linked pins in unison (=). Straddling jams.',
+          ? 'Turn pairs in unison (=) or opposite (×) for mid-air passes. Straddling jams.'
+          : 'Turns linked pins in unison (=). One arm straddling both pins jams the pair.',
         svg: seen.linkCross
           ? `<svg width="26" height="26" viewBox="0 0 28 28">
               <line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
@@ -907,7 +945,7 @@ export class VernierApp {
     if (subEl) {
       subEl.textContent =
         remainingCount > 0
-          ? `${unlockedItems.length} of ${entries.length} mechanisms encountered`
+          ? `${unlockedItems.length} of ${entries.length} mechanisms unlocked by progress`
           : 'All mechanisms unlocked';
     }
 
@@ -926,16 +964,16 @@ export class VernierApp {
 
     const lockedHtml =
       remainingCount > 0
-        ? `<div class="guide-locked">${remainingCount} further mechanism${remainingCount === 1 ? '' : 's'} unlock${remainingCount === 1 ? 's' : ''} as you advance.</div>`
+        ? `<div class="guide-locked">${remainingCount} further mechanism${remainingCount === 1 ? '' : 's'} unlock${remainingCount === 1 ? 's' : ''} as you solve earlier plates.</div>`
         : '';
 
     body.innerHTML = `
       <div class="guide-list${unlockedItems.length === 1 ? ' single' : ''}">${cardsHtml}</div>
       ${lockedHtml}
       <div class="guide-footnote">
-        <strong>Controls:</strong> Click ↺ / ↻ wings (or right-click ↺) · <strong>Tab + Q / E</strong> keyboard · <strong>Z</strong> Undo · <strong>R</strong> Reset · Hover <strong>Hint</strong> for a free note, or press <strong>H</strong> for the exact next turn.
+        <strong>Controls:</strong> Hover pin to reveal ↺ / ↻ wings, hover a wing to preview its swept footprint, click to turn (right-click ↺) · <strong>Tab + Q / E</strong> keyboard · <strong>Z</strong> Undo · <strong>R</strong> Reset · Hover <strong>Hint</strong> for a free note, or press <strong>H</strong> for the exact next turn.
         <div class="guide-footnote-sep"></div>
-        <strong>Credits:</strong> Designed &amp; built by <strong>Antigravity</strong> (Google DeepMind) · Playtesting, UX critique &amp; pacing feedback by <strong>koktszfung</strong>.
+        <strong>System &amp; Credits:</strong> Building on the rotating-polyomino puzzle tradition (such as <em>Flipart</em>), <strong>VERNIER</strong> combines fixed board pins, continuous arc-sweep collision, exact star-jewel recesses, one-way ratchets, parity-flipping Vertex Crowns, coupled linkages with straddle jams, and targetless slate counterweights. Engineered by <strong>Antigravity</strong> (Google DeepMind) · Playtesting, UX critique &amp; pacing feedback by <strong>koktszfung</strong>.
       </div>
     `;
   }

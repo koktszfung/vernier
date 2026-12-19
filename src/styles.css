@@ -438,9 +438,10 @@ html, body {
 
 .hint-popover {
   position: absolute;
-  bottom: calc(100% + 9px);
+  top: calc(100% + 10px);
+  bottom: auto;
   right: 0;
-  width: 252px;
+  width: 248px;
   padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid var(--border-strong);
@@ -449,26 +450,50 @@ html, body {
   box-shadow: var(--shadow-soft);
   pointer-events: none;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(-4px);
   transition: opacity 0.16s ease, transform 0.16s ease;
-  z-index: 20;
+  z-index: 25;
   text-align: left;
 }
 
 .hint-popover::after {
   content: "";
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   right: 26px;
   border-width: 6px;
   border-style: solid;
-  border-color: var(--border-strong) transparent transparent transparent;
+  border-color: transparent transparent var(--border-strong) transparent;
 }
 
-.hint-wrap:hover .hint-popover:not(.hidden),
-.hint-wrap:focus-within .hint-popover:not(.hidden) {
+.hint-wrap:not(.popover-suppressed):hover .hint-popover:not(.hidden),
+.hint-wrap:not(.popover-suppressed) #btn-hint:focus-visible + .hint-popover:not(.hidden) {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (min-width: 900px) {
+  .hint-popover {
+    left: calc(100% + 12px);
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translate(4px, -50%);
+  }
+
+  .hint-popover::after {
+    right: 100%;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    border-color: transparent var(--border-strong) transparent transparent;
+  }
+
+  .hint-wrap:not(.popover-suppressed):hover .hint-popover:not(.hidden),
+  .hint-wrap:not(.popover-suppressed) #btn-hint:focus-visible + .hint-popover:not(.hidden) {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }
 
 .hint-popover-kicker {
@@ -549,6 +574,10 @@ html, body {
 }
 
 .modal-head {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: var(--surface-elev);
   padding: 15px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -573,7 +602,10 @@ html, body {
 }
 
 .modal-body {
-  padding: 16px 18px 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 18px 24px;
+  scroll-padding-top: 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -581,6 +613,10 @@ html, body {
 }
 
 /* Atlas Chapters */
+.atlas-chapter {
+  flex-shrink: 0;
+}
+
 .atlas-chapter-head {
   margin-bottom: 8px;
 }
@@ -610,6 +646,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  padding-top: 2px;
 }
 
 .atlas-tile {

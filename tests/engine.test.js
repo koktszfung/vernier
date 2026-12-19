@@ -6,6 +6,8 @@ import {
   rotateCell90,
   isSolved,
   solveBFS,
+  getLegalMoves,
+  getAllPlayerActions,
 } from '../src/engine.js';
 
 test('Cell pin 90° CW and CCW exact rotation math', () => {
@@ -248,9 +250,63 @@ test('Full 30-level VERNIER campaign solves in exact declared par via step-by-st
   }
 });
 
-test('Wing handles stay strictly within cell tile bounds and clear of neighboring pivots across all 30 levels', async () => {
+test('getAllPlayerActions preserves distinct linked controls while getLegalMoves deduplicates transitions', () => {
+  const ctx = createLevelContext({
+    id: 'test-actions',
+    rows: 5,
+    cols: 5,
+    walls: [],
+    pivots: [
+      { kind: 'cell', r: 2, c: 1, linkGroup: 1, linkSign: 1 },
+      { kind: 'cell', r: 2, c: 3, linkGroup: 1, linkSign: 1 },
+    ],
+    pieces: [
+      { color: 'vermilion', cells: [[2, 1], [1, 1]], target: { cells: [[2, 1], [2, 2]] } },
+      { color: 'cobalt', cells: [[2, 3], [1, 3]], target: { cells: [[2, 3], [2, 4]] } },
+    ],
+  });
+  const moves = getLegalMoves(ctx, ctx.initialState);
+  const actions = getAllPlayerActions(ctx, ctx.initialState);
+  // Both CW and CCW are legal on both linked pins: 2 deduplicated transitions, 4 distinct player controls
+  assert.equal(moves.length, 2);
+  assert.equal(actions.length, 4);
+});
+
+test('Renderer PIECE_GEOM stays strictly synchronized with audit DEFAULT_VISUAL_GEOM', async () => {
+  const { PIECE_GEOM } = await import('../src/renderer.js');
+  const { DEFAULT_VISUAL_GEOM } = await import('../tools/audit.js');
+  assert.deepEqual(PIECE_GEOM.enamel, DEFAULT_VISUAL_GEOM.enamel);
+  assert.deepEqual(PIECE_GEOM.slate, DEFAULT_VISUAL_GEOM.slate);
+  assert.equal(PIECE_GEOM.wallRad, DEFAULT_VISUAL_GEOM.wallRad);
+});
+
+test('Visual-clearance audit confirms zero rendered-polygon overlaps across all 30 levels', async () => {
+  const { LEVELS } = await import('../src/levels.js');
+  const { auditVisualClearance, DEFAULT_VISUAL_GEOM } = await import('../tools/audit.js');
+
+  for (const lvl of LEVELS) {
+    const vc = auditVisualClearance(lvl, DEFAULT_VISUAL_GEOM);
+    assert.equal(vc.hasOverlap, false, `${lvl.id} has visual overlap: ${JSON.stringify(vc)}`);
+    assert.ok(
+      vc.minClearance > 0.03,
+      `${lvl.id} tightest clearance (${vc.minClearance.toFixed(4)}) must exceed 0.03 cells`
+    );
+  }
+
+  // Specifically verify 3-4 The Hitchhiker opening CW clearance (was -0.0698 overlap in legacy geometry)
+  const lvl34 = LEVELS.find((l) => l.id === '3-4');
+  assert.ok(lvl34);
+  const vc34 = auditVisualClearance(lvl34, DEFAULT_VISUAL_GEOM);
+  assert.ok(
+    vc34.minClearance >= 0.25,
+    `3-4 clearance (${vc34.minClearance.toFixed(4)}) must be visibly wide (>= 0.25 cells)`
+  );
+});
+
+test('Wing handles stay strictly within cell bounds, avoid neighbors, and hit-test cleanly across all 30 levels', async () => {
   const { LEVELS } = await import('../src/levels.js');
   const { VernierRenderer } = await import('../src/renderer.js');
+  const { isPivotEngaged } = await import('../src/engine.js');
 
   const fakeCanvas = {
     width: 0,
@@ -267,20 +323,31 @@ test('Wing handles stay strictly within cell tile bounds and clear of neighborin
     const cs = renderer.layout.cellSize;
 
     for (const p of ctx.pivots) {
-      if (p.dir !== 'both') continue;
-      const wings = renderer.getWingCenters(p, ctx);
       const [cx, cy] = renderer.gridToScreen(p.px, p.py);
+      // Pivot center must always hit itself when no other pivot is active
+      const selfHit = renderer.hitTest(ctx, ctx.initialState, cx, cy, null);
+      assert.deepEqual(selfHit, { type: 'pivot', pivotIdx: p.index }, `${lvl.id} pivot #${p.index} center hit`);
+
+      if (p.dir !== 'both') continue;
+      const wings = renderer.getWingCenters(p, ctx, ctx.initialState);
+
+      // CCW and CW wings must never overlap each other
+      const wingSep = Math.hypot(wings.cw.x - wings.ccw.x, wings.cw.y - wings.ccw.y);
+      assert.ok(
+        wingSep >= wings.cw.r + wings.ccw.r + 1.5,
+        `${lvl.id} pivot #${p.index} CCW/CW wings overlap (sep=${wingSep.toFixed(1)})`
+      );
 
       if (p.kind === 'cell') {
-        // Wing buttons must never spill outside their own tile (±0.5 * cellSize)
+        // Wing buttons must stay compactly inside their own tile (±0.46 * cellSize)
         for (const w of [wings.ccw, wings.cw]) {
           assert.ok(
-            Math.abs(w.x - cx) + w.r <= cs * 0.505,
-            `${lvl.id} cell pivot #${p.index} wing X spills past tile boundary`
+            Math.abs(w.x - cx) + w.r <= cs * 0.465,
+            `${lvl.id} cell pivot #${p.index} wing X spills past inner tile zone`
           );
           assert.ok(
-            Math.abs(w.y - cy) + w.r <= cs * 0.505,
-            `${lvl.id} cell pivot #${p.index} wing Y spills past tile boundary`
+            Math.abs(w.y - cy) + w.r <= cs * 0.465,
+            `${lvl.id} cell pivot #${p.index} wing Y spills past inner tile zone`
           );
         }
       }
@@ -297,11 +364,27 @@ test('Wing handles stay strictly within cell tile bounds and clear of neighborin
           );
         }
       }
+
+      // Engaged bidirectional pivots must cleanly hit both wing centers when active
+      if (isPivotEngaged(ctx, ctx.initialState, p.index)) {
+        const hitCCW = renderer.hitTest(ctx, ctx.initialState, wings.ccw.x, wings.ccw.y, p.index);
+        const hitCW = renderer.hitTest(ctx, ctx.initialState, wings.cw.x, wings.cw.y, p.index);
+        assert.deepEqual(
+          hitCCW,
+          { type: 'wing', pivotIdx: p.index, turnDir: -1 },
+          `${lvl.id} pivot #${p.index} CCW wing hitTest mismatch`
+        );
+        assert.deepEqual(
+          hitCW,
+          { type: 'wing', pivotIdx: p.index, turnDir: 1 },
+          `${lvl.id} pivot #${p.index} CW wing hitTest mismatch`
+        );
+      }
     }
   }
 });
 
-test('Information-theoretic difficulty analyzer computes consistent metrics', async () => {
+test('Difficulty analyzer flags graph truncation explicitly and computes consistent heuristic metrics', async () => {
   const { LEVELS } = await import('../src/levels.js');
   const { analyzeDifficulty } = await import('../tools/audit.js');
 
@@ -310,7 +393,31 @@ test('Information-theoretic difficulty analyzer computes consistent metrics', as
   assert.ok(first && finale);
   assert.equal(first.par, LEVELS[0].par);
   assert.equal(finale.par, LEVELS[LEVELS.length - 1].par);
-  assert.ok(finale.dScore > first.dScore * 5, 'Grand finale must score significantly harder than 1-1');
-  assert.ok(finale.nbSurprisal > first.nbSurprisal, 'Finale must have higher decision surprisal than 1-1');
+  assert.equal(first.truncated, false);
+  assert.equal(finale.truncated, false);
+  assert.equal(finale.hitTimeExact, true);
+  assert.ok(finale.hIndex > first.hIndex * 5, 'Grand finale must score significantly harder than 1-1');
+  assert.ok(finale.actionSurprisal > first.actionSurprisal, 'Finale must have higher action surprisal than 1-1');
+  assert.ok(finale.blindMin <= finale.blindExp && finale.blindExp <= finale.blindMax, 'Blind horizon ordering invariant');
+
+  // Artificially tiny cap must flag truncated=true and populate partialMetrics
+  const truncated = analyzeDifficulty(LEVELS[LEVELS.length - 1], 25);
+  assert.equal(truncated.truncated, true);
+  assert.ok(truncated.partialMetrics.length > 0, 'Truncated analysis must mark affected metrics as partial');
 });
+
+test('Full campaign audit passes with zero pacing, novelty, or level-quality warnings', async () => {
+  const { LEVELS } = await import('../src/levels.js');
+  const { auditCampaign } = await import('../tools/audit.js');
+
+  const camp = auditCampaign(LEVELS);
+  assert.equal(camp.allSolvable, true, 'All 30 levels must be solvable');
+  assert.equal(camp.noveltyWarnings.length, 0, `Novelty warnings: ${camp.noveltyWarnings.join('; ')}`);
+  assert.equal(camp.pacingWarnings.length, 0, `Pacing warnings: ${camp.pacingWarnings.join('; ')}`);
+  for (const r of camp.reports) {
+    assert.equal(r.difficulty?.truncated, false, `Level ${r.id} graph must not be truncated`);
+    assert.equal(r.warnings.length, 0, `Level ${r.id} warnings: ${r.warnings.join('; ')}`);
+  }
+});
+
 

@@ -523,6 +523,34 @@ export function getLegalMoves(ctx, state) {
 }
 
 /**
+ * List ALL legal player-facing (pivotIdx, turnDir) controls from `state`
+ * WITHOUT deduplicating linked sibling pins or actions that reach identical states.
+ * Used by the difficulty auditor to measure player-facing action branching and misclick risk.
+ */
+export function getAllPlayerActions(ctx, state) {
+  const actions = [];
+  for (let i = 0; i < ctx.pivots.length; i++) {
+    const p = ctx.pivots[i];
+    const dirs = p.dir === 'cw' ? [1] : p.dir === 'ccw' ? [-1] : [1, -1];
+    for (const d of dirs) {
+      const res = evaluateMove(ctx, state, i, d);
+      if (res.ok) {
+        let movingCount = 0;
+        for (const rot of res.rotations) movingCount += rot.pieceIndices.length;
+        actions.push({
+          pivotIdx: i,
+          turnDir: d,
+          nextState: res.nextState,
+          movingCount,
+          rotations: res.rotations,
+        });
+      }
+    }
+  }
+  return actions;
+}
+
+/**
  * Exact Breadth-First Search Solver.
  * Guarantees shortest optimal solution (minimum number of turns).
  *

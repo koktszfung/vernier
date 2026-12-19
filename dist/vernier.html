@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERNIER — Horological Pivot-Linkage Puzzle</title>
-  <meta name="description" content="An original deterministic pivot-linkage puzzle game of circular sweeps, one-way ratchets, parity-crossing crowns, and synchronized escapements." />
+  <meta name="description" content="A deterministic horological pivot-linkage puzzle game combining fixed board pins, swept-arc collision, star-jewel recesses, one-way ratchets, parity-crossing crowns, coupled linkages, and slate counterweights." />
   <meta name="author" content="Antigravity (Google DeepMind), playtesting &amp; feedback by koktszfung" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%232B2118' stroke='%23C8A45D' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23E8CC88'/%3E%3C/svg%3E" />
-  <style>*,*::before,*::after{box-sizing:border-box;}html,body{margin:0;padding:0;min-height:100%;}.vernier-app{--bg:#E8E1D3;--bg-subtle:#DFD6C5;--surface:#F5EFE4;--surface-elev:#FAF6EE;--border:rgba(74,57,40,0.18);--border-strong:rgba(150,114,52,0.48);--ink:#2B2118;--ink-muted:#675848;--brass:#A67E33;--brass-bright:#C89B42;--brass-soft:rgba(166,126,51,0.13);--vermilion:#BE422F;--cobalt:#2B5B84;--verdigris:#246E5E;--shadow-soft:0 8px 28px rgba(43,33,24,0.11);--shadow-btn:0 1px 2px rgba(43,33,24,0.09);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 22% 14%,rgba(255,251,242,0.72),transparent 56%),radial-gradient(ellipse at 82% 88%,rgba(166,126,51,0.1),transparent 52%),var(--bg);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;transition:background-color 0.25s ease,color 0.25s ease;}.vernier-app[data-theme="dark"]{--bg:#13161C;--bg-subtle:#1A1E27;--surface:#1E232D;--surface-elev:#262C38;--border:rgba(212,184,125,0.16);--border-strong:rgba(212,176,100,0.45);--ink:#F2ECE0;--ink-muted:#A19A8D;--brass:#D4AE5E;--brass-bright:#ECCB80;--brass-soft:rgba(212,174,94,0.14);--vermilion:#DD5C47;--cobalt:#4E8BBD;--verdigris:#44A38E;--shadow-soft:0 12px 34px rgba(0,0,0,0.42);--shadow-btn:0 1px 3px rgba(0,0,0,0.35);background:radial-gradient(ellipse at 20% 10%,rgba(212,174,94,0.06),transparent 52%),radial-gradient(ellipse at 85% 90%,rgba(78,139,189,0.05),transparent 48%),var(--bg);}.topbar{width:100%;max-width:820px;margin:0 auto;padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}.brand-group{display:flex;align-items:center;gap:12px;min-width:0;}.wordmark{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.28rem;font-weight:700;letter-spacing:0.22em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;}.wordmark-mark{color:var(--brass);display:inline-flex;align-items:center;}.atlas-trigger{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;white-space:nowrap;}.atlas-trigger:hover{border-color:var(--border-strong);background:var(--surface-elev);}.atlas-trigger:active{transform:translateY(1px);}.atlas-trigger .progress-tag{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.72rem;color:var(--brass);padding-left:6px;border-left:1px solid var(--border);}.icon-group{display:flex;align-items:center;gap:6px;}.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:34px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;}.icon-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.icon-btn:active:not(:disabled){transform:translateY(1px);}.bench{flex:1;width:100%;max-width:820px;margin:0 auto;padding:4px 16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}.level-header{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px;}.level-titles{min-width:0;}.level-name{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.45rem;font-weight:600;letter-spacing:0.02em;line-height:1.18;color:var(--ink);}.turn-readout{display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;white-space:nowrap;flex-shrink:0;}.turn-solved-metrics{display:none;align-items:center;gap:10px;}.turn-solved-metrics.revealed{display:flex;}.turn-metric{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;}.turn-metric-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);}.turn-metric-val{font-size:0.92rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}.turn-divider{width:1px;height:22px;background:var(--border);}.par-star{color:var(--ink-muted);opacity:0.35;font-size:0.95rem;transition:color 0.25s ease,opacity 0.25s ease,transform 0.25s ease;}.par-star.earned{color:var(--brass-bright);opacity:1;transform:scale(1.1);}.board-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;padding:4px 0;}#vernier-canvas{display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;}.status-toast{min-height:22px;font-size:0.8rem;color:var(--brass);font-weight:500;text-align:center;opacity:0;transform:translateY(-2px);transition:opacity 0.2s ease,transform 0.2s ease;padding:0 10px;}.status-toast.visible{opacity:1;transform:translateY(0);}.solve-plaque{width:100%;max-width:520px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--surface-elev);box-shadow:var(--shadow-soft);display:none;align-items:center;justify-content:space-between;gap:14px;animation:plaqueIn 0.28s cubic-bezier(0.22,1,0.36,1);}.solve-plaque.visible{display:flex;}@keyframes plaqueIn{from{opacity:0;transform:translateY(8px) scale(0.985);}to{opacity:1;transform:translateY(0) scale(1);}}.solve-kicker{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.84rem;font-weight:700;letter-spacing:0.14em;color:var(--brass);}.solve-detail{font-size:0.82rem;color:var(--ink-muted);margin-top:2px;}.solve-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}.controls-bar{width:100%;max-width:540px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}.controls-group{display:flex;align-items:center;gap:6px;}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.82rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.1s ease,opacity 0.16s ease;}.ctrl-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.ctrl-btn:active:not(:disabled){transform:translateY(1px);}.ctrl-btn:disabled{opacity:0.42;cursor:not-allowed;}.ctrl-btn.primary{background:var(--brass);border-color:var(--brass);color:#FAF6EE;}.vernier-app[data-theme="dark"] .ctrl-btn.primary{color:#17140E;}.ctrl-btn.primary:hover:not(:disabled){background:var(--brass-bright);border-color:var(--brass-bright);}.kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:var(--bg-subtle);color:var(--ink-muted);border:1px solid var(--border);}.hint-wrap{position:relative;display:inline-flex;}.hint-popover{position:absolute;bottom:calc(100% + 9px);right:0;width:252px;padding:9px 11px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-elev);color:var(--ink);box-shadow:var(--shadow-soft);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity 0.16s ease,transform 0.16s ease;z-index:20;text-align:left;}.hint-popover::after{content:"";position:absolute;top:100%;right:26px;border-width:6px;border-style:solid;border-color:var(--border-strong) transparent transparent transparent;}.hint-wrap:hover .hint-popover:not(.hidden),.hint-wrap:focus-within .hint-popover:not(.hidden){opacity:1;transform:translateY(0);}.hint-popover-kicker{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:3px;}.hint-popover-note{font-size:0.78rem;line-height:1.38;color:var(--ink);}.hint-popover-sub{margin-top:5px;padding-top:5px;border-top:1px solid var(--border);font-size:0.69rem;color:var(--ink-muted);}.controls-hint{font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:2px;opacity:0.85;}.hint-mobile{display:none;}.atelier-credit{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);text-align:center;opacity:0.72;margin-top:2px;}.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,12,0.56);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40;}.modal-backdrop.open{display:flex;}.modal-panel{width:100%;max-width:640px;max-height:86vh;background:var(--surface-elev);border:1.5px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;overflow:hidden;animation:plaqueIn 0.2s ease-out;}.modal-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;}.modal-title{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.15rem;font-weight:700;letter-spacing:0.08em;}.modal-sub{font-size:0.76rem;color:var(--brass);font-family:"SF Mono",ui-monospace,Menlo,monospace;margin-top:2px;}.modal-body{padding:16px 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;}.atlas-chapter-head{margin-bottom:8px;}.atlas-chapter-title{display:flex;align-items:baseline;gap:8px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1rem;font-weight:700;}.atlas-roman{color:var(--brass);font-size:0.86rem;letter-spacing:0.1em;}.atlas-tagline{margin:2px 0 0;font-size:0.78rem;color:var(--ink-muted);}.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.atlas-tile{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,background-color 0.15s ease;}.atlas-tile:hover{border-color:var(--border-strong);transform:translateY(-1px);}.atlas-tile.current{border-color:var(--brass-bright);box-shadow:0 0 0 1.5px var(--brass-bright) inset;}.atlas-tile.solved{border-color:rgba(39,112,96,0.45);}.atlas-tile.optimal{background:var(--brass-soft);border-color:var(--border-strong);}.atlas-tile-top{display:flex;align-items:center;justify-content:space-between;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.72rem;color:var(--ink-muted);}.atlas-tile.optimal .atlas-tile-mark{color:var(--brass-bright);font-size:0.85rem;}.atlas-tile.solved .atlas-tile-mark{color:var(--verdigris);font-weight:700;}.atlas-tile-name{font-size:0.84rem;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.atlas-tile-par{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.7rem;color:var(--ink-muted);margin-top:2px;}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.guide-list.single{grid-template-columns:1fr;}.guide-item{display:flex;gap:11px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);align-items:flex-start;}.guide-icon{flex-shrink:0;width:38px;height:38px;border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;}.guide-item h3{margin:0 0 3px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.92rem;font-weight:700;}.guide-item p{margin:0;font-size:0.78rem;line-height:1.4;color:var(--ink-muted);}.guide-locked{font-size:0.76rem;color:var(--ink-muted);padding:9px 12px;border-radius:9px;border:1px dashed var(--border);text-align:center;opacity:0.85;}.guide-footnote{font-size:0.76rem;line-height:1.48;color:var(--ink-muted);padding:10px 12px;border-radius:9px;background:var(--brass-soft);border:1px solid var(--border-strong);}.guide-footnote-sep{height:1px;background:var(--border);margin:7px 0;}@media (max-width:600px){.topbar{padding:10px 12px 6px;}.wordmark{font-size:1.05rem;letter-spacing:0.16em;}.atlas-trigger .progress-tag{display:none;}.level-header{flex-direction:column;align-items:flex-start;gap:8px;}.level-name{font-size:1.24rem;}.turn-readout{align-self:flex-start;}.controls-bar{justify-content:center;}.kbd{display:none;}.hint-desktop{display:none;}.hint-mobile{display:inline;}.solve-plaque{flex-direction:column;align-items:flex-start;}.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.guide-list{grid-template-columns:1fr;}}</style>
+  <style>*,*::before,*::after{box-sizing:border-box;}html,body{margin:0;padding:0;min-height:100%;}.vernier-app{--bg:#E8E1D3;--bg-subtle:#DFD6C5;--surface:#F5EFE4;--surface-elev:#FAF6EE;--border:rgba(74,57,40,0.18);--border-strong:rgba(150,114,52,0.48);--ink:#2B2118;--ink-muted:#675848;--brass:#A67E33;--brass-bright:#C89B42;--brass-soft:rgba(166,126,51,0.13);--vermilion:#BE422F;--cobalt:#2B5B84;--verdigris:#246E5E;--shadow-soft:0 8px 28px rgba(43,33,24,0.11);--shadow-btn:0 1px 2px rgba(43,33,24,0.09);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 22% 14%,rgba(255,251,242,0.72),transparent 56%),radial-gradient(ellipse at 82% 88%,rgba(166,126,51,0.1),transparent 52%),var(--bg);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;transition:background-color 0.25s ease,color 0.25s ease;}.vernier-app[data-theme="dark"]{--bg:#13161C;--bg-subtle:#1A1E27;--surface:#1E232D;--surface-elev:#262C38;--border:rgba(212,184,125,0.16);--border-strong:rgba(212,176,100,0.45);--ink:#F2ECE0;--ink-muted:#A19A8D;--brass:#D4AE5E;--brass-bright:#ECCB80;--brass-soft:rgba(212,174,94,0.14);--vermilion:#DD5C47;--cobalt:#4E8BBD;--verdigris:#44A38E;--shadow-soft:0 12px 34px rgba(0,0,0,0.42);--shadow-btn:0 1px 3px rgba(0,0,0,0.35);background:radial-gradient(ellipse at 20% 10%,rgba(212,174,94,0.06),transparent 52%),radial-gradient(ellipse at 85% 90%,rgba(78,139,189,0.05),transparent 48%),var(--bg);}.topbar{width:100%;max-width:820px;margin:0 auto;padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}.brand-group{display:flex;align-items:center;gap:12px;min-width:0;}.wordmark{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.28rem;font-weight:700;letter-spacing:0.22em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;}.wordmark-mark{color:var(--brass);display:inline-flex;align-items:center;}.atlas-trigger{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;white-space:nowrap;}.atlas-trigger:hover{border-color:var(--border-strong);background:var(--surface-elev);}.atlas-trigger:active{transform:translateY(1px);}.atlas-trigger .progress-tag{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.72rem;color:var(--brass);padding-left:6px;border-left:1px solid var(--border);}.icon-group{display:flex;align-items:center;gap:6px;}.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:34px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;}.icon-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.icon-btn:active:not(:disabled){transform:translateY(1px);}.bench{flex:1;width:100%;max-width:820px;margin:0 auto;padding:4px 16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}.level-header{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px;}.level-titles{min-width:0;}.level-name{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.45rem;font-weight:600;letter-spacing:0.02em;line-height:1.18;color:var(--ink);}.turn-readout{display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;white-space:nowrap;flex-shrink:0;}.turn-solved-metrics{display:none;align-items:center;gap:10px;}.turn-solved-metrics.revealed{display:flex;}.turn-metric{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;}.turn-metric-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);}.turn-metric-val{font-size:0.92rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}.turn-divider{width:1px;height:22px;background:var(--border);}.par-star{color:var(--ink-muted);opacity:0.35;font-size:0.95rem;transition:color 0.25s ease,opacity 0.25s ease,transform 0.25s ease;}.par-star.earned{color:var(--brass-bright);opacity:1;transform:scale(1.1);}.board-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;padding:4px 0;}#vernier-canvas{display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;}.status-toast{min-height:22px;font-size:0.8rem;color:var(--brass);font-weight:500;text-align:center;opacity:0;transform:translateY(-2px);transition:opacity 0.2s ease,transform 0.2s ease;padding:0 10px;}.status-toast.visible{opacity:1;transform:translateY(0);}.solve-plaque{width:100%;max-width:520px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--surface-elev);box-shadow:var(--shadow-soft);display:none;align-items:center;justify-content:space-between;gap:14px;animation:plaqueIn 0.28s cubic-bezier(0.22,1,0.36,1);}.solve-plaque.visible{display:flex;}@keyframes plaqueIn{from{opacity:0;transform:translateY(8px) scale(0.985);}to{opacity:1;transform:translateY(0) scale(1);}}.solve-kicker{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.84rem;font-weight:700;letter-spacing:0.14em;color:var(--brass);}.solve-detail{font-size:0.82rem;color:var(--ink-muted);margin-top:2px;}.solve-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}.controls-bar{width:100%;max-width:540px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}.controls-group{display:flex;align-items:center;gap:6px;}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.82rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.1s ease,opacity 0.16s ease;}.ctrl-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.ctrl-btn:active:not(:disabled){transform:translateY(1px);}.ctrl-btn:disabled{opacity:0.42;cursor:not-allowed;}.ctrl-btn.primary{background:var(--brass);border-color:var(--brass);color:#FAF6EE;}.vernier-app[data-theme="dark"] .ctrl-btn.primary{color:#17140E;}.ctrl-btn.primary:hover:not(:disabled){background:var(--brass-bright);border-color:var(--brass-bright);}.kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:var(--bg-subtle);color:var(--ink-muted);border:1px solid var(--border);}.hint-wrap{position:relative;display:inline-flex;}.hint-popover{position:absolute;top:calc(100% + 10px);bottom:auto;right:0;width:248px;padding:9px 11px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-elev);color:var(--ink);box-shadow:var(--shadow-soft);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity 0.16s ease,transform 0.16s ease;z-index:25;text-align:left;}.hint-popover::after{content:"";position:absolute;bottom:100%;right:26px;border-width:6px;border-style:solid;border-color:transparent transparent var(--border-strong) transparent;}.hint-wrap:not(.popover-suppressed):hover .hint-popover:not(.hidden),.hint-wrap:not(.popover-suppressed) #btn-hint:focus-visible + .hint-popover:not(.hidden){opacity:1;transform:translateY(0);}@media (min-width:900px){.hint-popover{left:calc(100% + 12px);right:auto;top:50%;bottom:auto;transform:translate(4px,-50%);}.hint-popover::after{right:100%;top:50%;bottom:auto;transform:translateY(-50%);border-color:transparent var(--border-strong) transparent transparent;}.hint-wrap:not(.popover-suppressed):hover .hint-popover:not(.hidden),.hint-wrap:not(.popover-suppressed) #btn-hint:focus-visible + .hint-popover:not(.hidden){opacity:1;transform:translate(0,-50%);}}.hint-popover-kicker{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:3px;}.hint-popover-note{font-size:0.78rem;line-height:1.38;color:var(--ink);}.hint-popover-sub{margin-top:5px;padding-top:5px;border-top:1px solid var(--border);font-size:0.69rem;color:var(--ink-muted);}.controls-hint{font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:2px;opacity:0.85;}.hint-mobile{display:none;}.atelier-credit{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);text-align:center;opacity:0.72;margin-top:2px;}.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,12,0.56);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40;}.modal-backdrop.open{display:flex;}.modal-panel{width:100%;max-width:640px;max-height:86vh;background:var(--surface-elev);border:1.5px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;overflow:hidden;animation:plaqueIn 0.2s ease-out;}.modal-head{flex-shrink:0;position:relative;z-index:2;background:var(--surface-elev);padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;}.modal-title{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.15rem;font-weight:700;letter-spacing:0.08em;}.modal-sub{font-size:0.76rem;color:var(--brass);font-family:"SF Mono",ui-monospace,Menlo,monospace;margin-top:2px;}.modal-body{flex:1 1 auto;min-height:0;padding:20px 18px 24px;scroll-padding-top:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;}.atlas-chapter{flex-shrink:0;}.atlas-chapter-head{margin-bottom:8px;}.atlas-chapter-title{display:flex;align-items:baseline;gap:8px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1rem;font-weight:700;}.atlas-roman{color:var(--brass);font-size:0.86rem;letter-spacing:0.1em;}.atlas-tagline{margin:2px 0 0;font-size:0.78rem;color:var(--ink-muted);}.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:2px;}.atlas-tile{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,background-color 0.15s ease;}.atlas-tile:hover{border-color:var(--border-strong);transform:translateY(-1px);}.atlas-tile.current{border-color:var(--brass-bright);box-shadow:0 0 0 1.5px var(--brass-bright) inset;}.atlas-tile.solved{border-color:rgba(39,112,96,0.45);}.atlas-tile.optimal{background:var(--brass-soft);border-color:var(--border-strong);}.atlas-tile-top{display:flex;align-items:center;justify-content:space-between;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.72rem;color:var(--ink-muted);}.atlas-tile.optimal .atlas-tile-mark{color:var(--brass-bright);font-size:0.85rem;}.atlas-tile.solved .atlas-tile-mark{color:var(--verdigris);font-weight:700;}.atlas-tile-name{font-size:0.84rem;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.atlas-tile-par{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.7rem;color:var(--ink-muted);margin-top:2px;}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.guide-list.single{grid-template-columns:1fr;}.guide-item{display:flex;gap:11px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);align-items:flex-start;}.guide-icon{flex-shrink:0;width:38px;height:38px;border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;}.guide-item h3{margin:0 0 3px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.92rem;font-weight:700;}.guide-item p{margin:0;font-size:0.78rem;line-height:1.4;color:var(--ink-muted);}.guide-locked{font-size:0.76rem;color:var(--ink-muted);padding:9px 12px;border-radius:9px;border:1px dashed var(--border);text-align:center;opacity:0.85;}.guide-footnote{font-size:0.76rem;line-height:1.48;color:var(--ink-muted);padding:10px 12px;border-radius:9px;background:var(--brass-soft);border:1px solid var(--border-strong);}.guide-footnote-sep{height:1px;background:var(--border);margin:7px 0;}@media (max-width:600px){.topbar{padding:10px 12px 6px;}.wordmark{font-size:1.05rem;letter-spacing:0.16em;}.atlas-trigger .progress-tag{display:none;}.level-header{flex-direction:column;align-items:flex-start;gap:8px;}.level-name{font-size:1.24rem;}.turn-readout{align-self:flex-start;}.controls-bar{justify-content:center;}.kbd{display:none;}.hint-desktop{display:none;}.hint-mobile{display:inline;}.solve-plaque{flex-direction:column;align-items:flex-start;}.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.guide-list{grid-template-columns:1fr;}}</style>
 </head>
 <body>
   <div id="vernier-root" class="vernier-app" data-theme="light">
@@ -145,7 +145,7 @@
   <script>
 (function(){'use strict';
 const CHAPTERS=[{"id":1,"roman":"I","name":"The Arbor"},{"id":2,"roman":"II","name":"The Escapement"},{"id":3,"roman":"III","name":"The Crown"},{"id":4,"roman":"IV","name":"The Linkage"},{"id":5,"roman":"V","name":"Grand Complication"}];
-const LEVELS=[{"id":"1-1","chapter":1,"indexInChapter":1,"name":"First Turn","subtitle":"Arms pivot 90° around brass pins into matching recesses.","par":1,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-2","chapter":1,"indexInChapter":2,"name":"The Detour","subtitle":"Rotating arms sweep a full circular arc — stoppers guard the quadrant.","par":3,"rows":5,"cols":5,"walls":[[3,3]],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-3","chapter":1,"indexInChapter":3,"name":"Cartwheel","subtitle":"Hand the arm from one pin to the next.","par":4,"rows":5,"cols":7,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,4],[3,4],[4,4]]}}]},{"id":"1-4","chapter":1,"indexInChapter":4,"name":"Keystone","subtitle":"The gold star jewel must land on its engraved star socket.","par":4,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,3]}}]},{"id":"1-5","chapter":1,"indexInChapter":5,"name":"Two Hands","subtitle":"Swing one arm aside to clear the other’s sweep.","par":8,"rows":5,"cols":6,"walls":[[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[1,2]],"target":{"cells":[[3,0],[2,0],[2,1]]}},{"color":"cobalt","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[2,3],[2,4]]}}]},{"id":"1-6","chapter":1,"indexInChapter":6,"name":"The Exchange","subtitle":"Use the side alcoves so both arms can pass across the cross.","par":14,"rows":5,"cols":5,"walls":[[0,2],[4,2]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":3},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[2,3],[1,3]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[1,1]],"jewelCell":[2,1]}}]},{"id":"2-1","chapter":2,"indexInChapter":1,"name":"One Way","subtitle":"Serrated ratchets turn in their engraved direction only.","par":3,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,2],[2,1],[2,0]]}}]},{"id":"2-2","chapter":2,"indexInChapter":2,"name":"The Valve","subtitle":"Step onto the one-way ratchet from the right approach.","par":4,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[0,1]],"target":{"cells":[[4,3],[3,3],[2,3]]}}]},{"id":"2-3","chapter":2,"indexInChapter":3,"name":"Counter-Tick","subtitle":"Chain opposing ratchets across the center.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":2,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[3,2],[4,2]],"target":{"cells":[[0,4],[1,4],[2,4]],"jewelCell":[0,4]}}]},{"id":"2-4","chapter":2,"indexInChapter":4,"name":"Polar Ratchet","subtitle":"Step off the ratchet to reverse the keystone.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,4],[2,3],[2,2]],"jewelCell":[2,4]}}]},{"id":"2-5","chapter":2,"indexInChapter":5,"name":"Slate Tumbler","subtitle":"Slate arms have no recess — clear them out of the way.","par":9,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"both"},{"kind":"cell","r":3,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"slate","cells":[[2,3],[3,3],[2,2]],"target":null}]},{"id":"2-6","chapter":2,"indexInChapter":6,"name":"Perpetual Motion","subtitle":"Tuck one arm into an alcove so both can swap through the opposing ratchets.","par":11,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"ccw"},{"kind":"cell","r":1,"c":2,"dir":"both"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[1,2],[1,3]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}}]},{"id":"3-1","chapter":3,"indexInChapter":1,"name":"Off By One","subtitle":"Corner crowns shift arms across checkerboard parity.","par":2,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[1,2]],"target":{"cells":[[2,3],[2,2]],"jewelCell":[2,3]}}]},{"id":"3-2","chapter":3,"indexInChapter":2,"name":"Tandem","subtitle":"Every arm touching a crown locks and rotates as one.","par":5,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[1,1],[2,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,2],[2,3]],"target":{"cells":[[1,1],[1,0]]}}]},{"id":"3-3","chapter":3,"indexInChapter":3,"name":"Uncouple","subtitle":"Peel one arm off the crown before swinging the other.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":3,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[3,1],[3,2]],"target":{"cells":[[3,1],[3,0]],"jewelCell":[3,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4],[2,4]],"target":{"cells":[[1,1],[2,1],[2,2]],"jewelCell":[1,1]}}]},{"id":"3-4","chapter":3,"indexInChapter":4,"name":"The Hitchhiker","subtitle":"Pass the lone cobalt tile between both crowns while steering vermilion.","par":8,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[2,1],[2,2],[1,2]],"target":{"cells":[[3,0],[3,1],[2,1]]}},{"color":"cobalt","cells":[[1,3]],"target":{"cells":[[2,4]]}}]},{"id":"3-5","chapter":3,"indexInChapter":5,"name":"Parity Exchange","subtitle":"Trade sides across both crowns to match each jewel’s parity.","par":11,"rows":5,"cols":6,"walls":[[0,2],[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[2,1]],"jewelCell":[3,1]}}]},{"id":"3-6","chapter":3,"indexInChapter":6,"name":"The Sovereign","subtitle":"Peel the slate counterweight aside while trading pieces across twin crowns.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"vertex","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[4,2],[3,2]],"jewelCell":[4,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[1,3]],"target":null}]},{"id":"4-1","chapter":4,"indexInChapter":1,"name":"Synchrony","subtitle":"Gold rails (=) turn both linked pins together — step off to spin free.","par":5,"rows":5,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[3,4]]}}]},{"id":"4-2","chapter":4,"indexInChapter":2,"name":"Counter-Gear","subtitle":"Copper cross-links (×) spin their twin in the opposite direction.","par":6,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"4-3","chapter":4,"indexInChapter":3,"name":"The Intermesh","subtitle":"Neither arm clears alone — swing both in lockstep.","par":4,"rows":6,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[3,1],[4,1]],"jewelCell":[2,1]}},{"color":"cobalt","cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[2,4],[1,4],[3,4],[1,5]]}}]},{"id":"4-4","chapter":4,"indexInChapter":4,"name":"Unjam","subtitle":"One arm straddling both linked pins locks them solid.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":3,"linkGroup":1,"linkSign":1},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3],[1,2]],"target":{"cells":[[0,1],[1,1],[2,1],[1,2]],"jewelCell":[0,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4]],"target":{"cells":[[2,2],[2,3]],"jewelCell":[2,2]}}]},{"id":"4-5","chapter":4,"indexInChapter":5,"name":"Twin Escapement","subtitle":"Scissor through the center, then hand cobalt to the outer pin.","par":7,"rows":6,"cols":7,"walls":[[1,2],[4,4]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1},{"kind":"cell","r":2,"c":5}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[1,5],[0,5],[2,5],[0,6]],"jewelCell":[1,5]}}]},{"id":"4-6","chapter":4,"indexInChapter":6,"name":"Ghost Spin","subtitle":"Decouple so each empty linked spin sets up the next return.","par":6,"rows":6,"cols":6,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1],[3,2]],"target":{"cells":[[1,0],[2,0],[2,1]],"jewelCell":[1,0]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"5-1","chapter":5,"indexInChapter":1,"name":"Mirror Caliper","subtitle":"Use the opposing ratchets to slip off the cross-link and re-index.","par":9,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":3,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":3,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[3,1]],"target":{"cells":[[3,2],[3,1],[2,2]],"jewelCell":[3,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,2],[2,3]],"target":{"cells":[[3,3],[3,4],[4,3]],"jewelCell":[3,3]}}]},{"id":"5-2","chapter":5,"indexInChapter":2,"name":"Crown & Link","subtitle":"Cross parity on the crown while respecting the linked rails.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[2,4]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}}]},{"id":"5-3","chapter":5,"indexInChapter":3,"name":"Threefold","subtitle":"Sequence all three arms through the single central crown.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":2,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":4,"c":3,"dir":"ccw"},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[1,2],[2,2]],"target":{"cells":[[4,3],[4,2]]}},{"color":"cobalt","cells":[[4,3],[3,3]],"target":{"cells":[[1,2],[1,3]]}},{"color":"verdigris","cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[3,2]]}}]},{"id":"5-4","chapter":5,"indexInChapter":4,"name":"The Horologist","subtitle":"Coordinate cross-link, crown, ratchet, and slate counterweight.","par":13,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":1,"c":1,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[2,2]],"target":null}]},{"id":"5-5","chapter":5,"indexInChapter":5,"name":"The Tumbler","subtitle":"Clear the slate counterweight before threading the twin ratchets.","par":12,"rows":6,"cols":6,"walls":[[1,4]],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4,"dir":"ccw"},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"slate","cells":[[3,4],[3,3],[2,3]],"target":null}]},{"id":"5-6","chapter":5,"indexInChapter":6,"name":"Vernier","subtitle":"Every mechanism in concert — unwind the ratchets before locking the crown.","par":18,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":4,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":3,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[2,1],[2,2]],"target":{"cells":[[2,2],[2,1],[3,1]],"jewelCell":[2,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[4,4],[3,4],[3,3]],"target":{"cells":[[5,5],[4,5],[4,4]],"jewelCell":[5,5]}},{"color":"verdigris","cells":[[2,3],[1,3]],"target":{"cells":[[1,1],[1,2]]}}]}];
+const LEVELS=[{"id":"1-1","chapter":1,"indexInChapter":1,"name":"First Turn","subtitle":"Arms pivot 90° around brass pins into matching recessed cavities.","par":1,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-2","chapter":1,"indexInChapter":2,"name":"The Detour","subtitle":"Rotating arms sweep a full circular arc — stoppers guard the quadrant.","par":3,"rows":5,"cols":5,"walls":[[3,3]],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-3","chapter":1,"indexInChapter":3,"name":"Cartwheel","subtitle":"Hand the arm from one pin to the next.","par":4,"rows":5,"cols":7,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,4],[3,4],[4,4]]}}]},{"id":"1-4","chapter":1,"indexInChapter":4,"name":"Keystone","subtitle":"The gold star jewel must land directly inside its engraved star socket.","par":4,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,3]}}]},{"id":"1-5","chapter":1,"indexInChapter":5,"name":"Side-Step","subtitle":"Swing cobalt aside to clear vermilion’s arc, then return cobalt to its recess.","par":4,"rows":5,"cols":5,"walls":[[1,0]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[3,1]]}},{"color":"cobalt","cells":[[2,3],[2,2]],"target":{"cells":[[2,3],[2,2]]}}]},{"id":"1-6","chapter":1,"indexInChapter":6,"name":"Two Hands","subtitle":"Clear cobalt out of the way, sweep vermilion past, and seat both arms home.","par":8,"rows":5,"cols":6,"walls":[[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[1,2]],"target":{"cells":[[3,0],[2,0],[2,1]]}},{"color":"cobalt","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[2,3],[2,4]]}}]},{"id":"2-1","chapter":2,"indexInChapter":1,"name":"One Way","subtitle":"Serrated ratchets turn in their engraved direction only.","par":3,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,2],[2,1],[2,0]]}}]},{"id":"2-2","chapter":2,"indexInChapter":2,"name":"Counterweight","subtitle":"Matte slate counterweights have no recess — swing slate aside and leave it anywhere.","par":3,"rows":5,"cols":5,"walls":[[1,0]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[3,1]]}},{"color":"slate","cells":[[2,3],[2,2]],"target":null}]},{"id":"2-3","chapter":2,"indexInChapter":3,"name":"Counter-Tick","subtitle":"Use the free side pin to flip polarity between opposing CW and CCW ratchets.","par":9,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":2,"c":4,"dir":"ccw"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,4],[1,4],[0,4]],"jewelCell":[2,4]}}]},{"id":"2-4","chapter":2,"indexInChapter":4,"name":"Slate Tumbler","subtitle":"Clear the slate counterweight off the ratchet lane so vermilion’s star can seat.","par":9,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"both"},{"kind":"cell","r":3,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"slate","cells":[[2,3],[3,3],[2,2]],"target":null}]},{"id":"2-5","chapter":2,"indexInChapter":5,"name":"Twin Pawl","subtitle":"Coordinate both jeweled arms through the upper alcove between opposing ratchets.","par":10,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"ccw"},{"kind":"cell","r":1,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[1,2],[1,3]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,3],[3,3]],"jewelCell":[2,3]}}]},{"id":"2-6","chapter":2,"indexInChapter":6,"name":"Perpetual Motion","subtitle":"Tuck one arm into an alcove so both can swap through the opposing ratchets.","par":11,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"ccw"},{"kind":"cell","r":1,"c":2,"dir":"both"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[1,2],[1,3]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}}]},{"id":"3-1","chapter":3,"indexInChapter":1,"name":"Off By One","subtitle":"Corner crowns shift arms across checkerboard parity.","par":2,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[1,2]],"target":{"cells":[[2,3],[2,2]],"jewelCell":[2,3]}}]},{"id":"3-2","chapter":3,"indexInChapter":2,"name":"Ballast Crown","subtitle":"Turn the crown to clear the slate counterweight, then cross parity — slate can rest anywhere.","par":4,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[3,3],[2,3]],"jewelCell":[3,3]}},{"color":"slate","cells":[[1,2],[2,2]],"target":null}]},{"id":"3-3","chapter":3,"indexInChapter":3,"name":"Tandem","subtitle":"Every arm touching a crown locks and rotates as one — step off to uncouple.","par":5,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[1,1],[2,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,2],[2,3]],"target":{"cells":[[1,1],[1,0]]}}]},{"id":"3-4","chapter":3,"indexInChapter":4,"name":"The Hitchhiker","subtitle":"Pass the lone cobalt disc between both crowns while steering vermilion.","par":8,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[2,1],[2,2],[1,2]],"target":{"cells":[[3,0],[3,1],[2,1]]}},{"color":"cobalt","cells":[[1,3]],"target":{"cells":[[2,4]]}}]},{"id":"3-5","chapter":3,"indexInChapter":5,"name":"Counterpoise","subtitle":"Peel slate off the twin crowns so vermilion and cobalt can trade across parity.","par":8,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[1,2],[1,1]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[1,3],[2,3]],"target":null}]},{"id":"3-6","chapter":3,"indexInChapter":6,"name":"The Sovereign","subtitle":"Peel the slate counterweight aside while trading both jeweled arms across twin crowns.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"vertex","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[4,2],[3,2]],"jewelCell":[4,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[1,3]],"target":null}]},{"id":"4-1","chapter":4,"indexInChapter":1,"name":"Synchrony","subtitle":"Gold rails (=) turn both linked pins together — step cobalt off to let vermilion spin free.","par":3,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[3,4]]}}]},{"id":"4-2","chapter":4,"indexInChapter":2,"name":"Unjam","subtitle":"One arm straddling both linked pins locks them solid — pivot off the rail first.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":3,"linkGroup":1,"linkSign":1},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3],[1,2]],"target":{"cells":[[0,1],[1,1],[2,1],[1,2]],"jewelCell":[0,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4]],"target":{"cells":[[2,2],[2,3]],"jewelCell":[2,2]}}]},{"id":"4-3","chapter":4,"indexInChapter":3,"name":"Twin Escapement","subtitle":"Copper cross-links (×) spin opposite — scissor through the center, then hand cobalt out.","par":7,"rows":6,"cols":7,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1},{"kind":"cell","r":2,"c":5}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[3,5],[4,5],[2,5],[4,4]],"jewelCell":[3,5]}}]},{"id":"4-4","chapter":4,"indexInChapter":4,"name":"Ghost Spin","subtitle":"Step off the parallel rail (=) to stage cobalt across the central pins.","par":9,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":3,"c":3},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1],[2,2]],"target":{"cells":[[1,2],[1,3],[2,2]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[4,4],[3,3]],"target":{"cells":[[3,0],[3,1],[4,0]],"jewelCell":[3,0]}}]},{"id":"4-5","chapter":4,"indexInChapter":5,"name":"Counter-Gear","subtitle":"Step off the copper cross-link (×) to re-index both L-arms before the final turn.","par":8,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1],[1,2]],"target":{"cells":[[1,2],[2,2],[2,1]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4],[3,3]],"target":{"cells":[[2,4],[2,3],[1,3]],"jewelCell":[2,4]}}]},{"id":"4-6","chapter":4,"indexInChapter":6,"name":"Grand Linkage","subtitle":"Trade both jeweled arms across the central pins while counter-steering the cross-link.","par":12,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":3,"c":3},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1],[2,2]],"target":{"cells":[[2,3],[2,2],[1,3]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[4,4],[3,3]],"target":{"cells":[[4,1],[3,1],[4,2]],"jewelCell":[4,1]}}]},{"id":"5-1","chapter":5,"indexInChapter":1,"name":"Mirror Caliper","subtitle":"Use the opposing ratchets to slip off the cross-link and re-index.","par":9,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":3,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":3,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[3,1]],"target":{"cells":[[3,2],[3,1],[2,2]],"jewelCell":[3,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,2],[2,3]],"target":{"cells":[[3,3],[3,4],[4,3]],"jewelCell":[3,3]}}]},{"id":"5-2","chapter":5,"indexInChapter":2,"name":"Threefold","subtitle":"Sequence all three arms through the single central crown.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":2,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":4,"c":3,"dir":"ccw"},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[1,2],[2,2]],"target":{"cells":[[4,3],[4,2]]}},{"color":"cobalt","cells":[[4,3],[3,3]],"target":{"cells":[[1,2],[1,3]]}},{"color":"verdigris","cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[3,2]]}}]},{"id":"5-3","chapter":5,"indexInChapter":3,"name":"The Tumbler","subtitle":"Clear the slate counterweight before threading the twin ratchets and crown.","par":12,"rows":6,"cols":6,"walls":[[1,4]],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4,"dir":"ccw"},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"slate","cells":[[3,4],[3,3],[2,3]],"target":null}]},{"id":"5-4","chapter":5,"indexInChapter":4,"name":"Crown & Link","subtitle":"Cross parity on the crown while respecting the linked parallel rails.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[2,4]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}}]},{"id":"5-5","chapter":5,"indexInChapter":5,"name":"The Horologist","subtitle":"Coordinate cross-link, crown, ratchet, and slate counterweight.","par":13,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":1,"c":1,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[2,2]],"target":null}]},{"id":"5-6","chapter":5,"indexInChapter":6,"name":"Vernier","subtitle":"Every mechanism in concert — unwind the ratchets and cross-link around the central crown.","par":14,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":4,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":3,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[2,1],[2,2]],"target":{"cells":[[3,2],[4,2],[4,3]],"jewelCell":[3,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[4,4],[3,4],[3,3]],"target":{"cells":[[2,3],[2,4],[1,4]],"jewelCell":[2,3]}},{"color":"verdigris","cells":[[2,3],[1,3]],"target":{"cells":[[1,1],[2,1]]}}]}];
 const COLLISION_HALF_BOX = 0.45; // Cell center / bridge sweep clearance box half-size
 const PAIR_MIN_DIST = 0.76;      // Min Euclidean distance between simultaneously rotating distinct pieces
 const SWEEP_STEPS = 16;          // Exact deterministic sub-step count along 90° arc
@@ -554,6 +554,28 @@ nextState: res.nextState,
 }
 return moves;
 }
+function getAllPlayerActions(ctx, state) {
+const actions = [];
+for (let i = 0; i < ctx.pivots.length; i++) {
+const p = ctx.pivots[i];
+const dirs = p.dir === 'cw' ? [1] : p.dir === 'ccw' ? [-1] : [1, -1];
+for (const d of dirs) {
+const res = evaluateMove(ctx, state, i, d);
+if (res.ok) {
+let movingCount = 0;
+for (const rot of res.rotations) movingCount += rot.pieceIndices.length;
+actions.push({
+pivotIdx: i,
+turnDir: d,
+nextState: res.nextState,
+movingCount,
+rotations: res.rotations,
+});
+}
+}
+}
+return actions;
+}
 function solveBFS(ctx, startState = ctx.initialState, maxStates = 120000) {
 if (isSolved(ctx, startState)) {
 return {
@@ -729,17 +751,23 @@ osc.start(startTime);
 osc.stop(startTime + duration + 0.01);
 }
 }
+const PIECE_GEOM = {
+enamel: { style: 'rounded', halfW: 0.275, cornerR: 0.272, concaveR: 0.11 },
+slate: { style: 'chamfer', halfW: 0.268, chamfer: 0.155, concaveR: 0.08 },
+recess: { style: 'rounded', halfW: 0.318, cornerR: 0.314, concaveR: 0.12 },
+wallRad: 0.28,
+};
 const PALETTES = {
 light: {
 caseOuter: '#3B2F26',
 caseBevel: '#5C4938',
 caseBrass: '#C8A45D',
-plateBg: '#F2ECE1',
-plateChecker: '#E5DCCB',
+plateBg: '#F3EDE2',
+plateChecker: '#EAE2D3',
 plateInnerShadow: 'rgba(59, 47, 38, 0.14)',
-plateTick: 'rgba(92, 73, 56, 0.24)',
-plateLine: 'rgba(92, 73, 56, 0.08)',
-wallBase: '#2A2522',
+plateTick: 'rgba(92, 73, 56, 0.22)',
+plateLine: 'rgba(92, 73, 56, 0.07)',
+wallBase: '#282320',
 wallTop: '#3E3733',
 wallRim: '#B5924E',
 brassLight: '#E8CC88',
@@ -753,20 +781,25 @@ steelMid: '#4A6682',
 steelDark: '#26384B',
 textDark: '#2A221B',
 textLight: '#F8F4EC',
-previewOk: 'rgba(181, 134, 46, 0.58)',
-previewOkFill: 'rgba(200, 164, 93, 0.16)',
-previewBad: 'rgba(196, 62, 48, 0.82)',
-previewBadFill: 'rgba(196, 62, 48, 0.14)',
+previewOk: 'rgba(176, 126, 36, 0.72)',
+previewOkFill: 'rgba(200, 164, 93, 0.19)',
+previewOkSweep: 'rgba(196, 152, 68, 0.065)',
+previewBad: 'rgba(196, 56, 44, 0.88)',
+previewBadFill: 'rgba(196, 56, 44, 0.16)',
+previewBadSweep: 'rgba(196, 56, 44, 0.07)',
 hintGlow: '#D99B26',
 wingBg: '#FAF6EE',
 wingBgHover: '#FFFBF2',
 wingBorder: '#A9843E',
 wingText: '#3A2C1E',
+recessShadow: 'rgba(42, 31, 20, 0.26)',
+recessBevelHi: 'rgba(255, 252, 244, 0.72)',
+jewelWellBg: 'rgba(72, 54, 24, 0.22)',
 pieces: {
-vermilion: { fill: '#C44532', hi: '#DC624E', lo: '#8F2D1F', rim: '#E5C47A', recess: 'rgba(196, 69, 50, 0.15)', recessStroke: 'rgba(196, 69, 50, 0.55)' },
-cobalt: { fill: '#2B5B84', hi: '#4177A5', lo: '#1C3E5C', rim: '#D7E2EC', recess: 'rgba(43, 91, 132, 0.15)', recessStroke: 'rgba(43, 91, 132, 0.55)' },
-verdigris: { fill: '#277060', hi: '#3B8F7C', lo: '#194D42', rim: '#D7C48E', recess: 'rgba(39, 112, 96, 0.15)', recessStroke: 'rgba(39, 112, 96, 0.55)' },
-slate: { fill: '#5B616C', hi: '#787F8C', lo: '#3D424B', rim: '#B7BDC8', recess: 'rgba(91, 97, 108, 0.12)', recessStroke: 'rgba(91, 97, 108, 0.4)' },
+vermilion: { fill: '#C44532', hi: '#DC624E', lo: '#8F2D1F', rim: '#E5C47A', recess: 'rgba(196, 69, 50, 0.14)', recessStroke: 'rgba(168, 62, 42, 0.72)', recessAccent: '#B5422E' },
+cobalt: { fill: '#2B5B84', hi: '#4177A5', lo: '#1C3E5C', rim: '#D7E2EC', recess: 'rgba(43, 91, 132, 0.14)', recessStroke: 'rgba(43, 88, 128, 0.74)', recessAccent: '#2C5C84' },
+verdigris: { fill: '#277060', hi: '#3B8F7C', lo: '#194D42', rim: '#D7C48E', recess: 'rgba(39, 112, 96, 0.14)', recessStroke: 'rgba(36, 102, 88, 0.74)', recessAccent: '#246B5B' },
+slate: { fill: '#4E535C', hi: '#5D636E', lo: '#383C44', rim: '#2A2D34', innerRim: '#787F8C', hatch: 'rgba(255, 255, 255, 0.08)', glyph: 'rgba(220, 226, 236, 0.52)', recess: 'rgba(91, 97, 108, 0.12)', recessStroke: 'rgba(91, 97, 108, 0.4)' },
 },
 },
 dark: {
@@ -774,7 +807,7 @@ caseOuter: '#14171D',
 caseBevel: '#272C36',
 caseBrass: '#C8A45D',
 plateBg: '#1E232C',
-plateChecker: '#272E3B',
+plateChecker: '#252C38',
 plateInnerShadow: 'rgba(0, 0, 0, 0.42)',
 plateTick: 'rgba(214, 195, 155, 0.22)',
 plateLine: 'rgba(214, 195, 155, 0.06)',
@@ -792,20 +825,25 @@ steelMid: '#56799C',
 steelDark: '#273A4E',
 textDark: '#1A1E26',
 textLight: '#F4EFE4',
-previewOk: 'rgba(232, 194, 112, 0.72)',
-previewOkFill: 'rgba(232, 194, 112, 0.15)',
-previewBad: 'rgba(235, 92, 76, 0.88)',
-previewBadFill: 'rgba(235, 92, 76, 0.16)',
+previewOk: 'rgba(232, 194, 112, 0.80)',
+previewOkFill: 'rgba(232, 194, 112, 0.17)',
+previewOkSweep: 'rgba(232, 194, 112, 0.065)',
+previewBad: 'rgba(235, 92, 76, 0.90)',
+previewBadFill: 'rgba(235, 92, 76, 0.17)',
+previewBadSweep: 'rgba(235, 92, 76, 0.075)',
 hintGlow: '#F2BC4B',
 wingBg: '#2A313E',
 wingBgHover: '#374050',
 wingBorder: '#D4B064',
 wingText: '#F5EFE2',
+recessShadow: 'rgba(0, 0, 0, 0.50)',
+recessBevelHi: 'rgba(232, 204, 136, 0.22)',
+jewelWellBg: 'rgba(12, 10, 6, 0.45)',
 pieces: {
-vermilion: { fill: '#C94C38', hi: '#E46A56', lo: '#8E2E1F', rim: '#ECD08A', recess: 'rgba(228, 106, 86, 0.18)', recessStroke: 'rgba(228, 106, 86, 0.62)' },
-cobalt: { fill: '#356D9C', hi: '#4E8BBD', lo: '#204769', rim: '#DCE8F5', recess: 'rgba(78, 139, 189, 0.18)', recessStroke: 'rgba(78, 139, 189, 0.65)' },
-verdigris: { fill: '#2D826F', hi: '#44A38E', lo: '#1B5749', rim: '#E2D098', recess: 'rgba(68, 163, 142, 0.18)', recessStroke: 'rgba(68, 163, 142, 0.62)' },
-slate: { fill: '#575E6B', hi: '#747D8E', lo: '#383D47', rim: '#B4BCC9', recess: 'rgba(140, 150, 168, 0.14)', recessStroke: 'rgba(140, 150, 168, 0.4)' },
+vermilion: { fill: '#C94C38', hi: '#E46A56', lo: '#8E2E1F', rim: '#ECD08A', recess: 'rgba(228, 106, 86, 0.17)', recessStroke: 'rgba(232, 122, 98, 0.78)', recessAccent: '#E46A56' },
+cobalt: { fill: '#356D9C', hi: '#4E8BBD', lo: '#204769', rim: '#DCE8F5', recess: 'rgba(78, 139, 189, 0.17)', recessStroke: 'rgba(104, 162, 212, 0.78)', recessAccent: '#5D9BCE' },
+verdigris: { fill: '#2D826F', hi: '#44A38E', lo: '#1B5749', rim: '#E2D098', recess: 'rgba(68, 163, 142, 0.17)', recessStroke: 'rgba(84, 184, 162, 0.78)', recessAccent: '#48A994' },
+slate: { fill: '#484E59', hi: '#59606D', lo: '#31363F', rim: '#1F232A', innerRim: '#7A8394', hatch: 'rgba(255, 255, 255, 0.07)', glyph: 'rgba(210, 218, 232, 0.48)', recess: 'rgba(140, 150, 168, 0.14)', recessStroke: 'rgba(140, 150, 168, 0.4)' },
 },
 },
 };
@@ -864,59 +902,94 @@ this.layout.originX + (gx + 0.5) * this.layout.cellSize,
 this.layout.originY + (gy + 0.5) * this.layout.cellSize,
 ];
 }
-getWingCenters(pivot, levelCtx = null) {
+getWingCenters(pivot, levelCtx = null, state = null) {
 const cs = this.layout.cellSize;
 const [cx, cy] = this.gridToScreen(pivot.px, pivot.py);
 const otherPivots = levelCtx
 ? levelCtx.pivots.filter((q) => q.index !== pivot.index).map((q) => this.gridToScreen(q.px, q.py))
 : [];
+const occCells = [];
+if (state) {
+for (let pi = 0; pi < state.length; pi++) {
+for (const [r, c] of state[pi]) {
+if (pivot.kind === 'cell' && r === pivot.r && c === pivot.c) continue;
+occCells.push(this.gridToScreen(c, r));
+}
+}
+}
+const scoreCandidate = (cand, rad, pivotClearTarget) => {
+if (
+cand.leftX < rad + 3 ||
+cand.rightX > this.layout.width - rad - 3 ||
+cand.y < rad + 3 ||
+cand.y > this.layout.height - rad - 3
+) {
+return -1e6;
+}
+let minPivotD = Infinity;
+for (const [ox, oy] of otherPivots) {
+const dL = Math.hypot(cand.leftX - ox, cand.y - oy);
+const dR = Math.hypot(cand.rightX - ox, cand.y - oy);
+if (dL < minPivotD) minPivotD = dL;
+if (dR < minPivotD) minPivotD = dR;
+}
+const pivotScore =
+minPivotD === Infinity
+? pivotClearTarget * 2
+: minPivotD < pivotClearTarget
+? minPivotD - 100
+: Math.min(minPivotD, pivotClearTarget * 1.4);
+let minArmD = Infinity;
+for (const [ax, ay] of occCells) {
+const dL = Math.hypot(cand.leftX - ax, cand.y - ay);
+const dR = Math.hypot(cand.rightX - ax, cand.y - ay);
+if (dL < minArmD) minArmD = dL;
+if (dR < minArmD) minArmD = dR;
+}
+const armBonus = minArmD === Infinity ? 0 : Math.min(minArmD, cs * 0.85) * 0.28;
+return pivotScore + armBonus;
+};
 if (pivot.kind === 'vertex') {
-const rad = Math.max(10, Math.min(13.5, cs * 0.17));
-const dx = Math.max(rad + 5, cs * 0.305);
-const leftX = Math.max(rad + 3, cx - dx);
-const rightX = Math.min(this.layout.width - rad - 3, cx + dx);
+const rad = Math.max(9.5, Math.min(12.5, cs * 0.158));
+const hDx = Math.max(rad + 4.5, cs * 0.255);
+const vDx = Math.max(rad + 3, cs * 0.22);
+const vDy = cs * 0.225;
+const candidates = [
+{ leftX: cx - hDx, rightX: cx + hDx, y: cy },
+{ leftX: cx - vDx, rightX: cx + vDx, y: cy - vDy },
+{ leftX: cx - vDx, rightX: cx + vDx, y: cy + vDy },
+];
+let chosen = candidates[0];
+let bestScore = scoreCandidate(chosen, rad, rad + cs * 0.22);
+for (let i = 1; i < candidates.length; i++) {
+const s = scoreCandidate(candidates[i], rad, rad + cs * 0.22);
+if (s > bestScore + 2) {
+bestScore = s;
+chosen = candidates[i];
+}
+}
 return {
-ccw: { x: leftX, y: cy, r: rad },
-cw: { x: rightX, y: cy, r: rad },
+ccw: { x: chosen.leftX, y: chosen.y, r: rad },
+cw: { x: chosen.rightX, y: chosen.y, r: rad },
 };
 }
-const rad = Math.max(10, Math.min(14.5, cs * 0.185));
-const archDx = Math.min(cs * 0.5 - rad - 1.5, cs * 0.275);
-const archDy = Math.min(cs * 0.5 - rad - 1.5, cs * 0.255);
-const horizDx = Math.min(cs * 0.5 - rad - 1, cs * 0.295);
+const rad = Math.max(9.5, Math.min(13, cs * 0.162));
+const maxCenterOff = Math.max(rad + 2, cs * 0.435 - rad);
+const archDx = Math.min(maxCenterOff, Math.max(rad + 2.5, cs * 0.215));
+const archDy = Math.min(maxCenterOff, cs * 0.225);
+const horizDx = Math.min(maxCenterOff, Math.max(rad + 3, cs * 0.245));
 const candidates = [
 { leftX: cx - archDx, rightX: cx + archDx, y: cy - archDy },
 { leftX: cx - archDx, rightX: cx + archDx, y: cy + archDy },
 { leftX: cx - horizDx, rightX: cx + horizDx, y: cy },
 ];
-const scoreCandidate = (cand) => {
-if (
-cand.leftX < rad + 2 ||
-cand.rightX > this.layout.width - rad - 2 ||
-cand.y < rad + 2 ||
-cand.y > this.layout.height - rad - 2
-) {
-return -1;
-}
-if (otherPivots.length === 0) return Infinity;
-let minD = Infinity;
-for (const [ox, oy] of otherPivots) {
-const dL = Math.hypot(cand.leftX - ox, cand.y - oy);
-const dR = Math.hypot(cand.rightX - ox, cand.y - oy);
-if (dL < minD) minD = dL;
-if (dR < minD) minD = dR;
-}
-return minD;
-};
 let chosen = candidates[0];
-let bestScore = scoreCandidate(chosen);
-if (bestScore < cs * 0.44) {
+let bestScore = scoreCandidate(chosen, rad, rad + cs * 0.23);
 for (let i = 1; i < candidates.length; i++) {
-const s = scoreCandidate(candidates[i]);
-if (s > bestScore) {
+const s = scoreCandidate(candidates[i], rad, rad + cs * 0.23);
+if (s > bestScore + 1.5) {
 bestScore = s;
 chosen = candidates[i];
-}
 }
 }
 return {
@@ -927,27 +1000,37 @@ cw: { x: chosen.rightX, y: chosen.y, r: rad },
 hitTest(levelCtx, state, x, y, activePivotIdx) {
 const occ = buildOccupancyMap(state);
 const cs = this.layout.cellSize;
-const otherCoreR = Math.max(12, cs * 0.23);
+const otherCoreR = Math.max(12, cs * 0.215);
+let nearestOtherDist = Infinity;
+let nearestOtherIdx = null;
 for (const p of levelCtx.pivots) {
 if (p.index === activePivotIdx) continue;
 const [px, py] = this.gridToScreen(p.px, p.py);
-if (Math.hypot(x - px, y - py) <= otherCoreR) {
-return { type: 'pivot', pivotIdx: p.index };
+const d = Math.hypot(x - px, y - py);
+if (d < nearestOtherDist) {
+nearestOtherDist = d;
+nearestOtherIdx = p.index;
 }
+}
+if (nearestOtherIdx !== null && nearestOtherDist <= otherCoreR) {
+return { type: 'pivot', pivotIdx: nearestOtherIdx };
 }
 if (activePivotIdx !== null && activePivotIdx !== undefined) {
 const p = levelCtx.pivots[activePivotIdx];
 if (p && p.dir === 'both' && isPivotEngaged(levelCtx, state, activePivotIdx, occ)) {
-const wings = this.getWingCenters(p, levelCtx);
-if (Math.hypot(x - wings.ccw.x, y - wings.ccw.y) <= wings.ccw.r + 1.5) {
+const wings = this.getWingCenters(p, levelCtx, state);
+const dCCW = Math.hypot(x - wings.ccw.x, y - wings.ccw.y);
+const dCW = Math.hypot(x - wings.cw.x, y - wings.cw.y);
+const hitPad = 2.0;
+if (dCCW <= wings.ccw.r + hitPad && dCCW <= dCW && dCCW < nearestOtherDist) {
 return { type: 'wing', pivotIdx: activePivotIdx, turnDir: -1 };
 }
-if (Math.hypot(x - wings.cw.x, y - wings.cw.y) <= wings.cw.r + 1.5) {
+if (dCW <= wings.cw.r + hitPad && dCW < nearestOtherDist) {
 return { type: 'wing', pivotIdx: activePivotIdx, turnDir: 1 };
 }
 }
 }
-const vertexHitR = Math.max(15, cs * 0.28);
+const vertexHitR = Math.max(14, cs * 0.255);
 let bestVertex = null;
 let bestVertexDist = vertexHitR;
 for (const p of levelCtx.pivots) {
@@ -960,7 +1043,7 @@ bestVertex = { type: 'pivot', pivotIdx: p.index };
 }
 }
 if (bestVertex) return bestVertex;
-const tileHalf = cs * 0.47;
+const tileHalf = cs * 0.44;
 for (const p of levelCtx.pivots) {
 if (p.kind !== 'cell') continue;
 const [px, py] = this.gridToScreen(p.px, p.py);
@@ -1020,8 +1103,10 @@ this._drawCoveredTargetStars(g, pal, levelCtx, state, occ, cellSize, time);
 if (!anim && activePivot != null) {
 const pv = levelCtx.pivots[activePivot];
 if (pv && isPivotEngaged(levelCtx, state, activePivot, occ)) {
-const dir = pv.dir === 'cw' ? 1 : pv.dir === 'ccw' ? -1 : previewDir || 1;
+const dir = pv.dir === 'cw' ? 1 : pv.dir === 'ccw' ? -1 : previewDir;
+if (dir === 1 || dir === -1) {
 this._drawCompassPreview(g, pal, levelCtx, state, activePivot, dir, cellSize);
+}
 }
 }
 if (activeGroup !== null || (anim && anim.rotations.some((r) => levelCtx.pivots[r.pivotIdx].linkGroup !== null))) {
@@ -1038,7 +1123,7 @@ this._drawBlockedSpark(g, pal, anim, cellSize);
 if (!anim && activePivot != null) {
 const pv = levelCtx.pivots[activePivot];
 if (pv && pv.dir === 'both' && isPivotEngaged(levelCtx, state, activePivot, occ)) {
-this._drawWingHandles(g, pal, pv, levelCtx, previewDir, hintMove);
+this._drawWingHandles(g, pal, pv, levelCtx, state, previewDir, hintMove);
 }
 }
 if (solveCelebration > 0) {
@@ -1249,154 +1334,52 @@ if (!meta.target) continue;
 const pCol = pal.pieces[meta.color] || pal.pieces.vermilion;
 const solved = isPieceSolved(levelCtx, state, meta.index);
 const cells = meta.target.cells;
+const recessSpec = PIECE_GEOM.recess;
 g.save();
-this._traceUnifiedPolyominoPath(g, cells, cs, cs * 0.42, cs * 0.22);
+this._tracePiecePath(g, cells, cs, recessSpec);
 g.fillStyle = pCol.recess;
 g.fill();
-g.lineWidth = solved ? 2.4 : 1.7;
+g.save();
+this._tracePiecePath(g, cells, cs, recessSpec);
+g.clip();
+g.save();
+g.translate(1.8, 2.2);
+this._tracePiecePath(g, cells, cs, recessSpec);
+g.strokeStyle = pal.recessShadow;
+g.lineWidth = 4.2;
+g.stroke();
+g.restore();
+g.save();
+g.translate(-1.2, -1.5);
+this._tracePiecePath(g, cells, cs, recessSpec);
+g.strokeStyle = pal.recessBevelHi;
+g.lineWidth = 2.0;
+g.stroke();
+g.restore();
+g.restore();
+this._tracePiecePath(g, cells, cs, recessSpec);
+g.lineWidth = solved ? 2.5 : 1.7;
 g.strokeStyle = solved ? pal.brassLight : pCol.recessStroke;
-if (!solved) g.setLineDash([5, 4]);
 g.stroke();
-g.setLineDash([]);
-for (const [r, c] of cells) {
-const [cx, cy] = this.gridToScreen(c, r);
-g.strokeStyle = pCol.recessStroke;
-g.lineWidth = 1.1;
-g.globalAlpha = 0.45;
-const d = cs * 0.24;
-g.strokeRect(cx - d, cy - d, d * 2, d * 2);
-}
-g.globalAlpha = 1;
-if (meta.target.jewelCell) {
-const [jr, jc] = meta.target.jewelCell;
-const [jx, jy] = this.gridToScreen(jc, jr);
-const pulse = solved ? 1 : 0.85 + 0.15 * Math.sin(time * 0.004);
-this._drawStar(g, jx, jy, cs * 0.22 * pulse, cs * 0.1 * pulse, 8);
-g.fillStyle = solved ? pal.brassLight : pCol.recessStroke;
-g.globalAlpha = solved ? 0.9 : 0.55;
-g.fill();
-g.strokeStyle = pal.brassMid;
-g.lineWidth = 1.1;
-g.stroke();
-}
-g.restore();
-}
-}
-_drawWalls(g, pal, levelCtx, cs) {
-for (const [r, c] of levelCtx.walls) {
-const [cx, cy] = this.gridToScreen(c, r);
-const rad = cs * 0.37;
-g.save();
-g.shadowColor = 'rgba(0,0,0,0.34)';
-g.shadowBlur = 7;
-g.shadowOffsetX = 2;
-g.shadowOffsetY = 4;
-this._drawOctagon(g, cx, cy, rad);
-g.fillStyle = pal.wallBase;
-g.fill();
-g.restore();
-this._drawOctagon(g, cx, cy, rad);
-g.strokeStyle = pal.wallRim;
-g.lineWidth = 1.6;
-g.stroke();
-this._drawOctagon(g, cx, cy - 1.5, rad * 0.72);
-const grad = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
-grad.addColorStop(0, pal.wallTop);
-grad.addColorStop(1, pal.wallBase);
-g.fillStyle = grad;
-g.fill();
-g.beginPath();
-g.arc(cx, cy - 1.5, cs * 0.075, 0, Math.PI * 2);
-g.fillStyle = pal.wallRim;
-g.fill();
-}
-}
-_drawPiece(g, pal, meta, cells, cs, rotInfo, solved, lifted, pivots) {
-const pCol = pal.pieces[meta.color] || pal.pieces.vermilion;
-g.save();
-if (rotInfo) {
-const [pivX, pivY] = this.gridToScreen(rotInfo.px, rotInfo.py);
-g.translate(pivX, pivY);
-g.rotate(rotInfo.angle);
-g.translate(-pivX, -pivY);
-}
-g.save();
-g.shadowColor = lifted ? 'rgba(0,0,0,0.38)' : 'rgba(0,0,0,0.24)';
-g.shadowBlur = lifted ? 14 : 7;
-g.shadowOffsetX = lifted ? 4 : 2;
-g.shadowOffsetY = lifted ? 7 : 3.5;
-const halfW = cs * 0.37;
-const cornerR = cs * 0.16;
-this._traceUnifiedPolyominoPath(g, cells, cs, halfW, cornerR);
-let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-for (const [r, c] of cells) {
-const [sx, sy] = this.gridToScreen(c, r);
-if (sx < minX) minX = sx;
-if (sy < minY) minY = sy;
-if (sx > maxX) maxX = sx;
-if (sy > maxY) maxY = sy;
-}
-const grad = g.createLinearGradient(minX - halfW, minY - halfW, maxX + halfW, maxY + halfW);
-grad.addColorStop(0, pCol.hi);
-grad.addColorStop(0.55, pCol.fill);
-grad.addColorStop(1, pCol.lo);
-g.fillStyle = grad;
-g.fill();
-g.restore();
-this._traceUnifiedPolyominoPath(g, cells, cs, halfW, cornerR);
-g.strokeStyle = solved ? pal.brassLight : pCol.rim;
-g.lineWidth = solved ? 2.6 : 1.75;
-g.stroke();
-this._traceUnifiedPolyominoPath(g, cells, cs, halfW - 3.5, Math.max(4, cornerR - 3));
-g.strokeStyle = 'rgba(255,255,255,0.22)';
+this._tracePiecePath(g, cells, cs, {
+style: 'rounded',
+halfW: recessSpec.halfW - 0.036,
+cornerR: recessSpec.cornerR - 0.036,
+concaveR: Math.max(0.04, recessSpec.concaveR - 0.02),
+});
+g.strokeStyle = solved ? 'rgba(255, 240, 190, 0.7)' : pal.brassMid;
+g.globalAlpha = solved ? 0.9 : 0.42;
 g.lineWidth = 1;
 g.stroke();
-const cellPinSet = new Set(
-pivots.filter((p) => p.kind === 'cell').map((p) => cellKey(p.r, p.c))
-);
-for (let idx = 0; idx < cells.length; idx++) {
-const [r, c] = cells[idx];
+g.globalAlpha = 1;
+const jewelCell = meta.target.jewelCell;
+for (const [r, c] of cells) {
+if (jewelCell && r === jewelCell[0] && c === jewelCell[1]) continue;
 const [cx, cy] = this.gridToScreen(c, r);
-const isJewel = meta.jewelIndex === idx;
-if (isJewel) {
-const coveredByPin = !lifted && cellPinSet.has(cellKey(r, c));
 g.save();
-this._drawStar(g, cx, cy, cs * 0.31, cs * 0.19, 8);
-g.fillStyle = '#F7DA84';
-g.fill();
-g.strokeStyle = pal.brassDark;
-g.lineWidth = 1.25;
-g.stroke();
-if (!coveredByPin) {
-g.beginPath();
-g.arc(cx, cy, cs * 0.15, 0, Math.PI * 2);
-g.fillStyle = pal.brassDark;
-g.fill();
-this._drawStar(g, cx, cy, cs * 0.13, cs * 0.06, 8);
-g.fillStyle = '#FFF3C4';
-g.fill();
-} else {
-g.beginPath();
-g.arc(cx, cy, cs * 0.21, 0, Math.PI * 2);
-g.fillStyle = 'rgba(0,0,0,0.28)';
-g.fill();
-g.strokeStyle = pal.brassLight;
-g.lineWidth = 1.4;
-g.stroke();
-}
-g.restore();
-} else if (!lifted && cellPinSet.has(cellKey(r, c))) {
-g.beginPath();
-g.arc(cx, cy, cs * 0.22, 0, Math.PI * 2);
-g.fillStyle = 'rgba(0,0,0,0.26)';
-g.fill();
-g.strokeStyle = pal.brassLight;
-g.lineWidth = 1.6;
-g.stroke();
-} else {
-g.save();
-g.strokeStyle = 'rgba(255, 248, 232, 0.36)';
-g.fillStyle = 'rgba(255, 248, 232, 0.36)';
+g.strokeStyle = pCol.recessAccent || pCol.recessStroke;
+g.fillStyle = pCol.recessAccent || pCol.recessStroke;
+g.globalAlpha = solved ? 0.2 : 0.42;
 g.lineWidth = 1.3;
 if (meta.color === 'vermilion') {
 g.beginPath();
@@ -1415,13 +1398,239 @@ g.lineTo(cx, cy + d);
 g.lineTo(cx - d, cy);
 g.closePath();
 g.stroke();
-} else {
-const d = cs * 0.1;
+}
+g.restore();
+}
+if (jewelCell) {
+const [jr, jc] = jewelCell;
+const [jx, jy] = this.gridToScreen(jc, jr);
+const pulse = solved ? 1 : 0.9 + 0.1 * Math.sin(time * 0.004);
+const wellR = cs * 0.255;
+g.save();
 g.beginPath();
-g.moveTo(cx - d, cy - d);
-g.lineTo(cx + d, cy + d);
-g.moveTo(cx + d, cy - d);
-g.lineTo(cx - d, cy + d);
+g.arc(jx, jy, wellR, 0, Math.PI * 2);
+g.fillStyle = pal.jewelWellBg;
+g.fill();
+g.strokeStyle = solved ? pal.brassLight : pal.brassMid;
+g.lineWidth = 1.6;
+g.stroke();
+g.fillStyle = solved ? pal.brassLight : pal.brassDark;
+g.globalAlpha = solved ? 0.9 : 0.55;
+for (let b = 0; b < 12; b++) {
+const a = (b * Math.PI * 2) / 12;
+g.beginPath();
+g.arc(jx + Math.cos(a) * (wellR - 2.4), jy + Math.sin(a) * (wellR - 2.4), 1.0, 0, Math.PI * 2);
+g.fill();
+}
+g.globalAlpha = 1;
+this._drawStar(g, jx, jy, cs * 0.215 * pulse, cs * 0.102 * pulse, 8);
+g.fillStyle = solved ? pal.brassLight : '#E4BE67';
+g.globalAlpha = solved ? 0.95 : 0.72;
+g.fill();
+g.strokeStyle = pal.brassDark;
+g.lineWidth = 1.15;
+g.stroke();
+g.restore();
+}
+g.restore();
+}
+}
+_drawWalls(g, pal, levelCtx, cs) {
+for (const [r, c] of levelCtx.walls) {
+const [cx, cy] = this.gridToScreen(c, r);
+const rad = cs * PIECE_GEOM.wallRad;
+g.save();
+g.shadowColor = 'rgba(0,0,0,0.34)';
+g.shadowBlur = 6;
+g.shadowOffsetX = 1.8;
+g.shadowOffsetY = 3.2;
+this._drawOctagon(g, cx, cy, rad);
+g.fillStyle = pal.wallBase;
+g.fill();
+g.restore();
+this._drawOctagon(g, cx, cy, rad);
+g.strokeStyle = pal.wallRim;
+g.lineWidth = 1.6;
+g.stroke();
+this._drawOctagon(g, cx, cy - 1.2, rad * 0.72);
+const grad = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+grad.addColorStop(0, pal.wallTop);
+grad.addColorStop(1, pal.wallBase);
+g.fillStyle = grad;
+g.fill();
+g.beginPath();
+g.arc(cx, cy - 1.2, cs * 0.068, 0, Math.PI * 2);
+g.fillStyle = pal.wallRim;
+g.fill();
+}
+}
+_drawPiece(g, pal, meta, cells, cs, rotInfo, solved, lifted, pivots) {
+const isSlate = !meta.target;
+const pCol = pal.pieces[meta.color] || pal.pieces.vermilion;
+const shapeSpec = isSlate ? PIECE_GEOM.slate : PIECE_GEOM.enamel;
+const halfW = cs * shapeSpec.halfW;
+g.save();
+if (rotInfo) {
+const [pivX, pivY] = this.gridToScreen(rotInfo.px, rotInfo.py);
+g.translate(pivX, pivY);
+g.rotate(rotInfo.angle);
+g.translate(-pivX, -pivY);
+}
+let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+for (const [r, c] of cells) {
+const [sx, sy] = this.gridToScreen(c, r);
+if (sx < minX) minX = sx;
+if (sy < minY) minY = sy;
+if (sx > maxX) maxX = sx;
+if (sy > maxY) maxY = sy;
+}
+g.save();
+g.shadowColor = lifted ? 'rgba(0,0,0,0.40)' : isSlate ? 'rgba(0,0,0,0.32)' : 'rgba(0,0,0,0.23)';
+g.shadowBlur = lifted ? 13 : isSlate ? 8 : 6;
+g.shadowOffsetX = lifted ? 3.5 : 1.8;
+g.shadowOffsetY = lifted ? 6.5 : isSlate ? 4 : 3;
+this._tracePiecePath(g, cells, cs, shapeSpec);
+const grad = g.createLinearGradient(minX - halfW, minY - halfW, maxX + halfW, maxY + halfW);
+if (isSlate) {
+grad.addColorStop(0, pCol.hi);
+grad.addColorStop(0.5, pCol.fill);
+grad.addColorStop(1, pCol.lo);
+} else {
+grad.addColorStop(0, pCol.hi);
+grad.addColorStop(0.55, pCol.fill);
+grad.addColorStop(1, pCol.lo);
+}
+g.fillStyle = grad;
+g.fill();
+g.restore();
+if (isSlate) {
+g.save();
+this._tracePiecePath(g, cells, cs, shapeSpec);
+g.clip();
+g.strokeStyle = pCol.hatch || 'rgba(255,255,255,0.08)';
+g.lineWidth = 1.2;
+const step = 6;
+const span = (maxX - minX) + (maxY - minY) + halfW * 4;
+g.beginPath();
+for (let d = -halfW * 2; d <= span; d += step) {
+g.moveTo(minX - halfW + d, minY - halfW);
+g.lineTo(minX - halfW + d - (maxY - minY + halfW * 2), maxY + halfW);
+}
+g.stroke();
+g.restore();
+this._tracePiecePath(g, cells, cs, shapeSpec);
+g.strokeStyle = pCol.rim;
+g.lineWidth = 2.2;
+g.stroke();
+this._tracePiecePath(g, cells, cs, {
+style: 'chamfer',
+halfW: shapeSpec.halfW - 0.045,
+chamfer: Math.max(0.06, shapeSpec.chamfer - 0.025),
+concaveR: 0.05,
+});
+g.strokeStyle = pCol.innerRim || '#787F8C';
+g.lineWidth = 1.1;
+g.setLineDash([4, 3]);
+g.stroke();
+g.setLineDash([]);
+} else {
+this._tracePiecePath(g, cells, cs, shapeSpec);
+g.strokeStyle = solved ? pal.brassLight : pCol.rim;
+g.lineWidth = solved ? 2.6 : 1.75;
+g.stroke();
+this._tracePiecePath(g, cells, cs, {
+style: 'rounded',
+halfW: shapeSpec.halfW - 0.045,
+cornerR: Math.max(0.06, shapeSpec.cornerR - 0.045),
+concaveR: Math.max(0.04, shapeSpec.concaveR - 0.02),
+});
+g.strokeStyle = 'rgba(255,255,255,0.24)';
+g.lineWidth = 1;
+g.stroke();
+}
+const cellPinSet = new Set(
+pivots.filter((p) => p.kind === 'cell').map((p) => cellKey(p.r, p.c))
+);
+for (let idx = 0; idx < cells.length; idx++) {
+const [r, c] = cells[idx];
+const [cx, cy] = this.gridToScreen(c, r);
+const isJewel = meta.jewelIndex === idx;
+if (isJewel) {
+const coveredByPin = !lifted && cellPinSet.has(cellKey(r, c));
+g.save();
+this._drawStar(g, cx, cy, cs * 0.255, cs * 0.155, 8);
+g.fillStyle = '#F7DA84';
+g.fill();
+g.strokeStyle = pal.brassDark;
+g.lineWidth = 1.2;
+g.stroke();
+if (!coveredByPin) {
+g.beginPath();
+g.arc(cx, cy, cs * 0.125, 0, Math.PI * 2);
+g.fillStyle = pal.brassDark;
+g.fill();
+this._drawStar(g, cx, cy, cs * 0.105, cs * 0.05, 8);
+g.fillStyle = '#FFF3C4';
+g.fill();
+} else {
+g.beginPath();
+g.arc(cx, cy, cs * 0.19, 0, Math.PI * 2);
+g.fillStyle = 'rgba(0,0,0,0.28)';
+g.fill();
+g.strokeStyle = pal.brassLight;
+g.lineWidth = 1.3;
+g.stroke();
+}
+g.restore();
+} else if (!lifted && cellPinSet.has(cellKey(r, c))) {
+g.beginPath();
+g.arc(cx, cy, cs * 0.195, 0, Math.PI * 2);
+g.fillStyle = isSlate ? 'rgba(18,20,25,0.42)' : 'rgba(0,0,0,0.25)';
+g.fill();
+g.strokeStyle = isSlate ? '#8B93A3' : pal.brassLight;
+g.lineWidth = 1.5;
+g.stroke();
+} else if (isSlate) {
+g.save();
+const w = cs * 0.115;
+const h = cs * 0.095;
+g.strokeStyle = pCol.glyph || 'rgba(220,226,236,0.52)';
+g.fillStyle = pCol.glyph || 'rgba(220,226,236,0.22)';
+g.lineWidth = 1.35;
+g.lineJoin = 'round';
+g.beginPath();
+g.moveTo(cx - w * 0.65, cy - h * 0.35);
+g.lineTo(cx + w * 0.65, cy - h * 0.35);
+g.lineTo(cx + w, cy + h);
+g.lineTo(cx - w, cy + h);
+g.closePath();
+g.fill();
+g.stroke();
+g.beginPath();
+g.arc(cx, cy - h * 0.72, cs * 0.042, 0, Math.PI * 2);
+g.stroke();
+g.restore();
+} else {
+g.save();
+g.strokeStyle = 'rgba(255, 248, 232, 0.42)';
+g.fillStyle = 'rgba(255, 248, 232, 0.42)';
+g.lineWidth = 1.3;
+if (meta.color === 'vermilion') {
+g.beginPath();
+g.arc(cx, cy, cs * 0.052, 0, Math.PI * 2);
+g.fill();
+} else if (meta.color === 'cobalt') {
+g.beginPath();
+g.arc(cx, cy, cs * 0.082, 0, Math.PI * 2);
+g.stroke();
+} else if (meta.color === 'verdigris') {
+const d = cs * 0.088;
+g.beginPath();
+g.moveTo(cx, cy - d);
+g.lineTo(cx + d, cy);
+g.lineTo(cx, cy + d);
+g.lineTo(cx - d, cy);
+g.closePath();
 g.stroke();
 }
 g.restore();
@@ -1435,29 +1644,55 @@ if (res.reason === 'empty' || res.reason === 'ratchet') return;
 const ok = res.ok;
 const strokeCol = ok ? pal.previewOk : pal.previewBad;
 const fillCol = ok ? pal.previewOkFill : pal.previewBadFill;
-g.save();
+const sweepCol = ok ? pal.previewOkSweep : pal.previewBadSweep;
 const maxT = ok ? 1 : Math.min(res.blockedAt?.t ?? 0.5, 1);
+g.save();
 for (const rot of res.rotations) {
 const [pivX, pivY] = this.gridToScreen(rot.px, rot.py);
 const pv = levelCtx.pivots[rot.pivotIdx];
+const sweepSamples = 11;
+for (const pIdx of rot.pieceIndices) {
+const meta = levelCtx.piecesMeta[pIdx];
+const shapeSpec = meta.target ? PIECE_GEOM.enamel : PIECE_GEOM.slate;
+const cells = state[pIdx];
+for (let s = 1; s <= sweepSamples; s++) {
+const t = (s / sweepSamples) * maxT;
+const ang = rot.turnDir * (Math.PI / 2) * t;
+g.save();
+g.translate(pivX, pivY);
+g.rotate(ang);
+g.translate(-pivX, -pivY);
+this._tracePiecePath(g, cells, cs, shapeSpec);
+g.fillStyle = sweepCol;
+g.fill();
+g.restore();
+}
+}
 if (pv && pv.kind === 'vertex') {
 g.beginPath();
-g.arc(pivX, pivY, cs * 0.72, 0, Math.PI * 2);
+g.arc(pivX, pivY, cs * 0.68, 0, Math.PI * 2);
 g.strokeStyle = strokeCol;
-g.lineWidth = 1.6;
+g.lineWidth = 1.5;
 g.setLineDash([4, 4]);
 g.stroke();
 g.setLineDash([]);
 if (rot.pieceIndices.length > 1) {
 for (const pIdx of rot.pieceIndices) {
-this._traceUnifiedPolyominoPath(g, state[pIdx], cs, cs * 0.39, cs * 0.16);
+const meta = levelCtx.piecesMeta[pIdx];
+const spec = meta.target ? PIECE_GEOM.enamel : PIECE_GEOM.slate;
+this._tracePiecePath(g, state[pIdx], cs, {
+...spec,
+halfW: spec.halfW + 0.025,
+});
 g.strokeStyle = pal.brassLight;
-g.lineWidth = 2.2;
+g.lineWidth = 2.0;
 g.stroke();
 }
 }
 }
 for (const pIdx of rot.pieceIndices) {
+const meta = levelCtx.piecesMeta[pIdx];
+const shapeSpec = meta.target ? PIECE_GEOM.enamel : PIECE_GEOM.slate;
 const cells = state[pIdx];
 for (const [r, c] of cells) {
 const dist = Math.hypot(c - rot.px, r - rot.py);
@@ -1474,27 +1709,50 @@ g.setLineDash([]);
 }
 if (ok && res.nextState) {
 const nextCells = res.nextState[pIdx];
-this._traceUnifiedPolyominoPath(g, nextCells, cs, cs * 0.36, cs * 0.14);
+this._tracePiecePath(g, nextCells, cs, shapeSpec);
+g.fillStyle = fillCol;
+g.fill();
+g.strokeStyle = strokeCol;
+g.lineWidth = 1.9;
+g.setLineDash([5, 3]);
+g.stroke();
+g.setLineDash([]);
+if (meta.jewelIndex !== null) {
+const [njr, njc] = nextCells[meta.jewelIndex];
+const [njx, njy] = this.gridToScreen(njc, njr);
+this._drawStar(g, njx, njy, cs * 0.18, cs * 0.09, 8);
+g.strokeStyle = strokeCol;
+g.lineWidth = 1.35;
+g.stroke();
+}
+} else if (!ok && res.blockedAt) {
+const stopAng = rot.turnDir * (Math.PI / 2) * maxT;
+g.save();
+g.translate(pivX, pivY);
+g.rotate(stopAng);
+g.translate(-pivX, -pivY);
+this._tracePiecePath(g, cells, cs, shapeSpec);
 g.fillStyle = fillCol;
 g.fill();
 g.strokeStyle = strokeCol;
 g.lineWidth = 1.8;
-g.setLineDash([5, 3]);
+g.setLineDash([4, 3]);
 g.stroke();
 g.setLineDash([]);
+g.restore();
 }
 }
 }
 if (!ok && res.blockedAt) {
 const [bx, by] = this.gridToScreen(res.blockedAt.x, res.blockedAt.y);
 g.beginPath();
-g.arc(bx, by, cs * 0.24, 0, Math.PI * 2);
+g.arc(bx, by, cs * 0.22, 0, Math.PI * 2);
 g.fillStyle = fillCol;
 g.fill();
 g.strokeStyle = strokeCol;
 g.lineWidth = 2.2;
 g.stroke();
-const d = cs * 0.11;
+const d = cs * 0.1;
 g.beginPath();
 g.moveTo(bx - d, by - d);
 g.lineTo(bx + d, by + d);
@@ -1506,7 +1764,7 @@ for (const jpIdx of res.blockedAt.jammedPivots) {
 const jp = levelCtx.pivots[jpIdx];
 const [jx, jy] = this.gridToScreen(jp.px, jp.py);
 g.beginPath();
-g.arc(jx, jy, cs * 0.28, 0, Math.PI * 2);
+g.arc(jx, jy, cs * 0.27, 0, Math.PI * 2);
 g.strokeStyle = strokeCol;
 g.lineWidth = 2.4;
 g.stroke();
@@ -1714,15 +1972,30 @@ state[meta.index][coveringMeta.jewelIndex][1] === jc
 ) {
 continue;
 }
+const pCol = pal.pieces[meta.color] || pal.pieces.vermilion;
 const [jx, jy] = this.gridToScreen(jc, jr);
-const pulse = 0.88 + 0.12 * Math.sin(time * 0.0045);
+const pulse = 0.92 + 0.08 * Math.sin(time * 0.0045);
+const ringR = cs * 0.325 * pulse;
 g.save();
-this._drawStar(g, jx, jy, cs * 0.29 * pulse, cs * 0.16 * pulse, 8);
-g.strokeStyle = 'rgba(255, 240, 190, 0.85)';
+g.beginPath();
+g.arc(jx, jy, ringR, 0, Math.PI * 2);
+g.strokeStyle = pCol.recessStroke;
 g.lineWidth = 1.6;
-g.setLineDash([3, 2.5]);
+g.setLineDash([4, 3]);
 g.stroke();
 g.setLineDash([]);
+g.strokeStyle = pal.brassLight;
+g.lineWidth = 1.5;
+g.lineCap = 'round';
+for (let k = 0; k < 8; k++) {
+const a = (k * Math.PI) / 4;
+const r0 = ringR - 1.5;
+const r1 = ringR + cs * (k % 2 === 0 ? 0.065 : 0.04);
+g.beginPath();
+g.moveTo(jx + Math.cos(a) * r0, jy + Math.sin(a) * r0);
+g.lineTo(jx + Math.cos(a) * r1, jy + Math.sin(a) * r1);
+g.stroke();
+}
 g.restore();
 }
 }
@@ -1789,8 +2062,8 @@ g.lineTo(mx + 3.8, my + 2.1);
 g.stroke();
 g.restore();
 }
-_drawWingHandles(g, pal, pivot, levelCtx, previewDir, hintMove) {
-const wings = this.getWingCenters(pivot, levelCtx);
+_drawWingHandles(g, pal, pivot, levelCtx, state, previewDir, hintMove) {
+const wings = this.getWingCenters(pivot, levelCtx, state);
 const items = [
 { dir: -1, pos: wings.ccw },
 { dir: 1, pos: wings.cw },
@@ -1856,7 +2129,7 @@ g.stroke();
 }
 g.restore();
 }
-_traceUnifiedPolyominoPath(g, cells, cs, halfW, radius) {
+_tracePiecePath(g, cells, cs, shapeSpec) {
 const set = new Set(cells.map(([r, c]) => cellKey(r, c)));
 const edges = [];
 for (const [r, c] of cells) {
@@ -1899,6 +2172,7 @@ if (dx1 * dy2 - dy1 * dx2 !== 0) simplified.push(cur);
 }
 if (simplified.length >= 3) loops.push(simplified);
 }
+const halfW = cs * shapeSpec.halfW;
 const inset = cs * 0.5 - halfW;
 const ox = this.layout.originX;
 const oy = this.layout.originY;
@@ -1906,6 +2180,7 @@ g.beginPath();
 for (const loop of loops) {
 const n = loop.length;
 const offsetPts = [];
+const isConvex = [];
 for (let i = 0; i < n; i++) {
 const pPrev = loop[(i - 1 + n) % n];
 const pCur = loop[i];
@@ -1914,6 +2189,7 @@ const d1x = Math.sign(pCur[0] - pPrev[0]);
 const d1y = Math.sign(pCur[1] - pPrev[1]);
 const d2x = Math.sign(pNext[0] - pCur[0]);
 const d2y = Math.sign(pNext[1] - pCur[1]);
+isConvex.push(d1x * d2y - d1y * d2x > 0);
 const n1x = -d1y;
 const n1y = d1x;
 const n2x = -d2y;
@@ -1926,16 +2202,35 @@ const last = offsetPts[n - 1];
 const first = offsetPts[0];
 g.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
 for (let i = 0; i < n; i++) {
+const prev = offsetPts[(i - 1 + n) % n];
 const cur = offsetPts[i];
 const next = offsetPts[(i + 1) % n];
-const prev = offsetPts[(i - 1 + n) % n];
-const len1 = Math.hypot(cur[0] - prev[0], cur[1] - prev[1]);
-const len2 = Math.hypot(next[0] - cur[0], next[1] - cur[1]);
-const r = Math.min(radius, len1 * 0.45, len2 * 0.45);
+const v1x = prev[0] - cur[0];
+const v1y = prev[1] - cur[1];
+const v2x = next[0] - cur[0];
+const v2y = next[1] - cur[1];
+const len1 = Math.hypot(v1x, v1y);
+const len2 = Math.hypot(v2x, v2y);
+if (shapeSpec.style === 'chamfer' && isConvex[i]) {
+const ch = Math.min(shapeSpec.chamfer * cs, len1 * 0.48, len2 * 0.48);
+g.lineTo(cur[0] + (v1x / len1) * ch, cur[1] + (v1y / len1) * ch);
+g.lineTo(cur[0] + (v2x / len2) * ch, cur[1] + (v2y / len2) * ch);
+} else {
+const targetR = (isConvex[i] ? shapeSpec.cornerR : (shapeSpec.concaveR ?? shapeSpec.cornerR)) * cs;
+const r = Math.min(targetR, len1 * 0.495, len2 * 0.495);
 g.arcTo(cur[0], cur[1], next[0], next[1], r);
+}
 }
 g.closePath();
 }
+}
+_traceUnifiedPolyominoPath(g, cells, cs, halfW, radius) {
+this._tracePiecePath(g, cells, cs, {
+style: 'rounded',
+halfW: halfW / cs,
+cornerR: radius / cs,
+concaveR: radius / cs,
+});
 }
 _roundRect(g, x, y, w, h, r) {
 g.beginPath();
@@ -2047,7 +2342,7 @@ const INTRO_MECHANIC_BY_LEVEL = {
 '2-1': 'ratchet',
 '3-1': 'vertex',
 '4-1': 'link',
-'4-2': 'link',
+'4-3': 'link',
 };
 class VernierApp {
 constructor(rootEl) {
@@ -2056,7 +2351,7 @@ this.canvas = rootEl.querySelector('#vernier-canvas');
 this.stageEl = rootEl.querySelector('#board-stage');
 this.renderer = new VernierRenderer(this.canvas);
 this.audio = new HorologyAudio();
-this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n }, _meta?: { maxReachedIdx } }
+this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n } }
 this.currentIdx = this._getInitialLevelIndex();
 this.levelCtx = null;
 this.state = null;
@@ -2067,7 +2362,7 @@ this.hoveredPivot = null;
 this.selectedPivot = null;
 this.selectionSource = null; // 'pointer' | 'touch' | 'keyboard' | 'hint' | null
 this.lastPointerPos = null;
-this.previewDir = 1; // +1 CW, -1 CCW
+this.previewDir = null; // null | +1 (CW) | -1 (CCW) — isolated to focused control
 this.hintMove = null;
 this.statusToast = '';
 this.toastTimer = null;
@@ -2107,21 +2402,11 @@ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(this.progress));
 } catch {
 }
 }
-_getMaxReachedIdx() {
-let maxIdx = this.progress._meta?.maxReachedIdx ?? 0;
+_getSequentialFrontierIdx() {
 for (let i = 0; i < LEVELS.length; i++) {
-if (this.progress[LEVELS[i].id]?.solved && i > maxIdx) {
-maxIdx = i;
+if (!this.progress[LEVELS[i].id]?.solved) return i;
 }
-}
-return Math.max(maxIdx, this.currentIdx);
-}
-_recordReached(idx) {
-const prev = this.progress._meta?.maxReachedIdx ?? 0;
-if (idx > prev) {
-this.progress._meta = { ...(this.progress._meta || {}), maxReachedIdx: idx };
-this._saveProgress();
-}
+return LEVELS.length - 1;
 }
 _getInitialLevelIndex() {
 for (let i = 0; i < LEVELS.length; i++) {
@@ -2169,7 +2454,18 @@ btn.title = muted ? 'Unmute Audio' : 'Mute Audio';
 });
 q('#btn-undo').addEventListener('click', () => this.undo());
 q('#btn-reset').addEventListener('click', () => this.resetLevel());
-q('#btn-hint').addEventListener('click', () => this.requestHint());
+const hintBtn = q('#btn-hint');
+const hintWrap = q('.hint-wrap');
+hintBtn.addEventListener('click', () => {
+if (hintWrap) hintWrap.classList.add('popover-suppressed');
+hintBtn.blur();
+this.requestHint();
+});
+if (hintWrap) {
+hintWrap.addEventListener('pointerleave', () => {
+hintWrap.classList.remove('popover-suppressed');
+});
+}
 q('#btn-prev').addEventListener('click', () => {
 if (this.currentIdx > 0) this._loadLevel(this.currentIdx - 1);
 });
@@ -2197,6 +2493,7 @@ _syncPointerHover(x, y) {
 if (this.solved || !this.levelCtx || !this.state) {
 this.hoveredPivot = null;
 this.selectedPivot = null;
+this.previewDir = null;
 this.canvas.style.cursor = 'default';
 return;
 }
@@ -2221,19 +2518,18 @@ this.introKind = null;
 this.canvas.style.cursor = 'pointer';
 if (pv.dir === 'cw') this.previewDir = 1;
 else if (pv.dir === 'ccw') this.previewDir = -1;
-else {
-const [px] = this.renderer.gridToScreen(pv.px, pv.py);
-this.previewDir = x < px - 4 ? -1 : 1;
-}
+else this.previewDir = null;
 } else {
 this.selectedPivot = null;
+this.previewDir = null;
 this.canvas.style.cursor = 'default';
 }
 } else {
 this.hoveredPivot = null;
-if (this.selectionSource !== 'keyboard') {
+if (this.selectionSource !== 'keyboard' && this.selectionSource !== 'hint') {
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 }
 this.canvas.style.cursor = 'default';
 }
@@ -2254,9 +2550,10 @@ this.canvas.addEventListener('pointerleave', (ev) => {
 if (ev.pointerType === 'touch') return;
 this.lastPointerPos = null;
 this.hoveredPivot = null;
-if (this.selectionSource !== 'keyboard') {
+if (this.selectionSource !== 'keyboard' && this.selectionSource !== 'hint') {
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 }
 this.canvas.style.cursor = 'default';
 });
@@ -2290,11 +2587,13 @@ if (!hit) {
 this.selectedPivot = null;
 this.hoveredPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 return;
 }
 this.introKind = null;
 if (hit.type === 'wing') {
 this.selectedPivot = hit.pivotIdx;
+this.previewDir = hit.turnDir;
 this.selectionSource = isTouch ? 'touch' : 'pointer';
 this._attemptTurn(hit.pivotIdx, hit.turnDir);
 return;
@@ -2304,6 +2603,7 @@ const engaged = isPivotEngaged(this.levelCtx, this.state, hit.pivotIdx);
 if (!engaged) {
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 this._showToast('No arm on that pin.');
 return;
 }
@@ -2314,12 +2614,12 @@ this._attemptTurn(hit.pivotIdx, 1);
 } else if (pv.dir === 'ccw') {
 this.selectedPivot = hit.pivotIdx;
 this._attemptTurn(hit.pivotIdx, -1);
-} else if (isTouch && this.selectedPivot !== hit.pivotIdx) {
+} else if (isTouch) {
 this.selectedPivot = hit.pivotIdx;
-this.previewDir = 1;
+this.previewDir = null;
 } else {
 this.selectedPivot = hit.pivotIdx;
-this._attemptTurn(hit.pivotIdx, this.previewDir || 1);
+this.previewDir = null;
 }
 });
 }
@@ -2392,14 +2692,15 @@ if (!engaged.length) return;
 const cur = this.selectedPivot ?? this.hoveredPivot;
 const pos = engaged.indexOf(cur);
 const next = engaged[(pos + delta + engaged.length) % engaged.length];
+const pv = this.levelCtx.pivots[next];
 this.selectedPivot = next;
 this.hoveredPivot = null;
 this.selectionSource = 'keyboard';
+this.previewDir = pv.dir === 'cw' ? 1 : pv.dir === 'ccw' ? -1 : null;
 this.introKind = null;
 }
 _loadLevel(index) {
 this.currentIdx = Math.max(0, Math.min(LEVELS.length - 1, index));
-this._recordReached(this.currentIdx);
 const def = LEVELS[this.currentIdx];
 this.levelCtx = createLevelContext(def);
 this.state = cloneState(this.levelCtx.initialState);
@@ -2410,12 +2711,16 @@ this.anim = null;
 this.hoveredPivot = null;
 this.selectedPivot = null;
 this.selectionSource = null;
-this.previewDir = 1;
+this.previewDir = null;
 this.hintMove = null;
 this.solveCelebration = 0;
 this.introKind = INTRO_MECHANIC_BY_LEVEL[def.id] || null;
 this.introStartTime = performance.now();
 this._clearToast();
+const hintWrap = this.root.querySelector('.hint-wrap');
+if (hintWrap) hintWrap.classList.remove('popover-suppressed');
+const hintBtn = this.root.querySelector('#btn-hint');
+if (hintBtn && document.activeElement === hintBtn) hintBtn.blur();
 this._closeModals();
 this._resizeCanvas();
 this._updateHUD();
@@ -2508,15 +2813,17 @@ this._updateHUD();
 }
 resetLevel() {
 if (this.anim) return;
-if (this.moves === 0 && !this.solved) return;
+const hadHintOrToast = Boolean(this.hintMove || this.statusToast);
+if (this.moves === 0 && !this.solved && !hadHintOrToast) return;
 this.state = cloneState(this.levelCtx.initialState);
 this.history = [];
 this.moves = 0;
 this.solved = false;
 this.solveCelebration = 0;
 this.hintMove = null;
+this.previewDir = null;
 this._clearToast();
-this.audio.playUndo();
+if (hadHintOrToast || this.moves > 0) this.audio.playUndo();
 if (this.lastPointerPos) {
 this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
 } else if (this.selectionSource !== 'keyboard') {
@@ -2547,6 +2854,7 @@ pv.kind === 'vertex'
 : 'pin';
 const dirLabel = next.turnDir === 1 ? 'clockwise (↻)' : 'counter-clockwise (↺)';
 this._showToast(`Hint: Turn the highlighted ${kindLabel} ${dirLabel}.`, 5200);
+this._updateHUD();
 } else if (!res.solvable) {
 this._showToast('Dead end — press Undo (Z) or Reset (R).', 4200);
 }
@@ -2568,6 +2876,7 @@ this.statusToast = '';
 const el = this.root.querySelector('#status-toast');
 if (el) {
 el.classList.remove('visible');
+el.textContent = '';
 }
 }
 _onLevelSolved() {
@@ -2576,12 +2885,13 @@ this.solveStartTime = performance.now();
 this.hoveredPivot = null;
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 this.hintMove = null;
+this._clearToast();
 const id = this.levelCtx.id;
 const prev = this.progress[id];
 const bestMoves = prev ? Math.min(prev.bestMoves, this.moves) : this.moves;
 this.progress[id] = { solved: true, bestMoves };
-this._recordReached(Math.min(LEVELS.length - 1, this.currentIdx + 1));
 this._saveProgress();
 this._updateHUD();
 }
@@ -2606,6 +2916,7 @@ this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
 this.hoveredPivot = null;
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 }
 this._updateHUD();
 }
@@ -2621,6 +2932,7 @@ this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
 this.hoveredPivot = null;
 this.selectedPivot = null;
 this.selectionSource = null;
+this.previewDir = null;
 }
 }
 }
@@ -2678,7 +2990,7 @@ noteEl.textContent = this.levelCtx.subtitle || '';
 popEl.classList.toggle('hidden', this.solved || !this.levelCtx.subtitle);
 }
 q('#btn-undo').disabled = this.history.length === 0;
-q('#btn-reset').disabled = this.moves === 0 && !this.solved;
+q('#btn-reset').disabled = this.moves === 0 && !this.solved && !this.hintMove;
 q('#btn-hint').disabled = this.solved;
 q('#btn-prev').disabled = this.currentIdx === 0;
 q('#btn-next').disabled = this.currentIdx === LEVELS.length - 1;
@@ -2686,14 +2998,16 @@ const plaque = q('#solve-plaque');
 if (this.solved) {
 const exact = this.moves <= this.levelCtx.par;
 const isFinal = this.currentIdx === LEVELS.length - 1;
+const hasSlate = this.levelCtx.piecesMeta.some((m) => !m.target);
 q('#solve-kicker').textContent = isFinal
 ? 'GRAND COMPLICATION COMPLETE'
 : exact
 ? 'EXACT DETENT'
 : 'MECHANISM ALIGNED';
+const slateSuffix = hasSlate ? ' All recesses seated — slate can rest anywhere.' : '';
 q('#solve-detail').textContent = exact
-? `Solved in exact optimal ${this.moves} turn${this.moves === 1 ? '' : 's'}.`
-: `Solved in ${this.moves} turns · Best ${rec.bestMoves} · Optimal ${this.levelCtx.par}.`;
+? `Solved in exact optimal ${this.moves} turn${this.moves === 1 ? '' : 's'}.${slateSuffix}`
+: `Solved in ${this.moves} turns · Best ${rec.bestMoves} · Optimal ${this.levelCtx.par}.${slateSuffix}`;
 q('#btn-solve-next').textContent = isFinal ? 'View Atlas' : 'Next Plate →';
 plaque.classList.add('visible');
 } else {
@@ -2704,17 +3018,23 @@ _openModal(which) {
 this._closeModals();
 if (which === 'atlas') {
 this._renderAtlas();
-this.root.querySelector('#modal-atlas').classList.add('open');
+const modal = this.root.querySelector('#modal-atlas');
+modal.classList.add('open');
+const body = this.root.querySelector('#atlas-body');
+if (body) body.scrollTop = 0;
 } else if (which === 'guide') {
 this._renderGuide();
-this.root.querySelector('#modal-guide').classList.add('open');
+const modal = this.root.querySelector('#modal-guide');
+modal.classList.add('open');
+const body = this.root.querySelector('#guide-body');
+if (body) body.scrollTop = 0;
 }
 }
 _closeModals() {
 this.root.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
 }
 _getEncounteredMechanics() {
-const maxIdx = this._getMaxReachedIdx();
+const frontierIdx = this._getSequentialFrontierIdx();
 const seen = {
 arbor: true,
 jewel: false,
@@ -2726,7 +3046,7 @@ linkCross: false,
 };
 const inspectLevel = (lvl) => {
 if (lvl.pieces.some((p) => p.jewelIndex != null)) seen.jewel = true;
-if (lvl.pieces.some((p) => p.color === 'slate')) seen.slate = true;
+if (lvl.pieces.some((p) => p.color === 'slate' || !p.target)) seen.slate = true;
 if (lvl.pivots.some((p) => p.dir && p.dir !== 'both')) seen.ratchet = true;
 if (lvl.pivots.some((p) => p.kind === 'vertex')) seen.crown = true;
 const groups = new Map();
@@ -2743,7 +3063,7 @@ else seen.linkSame = true;
 }
 }
 };
-for (let i = 0; i <= maxIdx && i < LEVELS.length; i++) {
+for (let i = 0; i <= frontierIdx && i < LEVELS.length; i++) {
 inspectLevel(LEVELS[i]);
 }
 for (const lvl of LEVELS) {
@@ -2757,8 +3077,8 @@ const seen = this._getEncounteredMechanics();
 const entries = [
 {
 unlocked: true,
-title: 'Brass Pin',
-desc: 'Turns resting arm 90° along a clear circular arc.',
+title: 'Brass Pin & Recess',
+desc: 'Turns resting enamel arms 90° along a clear circular arc into carved brass cavities.',
 svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 <circle cx="14" cy="14" r="9" fill="#C59E52" stroke="#7D5E26" stroke-width="1.6"/>
 <line x1="9" y1="14" x2="19" y2="14" stroke="#7D5E26" stroke-width="2" stroke-linecap="round"/>
@@ -2766,17 +3086,17 @@ svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 },
 {
 unlocked: seen.jewel,
-title: 'Keystone Star',
-desc: 'Align the gold star onto its matching socket.',
+title: 'Keystone Star Socket',
+desc: 'Seat the gold 8-point star jewel directly over its beaded circular star well.',
 svg: `<svg width="26" height="26" viewBox="0 0 28 28">
-<circle cx="14" cy="14" r="8.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
-<polygon points="14,7.5 15.6,12.2 20.5,14 15.6,15.8 14,20.5 12.4,15.8 7.5,14 12.4,12.2" fill="#FFE8A3"/>
+<circle cx="14" cy="14" r="9.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
+<polygon points="14,7 15.7,12 21,14 15.7,16 14,21 12.3,16 7,14 12.3,12" fill="#FFE8A3"/>
 </svg>`,
 },
 {
 unlocked: seen.ratchet,
 title: 'Ratchet (↻ / ↺)',
-desc: 'Turns in its engraved direction only.',
+desc: 'Serrated escapement pin — turns in its engraved direction only.',
 svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 <circle cx="14" cy="14" r="10" fill="#B8643E" stroke="#6E351B" stroke-width="1.6"/>
 <path d="M11.6 18.8 A5.4 5.4 0 1 1 18.8 11.7" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
@@ -2785,17 +3105,18 @@ svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 },
 {
 unlocked: seen.slate,
-title: 'Slate Arm',
-desc: 'No target — counterweight or obstacle.',
+title: 'Slate Counterweight',
+desc: 'Heavy matte chamfered bar with no recess — swing aside and leave anywhere.',
 svg: `<svg width="26" height="26" viewBox="0 0 28 28">
-<rect x="6" y="6" width="16" height="16" rx="4" fill="#5B616C" stroke="#B7BDC8" stroke-width="1.6"/>
-<path d="M11 11 L17 17 M17 11 L11 17" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+<polygon points="9,5 19,5 23,9 23,19 19,23 9,23 5,19 5,9" fill="#4E535C" stroke="#2A2D34" stroke-width="1.8"/>
+<polygon points="11.5,12 16.5,12 18,18.5 10,18.5" fill="rgba(220,226,236,0.35)" stroke="rgba(220,226,236,0.8)" stroke-width="1.3"/>
+<circle cx="14" cy="9.7" r="1.7" fill="none" stroke="rgba(220,226,236,0.8)" stroke-width="1.3"/>
 </svg>`,
 },
 {
 unlocked: seen.crown,
 title: 'Vertex Crown',
-desc: 'Rotates all touching arms together around a corner.',
+desc: 'Corner gear that flips checkerboard parity and turns all touching arms together.',
 svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 <line x1="6" y1="6" x2="22" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
 <line x1="22" y1="6" x2="6" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
@@ -2807,8 +3128,8 @@ svg: `<svg width="26" height="26" viewBox="0 0 28 28">
 unlocked: seen.linkSame || seen.linkCross,
 title: seen.linkCross ? 'Linked Pins (= / ×)' : 'Parallel Link (=)',
 desc: seen.linkCross
-? 'Turn pairs in unison (=) or opposite (×). Straddling jams.'
-: 'Turns linked pins in unison (=). Straddling jams.',
+? 'Turn pairs in unison (=) or opposite (×) for mid-air passes. Straddling jams.'
+: 'Turns linked pins in unison (=). One arm straddling both pins jams the pair.',
 svg: seen.linkCross
 ? `<svg width="26" height="26" viewBox="0 0 28 28">
 <line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
@@ -2830,7 +3151,7 @@ const subEl = this.root.querySelector('#guide-sub');
 if (subEl) {
 subEl.textContent =
 remainingCount > 0
-? `${unlockedItems.length} of ${entries.length} mechanisms encountered`
+? `${unlockedItems.length} of ${entries.length} mechanisms unlocked by progress`
 : 'All mechanisms unlocked';
 }
 const cardsHtml = unlockedItems
@@ -2847,15 +3168,15 @@ const cardsHtml = unlockedItems
 .join('');
 const lockedHtml =
 remainingCount > 0
-? `<div class="guide-locked">${remainingCount} further mechanism${remainingCount === 1 ? '' : 's'} unlock${remainingCount === 1 ? 's' : ''} as you advance.</div>`
+? `<div class="guide-locked">${remainingCount} further mechanism${remainingCount === 1 ? '' : 's'} unlock${remainingCount === 1 ? 's' : ''} as you solve earlier plates.</div>`
 : '';
 body.innerHTML = `
 <div class="guide-list${unlockedItems.length === 1 ? ' single' : ''}">${cardsHtml}</div>
 ${lockedHtml}
 <div class="guide-footnote">
-<strong>Controls:</strong> Click ↺ / ↻ wings (or right-click ↺) · <strong>Tab + Q / E</strong> keyboard · <strong>Z</strong> Undo · <strong>R</strong> Reset · Hover <strong>Hint</strong> for a free note, or press <strong>H</strong> for the exact next turn.
+<strong>Controls:</strong> Hover pin to reveal ↺ / ↻ wings, hover a wing to preview its swept footprint, click to turn (right-click ↺) · <strong>Tab + Q / E</strong> keyboard · <strong>Z</strong> Undo · <strong>R</strong> Reset · Hover <strong>Hint</strong> for a free note, or press <strong>H</strong> for the exact next turn.
 <div class="guide-footnote-sep"></div>
-<strong>Credits:</strong> Designed &amp; built by <strong>Antigravity</strong> (Google DeepMind) · Playtesting, UX critique &amp; pacing feedback by <strong>koktszfung</strong>.
+<strong>System &amp; Credits:</strong> Building on the rotating-polyomino puzzle tradition (such as <em>Flipart</em>), <strong>VERNIER</strong> combines fixed board pins, continuous arc-sweep collision, exact star-jewel recesses, one-way ratchets, parity-flipping Vertex Crowns, coupled linkages with straddle jams, and targetless slate counterweights. Engineered by <strong>Antigravity</strong> (Google DeepMind) · Playtesting, UX critique &amp; pacing feedback by <strong>koktszfung</strong>.
 </div>
 `;
 }

@@ -1,7 +1,7 @@
 {
   "name": "vernier",
   "version": "1.0.0",
-  "description": "VERNIER — an original deterministic horological pivot-linkage puzzle game with exact solutions, designed and built entirely by Antigravity.",
+  "description": "VERNIER — a deterministic horological pivot-linkage puzzle game combining fixed board pins, swept-arc collision, star-jewel recesses, ratchets, parity-flipping Vertex Crowns, linked pins, and slate counterweights.",
   "author": "Antigravity (Google DeepMind)",
   "license": "MIT",
   "type": "module",
