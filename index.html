@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERNIER — Horological Pivot-Linkage Puzzle</title>
+  <meta name="description" content="An original deterministic pivot-linkage puzzle game of circular sweeps, one-way ratchets, parity-crossing crowns, and synchronized escapements. Designed and built entirely by Antigravity." />
+  <meta name="author" content="Antigravity (Google DeepMind)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%232B2118' stroke='%23C8A45D' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23E8CC88'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="vernier-root" class="vernier-app" data-theme="light">
+    <header class="topbar">
+      <div class="brand-group">
+        <h1 class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+              <line x1="12" y1="3" x2="12" y2="6.5" />
+              <line x1="12" y1="17.5" x2="12" y2="21" />
+              <line x1="3" y1="12" x2="6.5" y2="12" />
+              <line x1="17.5" y1="12" x2="21" y2="12" />
+            </svg>
+          </span>
+          VERNIER
+        </h1>
+        <button id="btn-atlas" class="atlas-trigger" type="button" title="Open 30-Plate Atlas">
+          <span id="hud-chapter-badge">I · 1-1</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <span id="hud-progress-count" class="progress-tag">0/30</span>
+        </button>
+      </div>
+
+      <div class="icon-group">
+        <button id="btn-guide" class="icon-btn" type="button" title="Horologist's Field Guide">
+          <span>Guide</span>
+        </button>
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Toggle Theme"></button>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle Audio" aria-pressed="false" title="Mute Audio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="bench">
+      <div class="level-header">
+        <div class="level-titles">
+          <h2 id="hud-level-name" class="level-name">First Turn</h2>
+          <p id="hud-subtitle" class="level-subtitle">Turn the brass pin to swing the arm into its recess.</p>
+        </div>
+        <div class="turn-readout" aria-label="Turn count and exact optimal par">
+          <div class="turn-metric">
+            <span class="turn-metric-label">Turns</span>
+            <span id="hud-turns" class="turn-metric-val">0</span>
+          </div>
+          <div class="turn-divider"></div>
+          <div class="turn-metric">
+            <span class="turn-metric-label">Optimal</span>
+            <span id="hud-par" class="turn-metric-val">1</span>
+          </div>
+          <span id="hud-par-star" class="par-star" title="Exact Optimal Detent">★</span>
+        </div>
+      </div>
+
+      <div id="board-stage" class="board-stage">
+        <canvas id="vernier-canvas" aria-label="Vernier horological puzzle plate"></canvas>
+      </div>
+
+      <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+
+      <div id="solve-plaque" class="solve-plaque" role="region" aria-live="polite">
+        <div>
+          <div id="solve-kicker" class="solve-kicker">EXACT DETENT</div>
+          <div id="solve-detail" class="solve-detail">Solved in exact optimal 1 turn.</div>
+        </div>
+        <div class="solve-actions">
+          <button id="btn-solve-replay" class="ctrl-btn" type="button">Replay</button>
+          <button id="btn-solve-next" class="ctrl-btn primary" type="button">Next Plate →</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <button id="btn-prev" class="ctrl-btn" type="button" title="Previous Plate ([)">← Prev</button>
+          <button id="btn-next" class="ctrl-btn" type="button" title="Next Plate (])">Next →</button>
+        </div>
+        <div class="controls-group">
+          <button id="btn-undo" class="ctrl-btn" type="button" title="Undo (Z)">Undo <span class="kbd">Z</span></button>
+          <button id="btn-reset" class="ctrl-btn" type="button" title="Reset (R)">Reset <span class="kbd">R</span></button>
+          <button id="btn-hint" class="ctrl-btn" type="button" title="Optimal Next Step Hint (H)">Hint <span class="kbd">H</span></button>
+        </div>
+      </div>
+
+      <div class="controls-hint">
+        <span class="hint-desktop">Hover or tap any pin to preview its arc · Click ↺ / ↻ wings (or right-click for ↺) · Tab + Q/E for keyboard</span>
+        <span class="hint-mobile">Tap any pin to reveal ↺ / ↻ controls · Tap a ratchet to turn</span>
+      </div>
+      <footer class="atelier-credit">Designed &amp; built entirely by Antigravity</footer>
+    </main>
+
+    <!-- 30-Plate Atlas Modal -->
+    <div id="modal-atlas" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="atlas-heading">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <h2 id="atlas-heading" class="modal-title">HOROLOGICAL ATLAS</h2>
+            <div id="atlas-summary" class="modal-sub">0 / 30 Aligned · 0 Exact Detent ★</div>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close Atlas">✕</button>
+        </div>
+        <div id="atlas-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Field Guide Modal -->
+    <div id="modal-guide" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <h2 id="guide-heading" class="modal-title">HOROLOGIST'S FIELD GUIDE</h2>
+            <div class="modal-sub">Exact Deterministic Pivot-Linkage Mechanics</div>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close Guide">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="guide-list">
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="9" fill="#C59E52" stroke="#7D5E26" stroke-width="1.6"/>
+                  <line x1="9" y1="14" x2="19" y2="14" stroke="#7D5E26" stroke-width="2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Brass Arbor Pin</h3>
+                <p>Rotates the resting arm 90° CW or CCW around that square, sweeping a true circular arc clear of stoppers and other arms.</p>
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="10" fill="#B8643E" stroke="#6E351B" stroke-width="1.6"/>
+                  <path d="M10 11 A5.5 5.5 0 1 1 11.5 18.5" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                  <polygon points="10.5,16.5 13.5,19.5 9.5,20.5" fill="#FFF"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Escapement Ratchet</h3>
+                <p>Serrated gears turn in one engraved direction only — copper ↻ clockwise or blued-steel ↺ counter-clockwise.</p>
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <line x1="6" y1="6" x2="22" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
+                  <line x1="22" y1="6" x2="6" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
+                  <polygon points="14,5 17,9 22,10 19,14 22,18 17,19 14,23 11,19 6,18 9,14 6,10 11,9" fill="#E8CC88" stroke="#7D5E26" stroke-width="1.4"/>
+                  <circle cx="14" cy="14" r="3.2" fill="#FAF6EE" stroke="#7D5E26" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Vertex Crown</h3>
+                <p>Sits on a corner intersection. Locks and turns <strong>all</strong> touching pieces together — and is the only way to cross checkerboard parity!</p>
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
+                  <line x1="5" y1="16" x2="23" y2="16" stroke="#C59E52" stroke-width="2"/>
+                  <circle cx="14" cy="14" r="5.5" fill="#FAF6EE" stroke="#B8643E" stroke-width="1.6"/>
+                  <path d="M11.8 11.8 L16.2 16.2 M16.2 11.8 L11.8 16.2" stroke="#6E351B" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Linked Conduits (= / ×)</h3>
+                <p>Gold rails (<strong>=</strong>) turn both pins the same way; copper crosses (<strong>×</strong>) turn them opposite — enabling mid-air scissors. Straddling both jams them.</p>
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <circle cx="14" cy="14" r="8.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
+                  <polygon points="14,7.5 15.6,12.2 20.5,14 15.6,15.8 14,20.5 12.4,15.8 7.5,14 12.4,12.2" fill="#FFE8A3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Keystone Star Jewel</h3>
+                <p>When an arm carries a gold 8-point star, its jewel must land directly on the matching engraved star socket in the recess.</p>
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-icon">
+                <svg width="26" height="26" viewBox="0 0 28 28">
+                  <rect x="6" y="6" width="16" height="16" rx="4" fill="#5B616C" stroke="#B7BDC8" stroke-width="1.6"/>
+                  <path d="M11 11 L17 17 M17 11 L11 17" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Slate Counterweight</h3>
+                <p>Brushed gunmetal arms have no target recess of their own — swing them aside or couple them to clear the mechanism.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-footnote">
+            <strong>Live Exact Solver:</strong> Every plate in VERNIER is 100% deterministic with a mathematically proven optimal turn count. Press <strong>Hint (H)</strong> at any moment to compute the exact optimal next turn from your current board position.
+            <br /><br />
+            <strong>Colophon:</strong> VERNIER — its original pivot-linkage ruleset, exact BFS solver, 30 solver-audited plates, artwork, and procedural audio — was designed and built entirely by <strong>Antigravity</strong> (Google DeepMind).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { VernierApp } from './src/app.js';
+    window.__vernier = new VernierApp(document.getElementById('vernier-root'));
+  </script>
+</body>
+</html>

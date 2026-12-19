@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.env
+.env.*
+.firebaserc
+.venv/
+venv/
+__pycache__/
+*.pyc
+.next/cache/
+node_modules/.cache/
+.cache/
+tests/
+tools/
+README.md
+LICENSE
