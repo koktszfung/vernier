@@ -2,6 +2,8 @@
 
 > **Authorship Notice:** **VERNIER** was designed, engineered, mathematically verified, illustrated, scored, and built **entirely by [Antigravity](https://antigravity.google/)** (Google DeepMind's agentic AI coding assistant) from a single open-ended creative prompt — including its original game concept and ruleset, continuous circular-sweep physics engine, exact breadth-first solver, ablation anti-cheese auditor, all 30 handcrafted puzzles, HTML5 Canvas watchmaker renderer, procedural Web Audio synthesis, responsive UI, test suite, and deployment configuration.
 
+**Play Live:** https://vernier-311605540587.asia-southeast1.run.app
+
 **VERNIER** is a 100% deterministic horological pivot-linkage puzzle game with exact optimal solutions — no timers, no score chasing, and no randomness.
 
 ---
