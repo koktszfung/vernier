@@ -17,8 +17,8 @@ export const PALETTES = {
     caseOuter: '#3B2F26',
     caseBevel: '#5C4938',
     caseBrass: '#C8A45D',
-    plateBg: '#F1EBE0',
-    plateChecker: '#EAE2D4',
+    plateBg: '#F2ECE1',
+    plateChecker: '#E5DCCB',
     plateInnerShadow: 'rgba(59, 47, 38, 0.14)',
     plateTick: 'rgba(92, 73, 56, 0.24)',
     plateLine: 'rgba(92, 73, 56, 0.08)',
@@ -56,8 +56,8 @@ export const PALETTES = {
     caseOuter: '#14171D',
     caseBevel: '#272C36',
     caseBrass: '#C8A45D',
-    plateBg: '#1F242D',
-    plateChecker: '#242A35',
+    plateBg: '#1E232C',
+    plateChecker: '#272E3B',
     plateInnerShadow: 'rgba(0, 0, 0, 0.42)',
     plateTick: 'rgba(214, 195, 155, 0.22)',
     plateLine: 'rgba(214, 195, 155, 0.06)',
@@ -162,26 +162,80 @@ export class VernierRenderer {
 
   /**
    * Get screen coordinates of the left (CCW) and right (CW) wing handles for a pivot.
+   * Compactly tucked strictly inside the tile's own footprint (for cell pins) or clear
+   * of all neighboring pivots (for vertex crowns), never overlapping neighboring tiles.
    */
-  getWingCenters(pivot) {
+  getWingCenters(pivot, levelCtx = null) {
+    const cs = this.layout.cellSize;
     const [cx, cy] = this.gridToScreen(pivot.px, pivot.py);
-    const offset = Math.max(26, this.layout.cellSize * 0.48);
-    const rad = Math.max(13, Math.min(18, this.layout.cellSize * 0.24));
-    // Keep wings inside canvas bounds near edges
-    let leftX = cx - offset;
-    let rightX = cx + offset;
-    let wingY = cy - Math.min(14, this.layout.cellSize * 0.18);
-    if (wingY < rad + 6) wingY = cy + Math.min(24, this.layout.cellSize * 0.34);
-    if (leftX < rad + 4) leftX = rad + 4;
-    if (rightX > this.layout.width - rad - 4) rightX = this.layout.width - rad - 4;
+    const otherPivots = levelCtx
+      ? levelCtx.pivots.filter((q) => q.index !== pivot.index).map((q) => this.gridToScreen(q.px, q.py))
+      : [];
+
+    if (pivot.kind === 'vertex') {
+      const rad = Math.max(10, Math.min(13.5, cs * 0.17));
+      const dx = Math.max(rad + 5, cs * 0.305);
+      const leftX = Math.max(rad + 3, cx - dx);
+      const rightX = Math.min(this.layout.width - rad - 3, cx + dx);
+      return {
+        ccw: { x: leftX, y: cy, r: rad },
+        cw: { x: rightX, y: cy, r: rad },
+      };
+    }
+
+    const rad = Math.max(10, Math.min(14.5, cs * 0.185));
+    const archDx = Math.min(cs * 0.5 - rad - 1.5, cs * 0.275);
+    const archDy = Math.min(cs * 0.5 - rad - 1.5, cs * 0.255);
+    const horizDx = Math.min(cs * 0.5 - rad - 1, cs * 0.295);
+
+    const candidates = [
+      { leftX: cx - archDx, rightX: cx + archDx, y: cy - archDy },
+      { leftX: cx - archDx, rightX: cx + archDx, y: cy + archDy },
+      { leftX: cx - horizDx, rightX: cx + horizDx, y: cy },
+    ];
+
+    const scoreCandidate = (cand) => {
+      if (
+        cand.leftX < rad + 2 ||
+        cand.rightX > this.layout.width - rad - 2 ||
+        cand.y < rad + 2 ||
+        cand.y > this.layout.height - rad - 2
+      ) {
+        return -1;
+      }
+      if (otherPivots.length === 0) return Infinity;
+      let minD = Infinity;
+      for (const [ox, oy] of otherPivots) {
+        const dL = Math.hypot(cand.leftX - ox, cand.y - oy);
+        const dR = Math.hypot(cand.rightX - ox, cand.y - oy);
+        if (dL < minD) minD = dL;
+        if (dR < minD) minD = dR;
+      }
+      return minD;
+    };
+
+    // Prefer top arch whenever it has clean clearance from all adjacent pivots
+    let chosen = candidates[0];
+    let bestScore = scoreCandidate(chosen);
+    if (bestScore < cs * 0.44) {
+      for (let i = 1; i < candidates.length; i++) {
+        const s = scoreCandidate(candidates[i]);
+        if (s > bestScore) {
+          bestScore = s;
+          chosen = candidates[i];
+        }
+      }
+    }
+
     return {
-      ccw: { x: leftX, y: wingY, r: rad },
-      cw: { x: rightX, y: wingY, r: rad },
+      ccw: { x: chosen.leftX, y: chosen.y, r: rad },
+      cw: { x: chosen.rightX, y: chosen.y, r: rad },
     };
   }
 
   /**
    * Hit-test pointer coordinates (in CSS pixels relative to canvas).
+   * Guarantees crisp tile isolation so moving to a neighboring tile never snags on old wings.
    * Returns:
    *  - { type: 'wing', pivotIdx, turnDir }
    *  - { type: 'pivot', pivotIdx }
@@ -189,41 +243,65 @@ export class VernierRenderer {
    */
   hitTest(levelCtx, state, x, y, activePivotIdx) {
     const occ = buildOccupancyMap(state);
+    const cs = this.layout.cellSize;
 
-    // 1. Check wing handles of currently active (hovered/selected) bidirectional pivot first
+    // 1. Direct core hit on a DIFFERENT pivot always takes priority so switching tiles is effortless
+    const otherCoreR = Math.max(12, cs * 0.23);
+    for (const p of levelCtx.pivots) {
+      if (p.index === activePivotIdx) continue;
+      const [px, py] = this.gridToScreen(p.px, p.py);
+      if (Math.hypot(x - px, y - py) <= otherCoreR) {
+        return { type: 'pivot', pivotIdx: p.index };
+      }
+    }
+
+    // 2. Wing handles of the currently active bidirectional pivot (tight hit radius, zero neighbor bleed)
     if (activePivotIdx !== null && activePivotIdx !== undefined) {
       const p = levelCtx.pivots[activePivotIdx];
       if (p && p.dir === 'both' && isPivotEngaged(levelCtx, state, activePivotIdx, occ)) {
-        const wings = this.getWingCenters(p);
-        if (Math.hypot(x - wings.ccw.x, y - wings.ccw.y) <= wings.ccw.r + 5) {
+        const wings = this.getWingCenters(p, levelCtx);
+        if (Math.hypot(x - wings.ccw.x, y - wings.ccw.y) <= wings.ccw.r + 1.5) {
           return { type: 'wing', pivotIdx: activePivotIdx, turnDir: -1 };
         }
-        if (Math.hypot(x - wings.cw.x, y - wings.cw.y) <= wings.cw.r + 5) {
+        if (Math.hypot(x - wings.cw.x, y - wings.cw.y) <= wings.cw.r + 1.5) {
           return { type: 'wing', pivotIdx: activePivotIdx, turnDir: 1 };
         }
       }
     }
 
-    // 2. Check direct hit on any pivot (prefer engaged pivots slightly if very close)
-    const hitRadius = Math.max(18, this.layout.cellSize * 0.36);
-    let best = null;
-    let bestDist = hitRadius;
+    // 3. Vertex crowns (checked before cell squares since crowns sit on cell corners)
+    const vertexHitR = Math.max(15, cs * 0.28);
+    let bestVertex = null;
+    let bestVertexDist = vertexHitR;
     for (const p of levelCtx.pivots) {
+      if (p.kind !== 'vertex') continue;
       const [px, py] = this.gridToScreen(p.px, p.py);
       const d = Math.hypot(x - px, y - py);
-      if (d < bestDist) {
-        bestDist = d;
-        best = { type: 'pivot', pivotIdx: p.index };
+      if (d <= bestVertexDist) {
+        bestVertexDist = d;
+        bestVertex = { type: 'pivot', pivotIdx: p.index };
       }
     }
-    return best;
+    if (bestVertex) return bestVertex;
+
+    // 4. Cell pins — active strictly within their own tile footprint (±0.47 * cellSize)
+    const tileHalf = cs * 0.47;
+    for (const p of levelCtx.pivots) {
+      if (p.kind !== 'cell') continue;
+      const [px, py] = this.gridToScreen(p.px, p.py);
+      if (Math.abs(x - px) <= tileHalf && Math.abs(y - py) <= tileHalf) {
+        return { type: 'pivot', pivotIdx: p.index };
+      }
+    }
+
+    return null;
   }
 
   /**
    * Main frame render.
    * viewState = {
    *   levelCtx, state, anim, hoveredPivot, selectedPivot, previewDir,
-   *   hintMove, solveCelebration, time
+   *   hintMove, solveCelebration, introHighlight, time
    * }
    */
   render(viewState) {
@@ -236,6 +314,7 @@ export class VernierRenderer {
       previewDir,
       hintMove,
       solveCelebration,
+      introHighlight,
       time,
     } = viewState;
     const g = this.ctx2d;
@@ -310,7 +389,7 @@ export class VernierRenderer {
     }
 
     // 7. Pivots hardware (on top of pieces so pins emerge cleanly through bushings)
-    this._drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, time);
+    this._drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, introHighlight, time);
 
     // 8. Blocked Collision Spark (during recoil animation)
     if (anim && anim.type === 'blocked' && anim.blockedAt) {
@@ -321,7 +400,7 @@ export class VernierRenderer {
     if (!anim && activePivot != null) {
       const pv = levelCtx.pivots[activePivot];
       if (pv && pv.dir === 'both' && isPivotEngaged(levelCtx, state, activePivot, occ)) {
-        this._drawWingHandles(g, pal, pv, previewDir, hintMove);
+        this._drawWingHandles(g, pal, pv, levelCtx, previewDir, hintMove);
       }
     }
 
@@ -811,16 +890,25 @@ export class VernierRenderer {
     for (const rot of res.rotations) {
       const [pivX, pivY] = this.gridToScreen(rot.px, rot.py);
 
-      // If vertex crown, draw coupling ring
+      // If vertex crown, draw coupling ring & subtle brass clamp highlight around all coupled pieces
       const pv = levelCtx.pivots[rot.pivotIdx];
       if (pv && pv.kind === 'vertex') {
         g.beginPath();
         g.arc(pivX, pivY, cs * 0.72, 0, Math.PI * 2);
         g.strokeStyle = strokeCol;
-        g.lineWidth = 1.4;
+        g.lineWidth = 1.6;
         g.setLineDash([4, 4]);
         g.stroke();
         g.setLineDash([]);
+
+        if (rot.pieceIndices.length > 1) {
+          for (const pIdx of rot.pieceIndices) {
+            this._traceUnifiedPolyominoPath(g, state[pIdx], cs, cs * 0.39, cs * 0.16);
+            g.strokeStyle = pal.brassLight;
+            g.lineWidth = 2.2;
+            g.stroke();
+          }
+        }
       }
 
       for (const pIdx of rot.pieceIndices) {
@@ -891,7 +979,7 @@ export class VernierRenderer {
     g.restore();
   }
 
-  _drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, time) {
+  _drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, introHighlight, time) {
     const cs = this.layout.cellSize;
 
     for (const p of levelCtx.pivots) {
@@ -899,6 +987,13 @@ export class VernierRenderer {
       const engaged = isPivotEngaged(levelCtx, state, p.index, occ);
       const isHovered = activePivot === p.index;
       const isHinted = hintMove && hintMove.pivotIdx === p.index;
+      const isIntroFeature =
+        introHighlight &&
+        introHighlight.alpha > 0 &&
+        ((introHighlight.kind === 'ratchet' && p.dir !== 'both') ||
+          (introHighlight.kind === 'vertex' && p.kind === 'vertex') ||
+          (introHighlight.kind === 'link' && p.linkGroup !== null) ||
+          (introHighlight.kind === 'arbor' && p.kind === 'cell' && p.dir === 'both' && p.linkGroup === null));
 
       // Determine current hardware spin angle during animation
       let spinAngle = 0;
@@ -921,6 +1016,18 @@ export class VernierRenderer {
 
       g.save();
       g.translate(cx, cy);
+
+      // Wordless diegetic shimmer ring when introducing a brand-new hardware mechanism
+      if (isIntroFeature) {
+        const wave = (time * 0.0014) % 1;
+        g.beginPath();
+        g.arc(0, 0, cs * (0.22 + 0.22 * wave), 0, Math.PI * 2);
+        g.strokeStyle = pal.brassLight;
+        g.lineWidth = 2.0 * (1 - wave * 0.6);
+        g.globalAlpha = introHighlight.alpha * (1 - wave) * 0.85;
+        g.stroke();
+        g.globalAlpha = 1;
+      }
 
       // Hint golden beacon ring
       if (isHinted) {
@@ -987,7 +1094,7 @@ export class VernierRenderer {
         g.restore();
       } else if (p.dir !== 'both') {
         // ---- SERRATED ONE-WAY ESCAPEMENT RATCHET PIN ----
-        const r = cs * (engaged ? 0.20 : 0.175);
+        const r = cs * (engaged ? 0.215 : 0.185);
         const isCW = p.dir === 'cw';
         const toothCol = isCW ? pal.copperMid : pal.steelMid;
         const toothHi = isCW ? pal.copperLight : pal.steelLight;
@@ -1007,16 +1114,16 @@ export class VernierRenderer {
         g.stroke();
         g.restore();
 
-        // Inner cap with crisp fixed directional arrow (↻ or ↺)
+        // Inner cap with high-contrast directional arrow (↻ or ↺)
         g.beginPath();
-        g.arc(0, 0, r * 0.68, 0, Math.PI * 2);
-        g.fillStyle = engaged ? toothHi : toothCol;
+        g.arc(0, 0, r * 0.73, 0, Math.PI * 2);
+        g.fillStyle = engaged ? toothCol : toothLo;
         g.fill();
-        g.strokeStyle = toothLo;
-        g.lineWidth = 1;
+        g.strokeStyle = toothHi;
+        g.lineWidth = 1.15;
         g.stroke();
 
-        this._drawCurvedArrowIcon(g, 0, 0, r * 0.41, isCW ? 1 : -1, '#FFFFFF', 1.8);
+        this._drawCurvedArrowIcon(g, 0, 0, r * 0.40, isCW ? 1 : -1, '#FFFFFF', 1.85);
       } else {
         // ---- STANDARD BRASS ARBOR PIN (with optional Gold/Copper Link Ring) ----
         const r = cs * (engaged ? 0.17 : 0.145);
@@ -1199,8 +1306,8 @@ export class VernierRenderer {
     g.restore();
   }
 
-  _drawWingHandles(g, pal, pivot, previewDir, hintMove) {
-    const wings = this.getWingCenters(pivot);
+  _drawWingHandles(g, pal, pivot, levelCtx, previewDir, hintMove) {
+    const wings = this.getWingCenters(pivot, levelCtx);
     const items = [
       { dir: -1, pos: wings.ccw },
       { dir: 1, pos: wings.cw },
@@ -1210,9 +1317,9 @@ export class VernierRenderer {
       const isHintWing = hintMove && hintMove.pivotIdx === pivot.index && hintMove.turnDir === it.dir;
 
       g.save();
-      g.shadowColor = 'rgba(0,0,0,0.28)';
-      g.shadowBlur = isFocused ? 9 : 6;
-      g.shadowOffsetY = 2;
+      g.shadowColor = 'rgba(0,0,0,0.32)';
+      g.shadowBlur = isFocused ? 8 : 5;
+      g.shadowOffsetY = 1.8;
 
       g.beginPath();
       g.arc(it.pos.x, it.pos.y, it.pos.r, 0, Math.PI * 2);
@@ -1221,17 +1328,17 @@ export class VernierRenderer {
       g.shadowColor = 'transparent';
 
       g.strokeStyle = isHintWing ? '#FFF5D6' : isFocused ? pal.brassLight : pal.wingBorder;
-      g.lineWidth = isFocused || isHintWing ? 2.2 : 1.5;
+      g.lineWidth = isFocused || isHintWing ? 2.1 : 1.45;
       g.stroke();
 
       this._drawCurvedArrowIcon(
         g,
         it.pos.x,
         it.pos.y,
-        it.pos.r * 0.48,
+        it.pos.r * 0.44,
         it.dir,
         isHintWing ? '#2A1D08' : pal.wingText,
-        2.0
+        Math.max(1.75, it.pos.r * 0.145)
       );
       g.restore();
     }
@@ -1468,29 +1575,36 @@ export class VernierRenderer {
     g.lineCap = 'round';
     g.lineJoin = 'round';
 
-    const startA = dir > 0 ? -Math.PI * 0.75 : -Math.PI * 0.25;
-    const endA = dir > 0 ? Math.PI * 0.55 : -Math.PI * 1.55;
+    // CW (dir > 0): sweep clockwise over top from lower-left (+115°) to upper-right (-25°), pointing down-right
+    // CCW (dir < 0): exact horizontal mirror sweeping counter-clockwise from lower-right (+65°) to upper-left (+205°), pointing down-left
+    const startA = dir > 0 ? Math.PI * 0.64 : Math.PI * 0.36;
+    const endA = dir > 0 ? -Math.PI * 0.14 : Math.PI * 1.14;
 
     g.beginPath();
     g.arc(cx, cy, r, startA, endA, dir < 0);
     g.stroke();
 
-    // Arrowhead at endA
-    const tipX = cx + Math.cos(endA) * r;
-    const tipY = cy + Math.sin(endA) * r;
-    const tangA = endA + (dir > 0 ? Math.PI / 2 : -Math.PI / 2);
-    const headLen = Math.max(3.6, r * 0.58);
+    // Bold forward-projecting triangular arrowhead rooted cleanly at endA
+    const bx = cx + Math.cos(endA) * r;
+    const by = cy + Math.sin(endA) * r;
+    const fwdA = endA + dir * (Math.PI / 2 + 0.18);
+    const headLen = Math.max(5.0, r * 0.98);
+    const headHalfW = Math.max(3.3, r * 0.68);
+
+    const cosF = Math.cos(fwdA);
+    const sinF = Math.sin(fwdA);
+    const perpX = -sinF * headHalfW;
+    const perpY = cosF * headHalfW;
+
+    const tipX = bx + cosF * (headLen * 0.78);
+    const tipY = by + sinF * (headLen * 0.78);
+    const backX = bx - cosF * (headLen * 0.24);
+    const backY = by - sinF * (headLen * 0.24);
 
     g.beginPath();
     g.moveTo(tipX, tipY);
-    g.lineTo(
-      tipX - Math.cos(tangA - 0.58) * headLen,
-      tipY - Math.sin(tangA - 0.58) * headLen
-    );
-    g.lineTo(
-      tipX - Math.cos(tangA + 0.58) * headLen,
-      tipY - Math.sin(tangA + 0.58) * headLen
-    );
+    g.lineTo(backX + perpX, backY + perpY);
+    g.lineTo(backX - perpX, backY - perpY);
     g.closePath();
     g.fill();
     g.restore();

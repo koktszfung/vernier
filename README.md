@@ -1,6 +1,6 @@
 # VERNIER
 
-> **Authorship Notice:** **VERNIER** was designed, engineered, mathematically verified, illustrated, scored, and built **entirely by [Antigravity](https://antigravity.google/)** (Google DeepMind's agentic AI coding assistant) from a single open-ended creative prompt — including its original game concept and ruleset, continuous circular-sweep physics engine, exact breadth-first solver, ablation anti-cheese auditor, all 30 handcrafted puzzles, HTML5 Canvas watchmaker renderer, procedural Web Audio synthesis, responsive UI, test suite, and deployment configuration.
+> **Credits:** **VERNIER** was designed, engineered, mathematically verified, illustrated, scored, and built by **[Antigravity](https://antigravity.google/)** (Google DeepMind's agentic AI coding assistant), with playtesting, UX critique, and puzzle-pacing polish guided by **koktszfung**.
 
 **Play Live:** https://vernier-311605540587.asia-southeast1.run.app
 
@@ -27,12 +27,12 @@ Pieces never slide. Rigid cloisonné-enamel polyomino arms move **exclusively by
 
 ## 30-Plate Campaign (5 Chapters)
 
-Every single level is mathematically verified by an exact BFS solver (`src/engine.js`) and an ablation auditor (`tools/audit.js`) that removes every pin, wall, ratchet, crown, and link group one by one to ensure zero redundant elements and exact optimal `par`.
+Every single level is mathematically verified by an exact BFS solver (`src/engine.js`) and an ablation + information-theoretic difficulty auditor (`tools/audit.js`) that measures non-backtracking path surprisal ($H_{\text{nb}}$), anti-greedy heuristic deception, blind lookahead horizon, random-walk hitting entropy, and multi-piece coupling while ensuring zero redundant elements and exact optimal `par`.
 
 | Chapter | Title | Plates | Focus |
 | :---: | :--- | :---: | :--- |
 | **I** | **The Arbor** | `1-1` – `1-6` | Cell pins, circular arc detours, cartwheeling, Keystone Star Jewel reversals, two-piece burrs |
-| **II** | **The Escapement** | `2-1` – `2-6` | One-way CW/CCW ratchets and neutral Slate counterweights |
+| **II** | **The Escapement** | `2-1` – `2-6` | One-way CW/CCW ratchets, Slate counterweights, and interlocked opposing-ratchet exchanges |
 | **III** | **The Crown** | `3-1` – `3-6` | Parity-crossing Vertex Crowns and multi-piece rigid coupling (*The Hitchhiker*, *Parity Exchange*) |
 | **IV** | **The Linkage** | `4-1` – `4-6` | Parallel rails (`=`), cross-links (`×`), straddle jams, decoupling, and simultaneous mid-air scissors (*The Intermesh*, *Twin Escapement*) |
 | **V** | **Grand Complication** | `5-1` – `5-6` | All mechanics united across 2–3 jewel arms & counterweights, culminating in 18-move **Vernier** (`5-6`) |
@@ -41,8 +41,8 @@ Every single level is mathematically verified by an exact BFS solver (`src/engin
 
 ## Controls
 
-- **Mouse / Touch:** Hover or tap any engaged pin to preview its swept arc, then click/tap the **↺ / ↻** wing handles (or left-click = CW, right-click = CCW).
-- **Keyboard:** `Tab` to cycle engaged pins, `Q` / `E` to turn CCW / CW, `Z` to Undo, `R` to Reset, `H` for a **live exact BFS Hint** computed from your current board state, `[` / `]` to switch plates.
+- **Mouse / Touch:** Hover or tap any engaged pin to reveal compact **↺ / ↻** controls inside its tile and preview its swept arc (right-click = CCW); moving the cursor away dismisses the controls cleanly.
+- **Keyboard:** `Tab` to cycle engaged pins, `Q` / `E` to turn CCW / CW, `Z` to Undo, `R` to Reset, hover **Hint** for a free conceptual note or press `H` for a **live exact BFS Hint**, `[` / `]` to switch plates.
 
 ---
 
@@ -51,10 +51,10 @@ Every single level is mathematically verified by an exact BFS solver (`src/engin
 Requires **Node.js 22+** (zero external npm dependencies).
 
 ```bash
-# Run the unit & 30-level solution replay test suite
+# Run the unit, geometry & 30-level solution replay test suite
 npm test
 
-# Run the exact BFS solver + ablation anti-cheese auditor across all 30 plates
+# Run the exact BFS solver, entropy difficulty profiler & ablation auditor across all 30 plates
 npm run audit
 
 # Rebuild the zero-dependency standalone HTML bundle (dist/vernier.html)

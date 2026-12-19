@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERNIER — Horological Pivot-Linkage Puzzle</title>
-  <meta name="description" content="An original deterministic pivot-linkage puzzle game of circular sweeps, one-way ratchets, parity-crossing crowns, and synchronized escapements. Designed and built entirely by Antigravity." />
-  <meta name="author" content="Antigravity (Google DeepMind)" />
+  <meta name="description" content="An original deterministic pivot-linkage puzzle game of circular sweeps, one-way ratchets, parity-crossing crowns, and synchronized escapements." />
+  <meta name="author" content="Antigravity (Google DeepMind), playtesting &amp; feedback by koktszfung" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%232B2118' stroke='%23C8A45D' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23E8CC88'/%3E%3C/svg%3E" />
-  <style>*,*::before,*::after{box-sizing:border-box;}html,body{margin:0;padding:0;min-height:100%;}.vernier-app{--bg:#E8E1D3;--bg-subtle:#DFD6C5;--surface:#F5EFE4;--surface-elev:#FAF6EE;--border:rgba(74,57,40,0.18);--border-strong:rgba(150,114,52,0.48);--ink:#2B2118;--ink-muted:#675848;--brass:#A67E33;--brass-bright:#C89B42;--brass-soft:rgba(166,126,51,0.13);--vermilion:#BE422F;--cobalt:#2B5B84;--verdigris:#246E5E;--shadow-soft:0 8px 28px rgba(43,33,24,0.11);--shadow-btn:0 1px 2px rgba(43,33,24,0.09);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 22% 14%,rgba(255,251,242,0.72),transparent 56%),radial-gradient(ellipse at 82% 88%,rgba(166,126,51,0.1),transparent 52%),var(--bg);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;transition:background-color 0.25s ease,color 0.25s ease;}.vernier-app[data-theme="dark"]{--bg:#13161C;--bg-subtle:#1A1E27;--surface:#1E232D;--surface-elev:#262C38;--border:rgba(212,184,125,0.16);--border-strong:rgba(212,176,100,0.45);--ink:#F2ECE0;--ink-muted:#A19A8D;--brass:#D4AE5E;--brass-bright:#ECCB80;--brass-soft:rgba(212,174,94,0.14);--vermilion:#DD5C47;--cobalt:#4E8BBD;--verdigris:#44A38E;--shadow-soft:0 12px 34px rgba(0,0,0,0.42);--shadow-btn:0 1px 3px rgba(0,0,0,0.35);background:radial-gradient(ellipse at 20% 10%,rgba(212,174,94,0.06),transparent 52%),radial-gradient(ellipse at 85% 90%,rgba(78,139,189,0.05),transparent 48%),var(--bg);}.topbar{width:100%;max-width:820px;margin:0 auto;padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}.brand-group{display:flex;align-items:center;gap:12px;min-width:0;}.wordmark{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.28rem;font-weight:700;letter-spacing:0.22em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;}.wordmark-mark{color:var(--brass);display:inline-flex;align-items:center;}.atlas-trigger{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;white-space:nowrap;}.atlas-trigger:hover{border-color:var(--border-strong);background:var(--surface-elev);}.atlas-trigger:active{transform:translateY(1px);}.atlas-trigger .progress-tag{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.72rem;color:var(--brass);padding-left:6px;border-left:1px solid var(--border);}.icon-group{display:flex;align-items:center;gap:6px;}.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:34px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;}.icon-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.icon-btn:active:not(:disabled){transform:translateY(1px);}.bench{flex:1;width:100%;max-width:820px;margin:0 auto;padding:6px 16px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}.level-header{width:100%;max-width:560px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 4px;}.level-titles{min-width:0;}.level-name{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.45rem;font-weight:600;letter-spacing:0.02em;line-height:1.18;color:var(--ink);}.level-subtitle{margin:3px 0 0;font-size:0.84rem;color:var(--ink-muted);line-height:1.35;}.turn-readout{display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;white-space:nowrap;flex-shrink:0;}.turn-metric{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;}.turn-metric-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);}.turn-metric-val{font-size:0.92rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}.turn-divider{width:1px;height:22px;background:var(--border);}.par-star{color:var(--ink-muted);opacity:0.35;font-size:0.95rem;transition:color 0.25s ease,opacity 0.25s ease,transform 0.25s ease;}.par-star.earned{color:var(--brass-bright);opacity:1;transform:scale(1.1);}.board-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;padding:4px 0;}#vernier-canvas{display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;}.status-toast{min-height:22px;font-size:0.8rem;color:var(--brass);font-weight:500;text-align:center;opacity:0;transform:translateY(-2px);transition:opacity 0.2s ease,transform 0.2s ease;padding:0 10px;}.status-toast.visible{opacity:1;transform:translateY(0);}.solve-plaque{width:100%;max-width:520px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--surface-elev);box-shadow:var(--shadow-soft);display:none;align-items:center;justify-content:space-between;gap:14px;animation:plaqueIn 0.28s cubic-bezier(0.22,1,0.36,1);}.solve-plaque.visible{display:flex;}@keyframes plaqueIn{from{opacity:0;transform:translateY(8px) scale(0.985);}to{opacity:1;transform:translateY(0) scale(1);}}.solve-kicker{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.84rem;font-weight:700;letter-spacing:0.14em;color:var(--brass);}.solve-detail{font-size:0.82rem;color:var(--ink-muted);margin-top:2px;}.solve-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}.controls-bar{width:100%;max-width:540px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}.controls-group{display:flex;align-items:center;gap:6px;}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.82rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.1s ease,opacity 0.16s ease;}.ctrl-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.ctrl-btn:active:not(:disabled){transform:translateY(1px);}.ctrl-btn:disabled{opacity:0.42;cursor:not-allowed;}.ctrl-btn.primary{background:var(--brass);border-color:var(--brass);color:#FAF6EE;}.vernier-app[data-theme="dark"] .ctrl-btn.primary{color:#17140E;}.ctrl-btn.primary:hover:not(:disabled){background:var(--brass-bright);border-color:var(--brass-bright);}.kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:var(--bg-subtle);color:var(--ink-muted);border:1px solid var(--border);}.controls-hint{font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:2px;opacity:0.85;}.hint-mobile{display:none;}.atelier-credit{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);text-align:center;opacity:0.68;margin-top:2px;}.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,12,0.56);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40;}.modal-backdrop.open{display:flex;}.modal-panel{width:100%;max-width:640px;max-height:86vh;background:var(--surface-elev);border:1.5px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;overflow:hidden;animation:plaqueIn 0.2s ease-out;}.modal-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;}.modal-title{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.15rem;font-weight:700;letter-spacing:0.08em;}.modal-sub{font-size:0.76rem;color:var(--brass);font-family:"SF Mono",ui-monospace,Menlo,monospace;margin-top:2px;}.modal-body{padding:16px 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;}.atlas-chapter-head{margin-bottom:8px;}.atlas-chapter-title{display:flex;align-items:baseline;gap:8px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1rem;font-weight:700;}.atlas-roman{color:var(--brass);font-size:0.86rem;letter-spacing:0.1em;}.atlas-tagline{margin:2px 0 0;font-size:0.78rem;color:var(--ink-muted);}.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.atlas-tile{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,background-color 0.15s ease;}.atlas-tile:hover{border-color:var(--border-strong);transform:translateY(-1px);}.atlas-tile.current{border-color:var(--brass-bright);box-shadow:0 0 0 1.5px var(--brass-bright) inset;}.atlas-tile.solved{border-color:rgba(39,112,96,0.45);}.atlas-tile.optimal{background:var(--brass-soft);border-color:var(--border-strong);}.atlas-tile-top{display:flex;align-items:center;justify-content:space-between;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.72rem;color:var(--ink-muted);}.atlas-tile.optimal .atlas-tile-mark{color:var(--brass-bright);font-size:0.85rem;}.atlas-tile.solved .atlas-tile-mark{color:var(--verdigris);font-weight:700;}.atlas-tile-name{font-size:0.84rem;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.atlas-tile-par{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.7rem;color:var(--ink-muted);margin-top:2px;}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.guide-item{display:flex;gap:11px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);align-items:flex-start;}.guide-icon{flex-shrink:0;width:38px;height:38px;border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;}.guide-item h3{margin:0 0 3px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.92rem;font-weight:700;}.guide-item p{margin:0;font-size:0.78rem;line-height:1.4;color:var(--ink-muted);}.guide-footnote{font-size:0.78rem;line-height:1.45;color:var(--ink-muted);padding:10px 12px;border-radius:9px;background:var(--brass-soft);border:1px solid var(--border-strong);}@media (max-width:600px){.topbar{padding:10px 12px 6px;}.wordmark{font-size:1.05rem;letter-spacing:0.16em;}.atlas-trigger .progress-tag{display:none;}.level-header{flex-direction:column;align-items:flex-start;gap:8px;}.level-name{font-size:1.24rem;}.turn-readout{align-self:flex-start;}.controls-bar{justify-content:center;}.kbd{display:none;}.hint-desktop{display:none;}.hint-mobile{display:inline;}.solve-plaque{flex-direction:column;align-items:flex-start;}.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.guide-list{grid-template-columns:1fr;}}</style>
+  <style>*,*::before,*::after{box-sizing:border-box;}html,body{margin:0;padding:0;min-height:100%;}.vernier-app{--bg:#E8E1D3;--bg-subtle:#DFD6C5;--surface:#F5EFE4;--surface-elev:#FAF6EE;--border:rgba(74,57,40,0.18);--border-strong:rgba(150,114,52,0.48);--ink:#2B2118;--ink-muted:#675848;--brass:#A67E33;--brass-bright:#C89B42;--brass-soft:rgba(166,126,51,0.13);--vermilion:#BE422F;--cobalt:#2B5B84;--verdigris:#246E5E;--shadow-soft:0 8px 28px rgba(43,33,24,0.11);--shadow-btn:0 1px 2px rgba(43,33,24,0.09);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 22% 14%,rgba(255,251,242,0.72),transparent 56%),radial-gradient(ellipse at 82% 88%,rgba(166,126,51,0.1),transparent 52%),var(--bg);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;transition:background-color 0.25s ease,color 0.25s ease;}.vernier-app[data-theme="dark"]{--bg:#13161C;--bg-subtle:#1A1E27;--surface:#1E232D;--surface-elev:#262C38;--border:rgba(212,184,125,0.16);--border-strong:rgba(212,176,100,0.45);--ink:#F2ECE0;--ink-muted:#A19A8D;--brass:#D4AE5E;--brass-bright:#ECCB80;--brass-soft:rgba(212,174,94,0.14);--vermilion:#DD5C47;--cobalt:#4E8BBD;--verdigris:#44A38E;--shadow-soft:0 12px 34px rgba(0,0,0,0.42);--shadow-btn:0 1px 3px rgba(0,0,0,0.35);background:radial-gradient(ellipse at 20% 10%,rgba(212,174,94,0.06),transparent 52%),radial-gradient(ellipse at 85% 90%,rgba(78,139,189,0.05),transparent 48%),var(--bg);}.topbar{width:100%;max-width:820px;margin:0 auto;padding:14px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;}.brand-group{display:flex;align-items:center;gap:12px;min-width:0;}.wordmark{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.28rem;font-weight:700;letter-spacing:0.22em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap;}.wordmark-mark{color:var(--brass);display:inline-flex;align-items:center;}.atlas-trigger{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;white-space:nowrap;}.atlas-trigger:hover{border-color:var(--border-strong);background:var(--surface-elev);}.atlas-trigger:active{transform:translateY(1px);}.atlas-trigger .progress-tag{font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.72rem;color:var(--brass);padding-left:6px;border-left:1px solid var(--border);}.icon-group{display:flex;align-items:center;gap:6px;}.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:34px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.8rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.12s ease;}.icon-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.icon-btn:active:not(:disabled){transform:translateY(1px);}.bench{flex:1;width:100%;max-width:820px;margin:0 auto;padding:4px 16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}.level-header{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px;}.level-titles{min-width:0;}.level-name{margin:0;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:1.45rem;font-weight:600;letter-spacing:0.02em;line-height:1.18;color:var(--ink);}.turn-readout{display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-family:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;white-space:nowrap;flex-shrink:0;}.turn-solved-metrics{display:none;align-items:center;gap:10px;}.turn-solved-metrics.revealed{display:flex;}.turn-metric{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;}.turn-metric-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);}.turn-metric-val{font-size:0.92rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}.turn-divider{width:1px;height:22px;background:var(--border);}.par-star{color:var(--ink-muted);opacity:0.35;font-size:0.95rem;transition:color 0.25s ease,opacity 0.25s ease,transform 0.25s ease;}.par-star.earned{color:var(--brass-bright);opacity:1;transform:scale(1.1);}.board-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;padding:4px 0;}#vernier-canvas{display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;}.status-toast{min-height:22px;font-size:0.8rem;color:var(--brass);font-weight:500;text-align:center;opacity:0;transform:translateY(-2px);transition:opacity 0.2s ease,transform 0.2s ease;padding:0 10px;}.status-toast.visible{opacity:1;transform:translateY(0);}.solve-plaque{width:100%;max-width:520px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--surface-elev);box-shadow:var(--shadow-soft);display:none;align-items:center;justify-content:space-between;gap:14px;animation:plaqueIn 0.28s cubic-bezier(0.22,1,0.36,1);}.solve-plaque.visible{display:flex;}@keyframes plaqueIn{from{opacity:0;transform:translateY(8px) scale(0.985);}to{opacity:1;transform:translateY(0) scale(1);}}.solve-kicker{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.84rem;font-weight:700;letter-spacing:0.14em;color:var(--brass);}.solve-detail{font-size:0.82rem;color:var(--ink-muted);margin-top:2px;}.solve-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}.controls-bar{width:100%;max-width:540px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}.controls-group{display:flex;align-items:center;gap:6px;}.ctrl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:0.82rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-btn);transition:border-color 0.16s ease,background-color 0.16s ease,transform 0.1s ease,opacity 0.16s ease;}.ctrl-btn:hover:not(:disabled){border-color:var(--border-strong);background:var(--surface-elev);}.ctrl-btn:active:not(:disabled){transform:translateY(1px);}.ctrl-btn:disabled{opacity:0.42;cursor:not-allowed;}.ctrl-btn.primary{background:var(--brass);border-color:var(--brass);color:#FAF6EE;}.vernier-app[data-theme="dark"] .ctrl-btn.primary{color:#17140E;}.ctrl-btn.primary:hover:not(:disabled){background:var(--brass-bright);border-color:var(--brass-bright);}.kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.68rem;padding:1px 5px;border-radius:4px;background:var(--bg-subtle);color:var(--ink-muted);border:1px solid var(--border);}.hint-wrap{position:relative;display:inline-flex;}.hint-popover{position:absolute;bottom:calc(100% + 9px);right:0;width:252px;padding:9px 11px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface-elev);color:var(--ink);box-shadow:var(--shadow-soft);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity 0.16s ease,transform 0.16s ease;z-index:20;text-align:left;}.hint-popover::after{content:"";position:absolute;top:100%;right:26px;border-width:6px;border-style:solid;border-color:var(--border-strong) transparent transparent transparent;}.hint-wrap:hover .hint-popover:not(.hidden),.hint-wrap:focus-within .hint-popover:not(.hidden){opacity:1;transform:translateY(0);}.hint-popover-kicker{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.63rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:3px;}.hint-popover-note{font-size:0.78rem;line-height:1.38;color:var(--ink);}.hint-popover-sub{margin-top:5px;padding-top:5px;border-top:1px solid var(--border);font-size:0.69rem;color:var(--ink-muted);}.controls-hint{font-size:0.74rem;color:var(--ink-muted);text-align:center;margin-top:2px;opacity:0.85;}.hint-mobile{display:none;}.atelier-credit{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);text-align:center;opacity:0.72;margin-top:2px;}.modal-backdrop{position:fixed;inset:0;background:rgba(20,16,12,0.56);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40;}.modal-backdrop.open{display:flex;}.modal-panel{width:100%;max-width:640px;max-height:86vh;background:var(--surface-elev);border:1.5px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;overflow:hidden;animation:plaqueIn 0.2s ease-out;}.modal-head{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;}.modal-title{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.15rem;font-weight:700;letter-spacing:0.08em;}.modal-sub{font-size:0.76rem;color:var(--brass);font-family:"SF Mono",ui-monospace,Menlo,monospace;margin-top:2px;}.modal-body{padding:16px 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;}.atlas-chapter-head{margin-bottom:8px;}.atlas-chapter-title{display:flex;align-items:baseline;gap:8px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1rem;font-weight:700;}.atlas-roman{color:var(--brass);font-size:0.86rem;letter-spacing:0.1em;}.atlas-tagline{margin:2px 0 0;font-size:0.78rem;color:var(--ink-muted);}.atlas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.atlas-tile{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color 0.15s ease,transform 0.12s ease,background-color 0.15s ease;}.atlas-tile:hover{border-color:var(--border-strong);transform:translateY(-1px);}.atlas-tile.current{border-color:var(--brass-bright);box-shadow:0 0 0 1.5px var(--brass-bright) inset;}.atlas-tile.solved{border-color:rgba(39,112,96,0.45);}.atlas-tile.optimal{background:var(--brass-soft);border-color:var(--border-strong);}.atlas-tile-top{display:flex;align-items:center;justify-content:space-between;font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.72rem;color:var(--ink-muted);}.atlas-tile.optimal .atlas-tile-mark{color:var(--brass-bright);font-size:0.85rem;}.atlas-tile.solved .atlas-tile-mark{color:var(--verdigris);font-weight:700;}.atlas-tile-name{font-size:0.84rem;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.atlas-tile-par{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:0.7rem;color:var(--ink-muted);margin-top:2px;}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.guide-list.single{grid-template-columns:1fr;}.guide-item{display:flex;gap:11px;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);align-items:flex-start;}.guide-icon{flex-shrink:0;width:38px;height:38px;border-radius:8px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;}.guide-item h3{margin:0 0 3px;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:0.92rem;font-weight:700;}.guide-item p{margin:0;font-size:0.78rem;line-height:1.4;color:var(--ink-muted);}.guide-locked{font-size:0.76rem;color:var(--ink-muted);padding:9px 12px;border-radius:9px;border:1px dashed var(--border);text-align:center;opacity:0.85;}.guide-footnote{font-size:0.76rem;line-height:1.48;color:var(--ink-muted);padding:10px 12px;border-radius:9px;background:var(--brass-soft);border:1px solid var(--border-strong);}.guide-footnote-sep{height:1px;background:var(--border);margin:7px 0;}@media (max-width:600px){.topbar{padding:10px 12px 6px;}.wordmark{font-size:1.05rem;letter-spacing:0.16em;}.atlas-trigger .progress-tag{display:none;}.level-header{flex-direction:column;align-items:flex-start;gap:8px;}.level-name{font-size:1.24rem;}.turn-readout{align-self:flex-start;}.controls-bar{justify-content:center;}.kbd{display:none;}.hint-desktop{display:none;}.hint-mobile{display:inline;}.solve-plaque{flex-direction:column;align-items:flex-start;}.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.guide-list{grid-template-columns:1fr;}}</style>
 </head>
 <body>
   <div id="vernier-root" class="vernier-app" data-theme="light">
@@ -48,19 +48,25 @@
       <div class="level-header">
         <div class="level-titles">
           <h2 id="hud-level-name" class="level-name">First Turn</h2>
-          <p id="hud-subtitle" class="level-subtitle">Turn the brass pin to swing the arm into its recess.</p>
         </div>
-        <div class="turn-readout" aria-label="Turn count and exact optimal par">
+        <div class="turn-readout" aria-label="Turn count">
           <div class="turn-metric">
             <span class="turn-metric-label">Turns</span>
             <span id="hud-turns" class="turn-metric-val">0</span>
           </div>
-          <div class="turn-divider"></div>
-          <div class="turn-metric">
-            <span class="turn-metric-label">Optimal</span>
-            <span id="hud-par" class="turn-metric-val">1</span>
+          <div id="hud-solved-metrics" class="turn-solved-metrics">
+            <div class="turn-divider"></div>
+            <div class="turn-metric">
+              <span class="turn-metric-label">Best</span>
+              <span id="hud-best" class="turn-metric-val">—</span>
+            </div>
+            <div class="turn-divider"></div>
+            <div class="turn-metric">
+              <span class="turn-metric-label">Optimal</span>
+              <span id="hud-par" class="turn-metric-val">—</span>
+            </div>
+            <span id="hud-par-star" class="par-star" title="Exact Optimal Detent">★</span>
           </div>
-          <span id="hud-par-star" class="par-star" title="Exact Optimal Detent">★</span>
         </div>
       </div>
 
@@ -89,15 +95,22 @@
         <div class="controls-group">
           <button id="btn-undo" class="ctrl-btn" type="button" title="Undo (Z)">Undo <span class="kbd">Z</span></button>
           <button id="btn-reset" class="ctrl-btn" type="button" title="Reset (R)">Reset <span class="kbd">R</span></button>
-          <button id="btn-hint" class="ctrl-btn" type="button" title="Optimal Next Step Hint (H)">Hint <span class="kbd">H</span></button>
+          <div class="hint-wrap">
+            <button id="btn-hint" class="ctrl-btn" type="button" aria-describedby="hint-popover">Hint <span class="kbd">H</span></button>
+            <div id="hint-popover" class="hint-popover" role="tooltip">
+              <div class="hint-popover-kicker">Free Note</div>
+              <div id="hint-popover-note" class="hint-popover-note"></div>
+              <div class="hint-popover-sub">Click or press H for next turn</div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="controls-hint">
-        <span class="hint-desktop">Hover or tap any pin to preview its arc · Click ↺ / ↻ wings (or right-click for ↺) · Tab + Q/E for keyboard</span>
-        <span class="hint-mobile">Tap any pin to reveal ↺ / ↻ controls · Tap a ratchet to turn</span>
+        <span class="hint-desktop">Hover pin for ↺ / ↻ · Right-click ↺ · Tab + Q / E</span>
+        <span class="hint-mobile">Tap pin for ↺ / ↻ · Tap ratchet to turn</span>
       </div>
-      <footer class="atelier-credit">Designed &amp; built entirely by Antigravity</footer>
+      <footer class="atelier-credit">Crafted by Antigravity · Playtesting &amp; feedback by koktszfung</footer>
     </main>
 
     <!-- 30-Plate Atlas Modal -->
@@ -114,116 +127,25 @@
       </div>
     </div>
 
-    <!-- Field Guide Modal -->
+    <!-- Progressive Field Guide Modal -->
     <div id="modal-guide" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
       <div class="modal-panel">
         <div class="modal-head">
           <div>
-            <h2 id="guide-heading" class="modal-title">HOROLOGIST'S FIELD GUIDE</h2>
-            <div class="modal-sub">Exact Deterministic Pivot-Linkage Mechanics</div>
+            <h2 id="guide-heading" class="modal-title">FIELD GUIDE</h2>
+            <div id="guide-sub" class="modal-sub">Encountered Mechanisms</div>
           </div>
           <button class="icon-btn" type="button" data-close-modal aria-label="Close Guide">✕</button>
         </div>
-        <div class="modal-body">
-          <div class="guide-list">
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="9" fill="#C59E52" stroke="#7D5E26" stroke-width="1.6"/>
-                  <line x1="9" y1="14" x2="19" y2="14" stroke="#7D5E26" stroke-width="2"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Brass Arbor Pin</h3>
-                <p>Rotates the resting arm 90° CW or CCW around that square, sweeping a true circular arc clear of stoppers and other arms.</p>
-              </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="10" fill="#B8643E" stroke="#6E351B" stroke-width="1.6"/>
-                  <path d="M10 11 A5.5 5.5 0 1 1 11.5 18.5" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
-                  <polygon points="10.5,16.5 13.5,19.5 9.5,20.5" fill="#FFF"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Escapement Ratchet</h3>
-                <p>Serrated gears turn in one engraved direction only — copper ↻ clockwise or blued-steel ↺ counter-clockwise.</p>
-              </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <line x1="6" y1="6" x2="22" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
-                  <line x1="22" y1="6" x2="6" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
-                  <polygon points="14,5 17,9 22,10 19,14 22,18 17,19 14,23 11,19 6,18 9,14 6,10 11,9" fill="#E8CC88" stroke="#7D5E26" stroke-width="1.4"/>
-                  <circle cx="14" cy="14" r="3.2" fill="#FAF6EE" stroke="#7D5E26" stroke-width="1.2"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Vertex Crown</h3>
-                <p>Sits on a corner intersection. Locks and turns <strong>all</strong> touching pieces together — and is the only way to cross checkerboard parity!</p>
-              </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
-                  <line x1="5" y1="16" x2="23" y2="16" stroke="#C59E52" stroke-width="2"/>
-                  <circle cx="14" cy="14" r="5.5" fill="#FAF6EE" stroke="#B8643E" stroke-width="1.6"/>
-                  <path d="M11.8 11.8 L16.2 16.2 M16.2 11.8 L11.8 16.2" stroke="#6E351B" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Linked Conduits (= / ×)</h3>
-                <p>Gold rails (<strong>=</strong>) turn both pins the same way; copper crosses (<strong>×</strong>) turn them opposite — enabling mid-air scissors. Straddling both jams them.</p>
-              </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="8.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
-                  <polygon points="14,7.5 15.6,12.2 20.5,14 15.6,15.8 14,20.5 12.4,15.8 7.5,14 12.4,12.2" fill="#FFE8A3"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Keystone Star Jewel</h3>
-                <p>When an arm carries a gold 8-point star, its jewel must land directly on the matching engraved star socket in the recess.</p>
-              </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">
-                <svg width="26" height="26" viewBox="0 0 28 28">
-                  <rect x="6" y="6" width="16" height="16" rx="4" fill="#5B616C" stroke="#B7BDC8" stroke-width="1.6"/>
-                  <path d="M11 11 L17 17 M17 11 L11 17" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Slate Counterweight</h3>
-                <p>Brushed gunmetal arms have no target recess of their own — swing them aside or couple them to clear the mechanism.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="guide-footnote">
-            <strong>Live Exact Solver:</strong> Every plate in VERNIER is 100% deterministic with a mathematically proven optimal turn count. Press <strong>Hint (H)</strong> at any moment to compute the exact optimal next turn from your current board position.
-            <br /><br />
-            <strong>Colophon:</strong> VERNIER — its original pivot-linkage ruleset, exact BFS solver, 30 solver-audited plates, artwork, and procedural audio — was designed and built entirely by <strong>Antigravity</strong> (Google DeepMind).
-          </div>
-        </div>
+        <div id="guide-body" class="modal-body"></div>
       </div>
     </div>
   </div>
 
   <script>
 (function(){'use strict';
-const CHAPTERS=[{"id":1,"roman":"I","name":"The Arbor","tagline":"Pins, circular sweeps, keystones, and mechanical burrs."},{"id":2,"roman":"II","name":"The Escapement","tagline":"One-way ratchet gears and neutral slate counterweights."},{"id":3,"roman":"III","name":"The Crown","tagline":"Corner couplers that cross parity and turn pieces as one."},{"id":4,"roman":"IV","name":"The Linkage","tagline":"Parallel belts, counter-gears, straddle jams, and mid-air scissors."},{"id":5,"roman":"V","name":"Grand Complication","tagline":"Every horological movement united in six masterworks."}];
-const LEVELS=[{"id":"1-1","chapter":1,"indexInChapter":1,"name":"First Turn","subtitle":"Turn the brass pin to swing the arm into its recess.","par":1,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-2","chapter":1,"indexInChapter":2,"name":"The Detour","subtitle":"Every arm sweeps a true circular arc — stoppers guard the quadrant.","par":3,"rows":5,"cols":5,"walls":[[3,3]],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-3","chapter":1,"indexInChapter":3,"name":"Cartwheel","subtitle":"Step from one pin to the next to walk across the plate.","par":4,"rows":5,"cols":7,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,4],[3,4],[4,4]]}}]},{"id":"1-4","chapter":1,"indexInChapter":4,"name":"Keystone","subtitle":"Match the gold star jewel to its engraved socket.","par":4,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,3]}}]},{"id":"1-5","chapter":1,"indexInChapter":5,"name":"Two Hands","subtitle":"Clear one arm aside so the other can complete its sweep.","par":8,"rows":5,"cols":6,"walls":[[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[1,2]],"target":{"cells":[[3,0],[2,0],[2,1]]}},{"color":"cobalt","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[2,3],[2,4]]}}]},{"id":"1-6","chapter":1,"indexInChapter":6,"name":"The Exchange","subtitle":"Trade places across the five-pin cross.","par":14,"rows":5,"cols":5,"walls":[[0,2],[4,2]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":3},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[2,3],[1,3]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[1,1]],"jewelCell":[2,1]}}]},{"id":"2-1","chapter":2,"indexInChapter":1,"name":"One Way","subtitle":"Serrated ratchet pins turn in their engraved direction only.","par":3,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,2],[2,1],[2,0]]}}]},{"id":"2-2","chapter":2,"indexInChapter":2,"name":"The Valve","subtitle":"Step onto the ratchet knowing you cannot wind back.","par":4,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[0,1]],"target":{"cells":[[4,3],[3,3],[2,3]]}}]},{"id":"2-3","chapter":2,"indexInChapter":3,"name":"Counter-Tick","subtitle":"Three clockwise ticks, then three counter-clockwise.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":2,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[3,2],[4,2]],"target":{"cells":[[0,4],[1,4],[2,4]],"jewelCell":[0,4]}}]},{"id":"2-4","chapter":2,"indexInChapter":4,"name":"Polar Ratchet","subtitle":"Invert the keystone without reversing the arbor.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,4],[2,3],[2,2]],"jewelCell":[2,4]}}]},{"id":"2-5","chapter":2,"indexInChapter":5,"name":"Slate Tumbler","subtitle":"Slate pieces have no recess — move them aside to open the path.","par":9,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"both"},{"kind":"cell","r":3,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"slate","cells":[[2,3],[3,3],[2,2]],"target":null}]},{"id":"2-6","chapter":2,"indexInChapter":6,"name":"Perpetual Motion","subtitle":"Two hands threaded between opposing escapements.","par":10,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"both"},{"kind":"cell","r":2,"c":4,"dir":"ccw"},{"kind":"cell","r":1,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[2,0]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[1,3],[1,2]],"jewelCell":[1,3]}}]},{"id":"3-1","chapter":3,"indexInChapter":1,"name":"Off By One","subtitle":"Corner crowns turn every touching piece and cross the checkerboard.","par":2,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[1,2]],"target":{"cells":[[2,3],[2,2]],"jewelCell":[2,3]}}]},{"id":"3-2","chapter":3,"indexInChapter":2,"name":"Tandem","subtitle":"Every piece kissing a crown locks together and swings as one.","par":5,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[1,1],[2,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,2],[2,3]],"target":{"cells":[[1,1],[1,0]]}}]},{"id":"3-3","chapter":3,"indexInChapter":3,"name":"Uncouple","subtitle":"Peel one piece off the crown before swinging the other.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":3,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[3,1],[3,2]],"target":{"cells":[[3,1],[3,0]],"jewelCell":[3,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4],[2,4]],"target":{"cells":[[1,1],[2,1],[2,2]],"jewelCell":[1,1]}}]},{"id":"3-4","chapter":3,"indexInChapter":4,"name":"The Hitchhiker","subtitle":"The lone cobalt tile has no pin — escort it across twin crowns.","par":11,"rows":5,"cols":6,"walls":[[0,3],[4,2]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":3},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[2,2],[1,2]],"target":{"cells":[[1,2],[0,2],[0,1]]}},{"color":"cobalt","cells":[[1,3]],"target":{"cells":[[2,3]]}}]},{"id":"3-5","chapter":3,"indexInChapter":5,"name":"Parity Exchange","subtitle":"Swap across opposite squares of the watch plate.","par":11,"rows":5,"cols":6,"walls":[[0,2],[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[2,1]],"jewelCell":[3,1]}}]},{"id":"3-6","chapter":3,"indexInChapter":6,"name":"The Sovereign","subtitle":"Twin crowns and a slate tumbler guard the central seat.","par":11,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"vertex","r":3,"c":3},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,2],[3,2]],"jewelCell":[2,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,3],[3,3]],"jewelCell":[2,3]}},{"color":"slate","cells":[[2,3],[1,3]],"target":null}]},{"id":"4-1","chapter":4,"indexInChapter":1,"name":"Synchrony","subtitle":"Gold rails (=) turn both linked pins together — step off to spin free.","par":5,"rows":5,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[3,4]]}}]},{"id":"4-2","chapter":4,"indexInChapter":2,"name":"Counter-Gear","subtitle":"Copper cross-links (×) spin their twin in the opposite direction.","par":6,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"4-3","chapter":4,"indexInChapter":3,"name":"The Intermesh","subtitle":"Neither arm can clear the other alone — turn them as one.","par":4,"rows":6,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[3,1],[4,1]],"jewelCell":[2,1]}},{"color":"cobalt","cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[2,4],[1,4],[3,4],[1,5]]}}]},{"id":"4-4","chapter":4,"indexInChapter":4,"name":"Unjam","subtitle":"A single piece straddling both linked pins locks them solid.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":3,"linkGroup":1,"linkSign":1},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3],[1,2]],"target":{"cells":[[0,1],[1,1],[2,1],[1,2]],"jewelCell":[0,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4]],"target":{"cells":[[2,2],[2,3]],"jewelCell":[2,2]}}]},{"id":"4-5","chapter":4,"indexInChapter":5,"name":"Ghost Spin","subtitle":"Time your decoupling so each empty turn sets up the next.","par":6,"rows":6,"cols":6,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1],[3,2]],"target":{"cells":[[1,0],[2,0],[2,1]],"jewelCell":[1,0]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"4-6","chapter":4,"indexInChapter":6,"name":"Twin Escapement","subtitle":"Scissor through the center, then hand cobalt to the outer pin.","par":7,"rows":6,"cols":7,"walls":[[1,2],[4,4]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1},{"kind":"cell","r":2,"c":5}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[1,5],[0,5],[2,5],[0,6]],"jewelCell":[1,5]}}]},{"id":"5-1","chapter":5,"indexInChapter":1,"name":"Crown & Link","subtitle":"Bridge parity with the crown while respecting the linked rails.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[2,4]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}}]},{"id":"5-2","chapter":5,"indexInChapter":2,"name":"Mirror Caliper","subtitle":"Counter-gears and opposing ratchets lock both keystones.","par":9,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,0],[3,1]],"jewelCell":[3,0]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}}]},{"id":"5-3","chapter":5,"indexInChapter":3,"name":"Threefold","subtitle":"Three enameled hands, one crown, two ratchets — a single exact path.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":2,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":4,"c":3,"dir":"ccw"},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[1,2],[2,2]],"target":{"cells":[[4,3],[4,2]]}},{"color":"cobalt","cells":[[4,3],[3,3]],"target":{"cells":[[1,2],[1,3]]}},{"color":"verdigris","cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[3,2]]}}]},{"id":"5-4","chapter":5,"indexInChapter":4,"name":"The Tumbler","subtitle":"Guide vermilion past a heavy slate counterweight and twin ratchets.","par":12,"rows":6,"cols":6,"walls":[[1,4]],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4,"dir":"ccw"},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"slate","cells":[[3,4],[3,3],[2,3]],"target":null}]},{"id":"5-5","chapter":5,"indexInChapter":5,"name":"The Horologist","subtitle":"Cross-link, crown, ratchet, and slate counterweight in concert.","par":13,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":1,"c":1,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[2,2]],"target":null}]},{"id":"5-6","chapter":5,"indexInChapter":6,"name":"Vernier","subtitle":"The grand complication — every discipline turned to its exact detent.","par":18,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":4,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":3,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[2,1],[2,2]],"target":{"cells":[[2,2],[2,1],[3,1]],"jewelCell":[2,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[4,4],[3,4],[3,3]],"target":{"cells":[[5,5],[4,5],[4,4]],"jewelCell":[5,5]}},{"color":"verdigris","cells":[[2,3],[1,3]],"target":{"cells":[[1,1],[1,2]]}}]}];
+const CHAPTERS=[{"id":1,"roman":"I","name":"The Arbor"},{"id":2,"roman":"II","name":"The Escapement"},{"id":3,"roman":"III","name":"The Crown"},{"id":4,"roman":"IV","name":"The Linkage"},{"id":5,"roman":"V","name":"Grand Complication"}];
+const LEVELS=[{"id":"1-1","chapter":1,"indexInChapter":1,"name":"First Turn","subtitle":"Arms pivot 90° around brass pins into matching recesses.","par":1,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-2","chapter":1,"indexInChapter":2,"name":"The Detour","subtitle":"Rotating arms sweep a full circular arc — stoppers guard the quadrant.","par":3,"rows":5,"cols":5,"walls":[[3,3]],"pivots":[{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[3,2],[4,2]]}}]},{"id":"1-3","chapter":1,"indexInChapter":3,"name":"Cartwheel","subtitle":"Hand the arm from one pin to the next.","par":4,"rows":5,"cols":7,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,4],[3,4],[4,4]]}}]},{"id":"1-4","chapter":1,"indexInChapter":4,"name":"Keystone","subtitle":"The gold star jewel must land on its engraved star socket.","par":4,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,3]}}]},{"id":"1-5","chapter":1,"indexInChapter":5,"name":"Two Hands","subtitle":"Swing one arm aside to clear the other’s sweep.","par":8,"rows":5,"cols":6,"walls":[[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[1,2]],"target":{"cells":[[3,0],[2,0],[2,1]]}},{"color":"cobalt","cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,2],[2,3],[2,4]]}}]},{"id":"1-6","chapter":1,"indexInChapter":6,"name":"The Exchange","subtitle":"Use the side alcoves so both arms can pass across the cross.","par":14,"rows":5,"cols":5,"walls":[[0,2],[4,2]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"cell","r":2,"c":2},{"kind":"cell","r":2,"c":3},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[2,3],[1,3]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[1,1]],"jewelCell":[2,1]}}]},{"id":"2-1","chapter":2,"indexInChapter":1,"name":"One Way","subtitle":"Serrated ratchets turn in their engraved direction only.","par":3,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,2],[1,2],[0,2]],"target":{"cells":[[2,2],[2,1],[2,0]]}}]},{"id":"2-2","chapter":2,"indexInChapter":2,"name":"The Valve","subtitle":"Step onto the one-way ratchet from the right approach.","par":4,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1],[0,1]],"target":{"cells":[[4,3],[3,3],[2,3]]}}]},{"id":"2-3","chapter":2,"indexInChapter":3,"name":"Counter-Tick","subtitle":"Chain opposing ratchets across the center.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":2,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[3,2],[4,2]],"target":{"cells":[[0,4],[1,4],[2,4]],"jewelCell":[0,4]}}]},{"id":"2-4","chapter":2,"indexInChapter":4,"name":"Polar Ratchet","subtitle":"Step off the ratchet to reverse the keystone.","par":6,"rows":5,"cols":7,"walls":[],"pivots":[{"kind":"cell","r":2,"c":2,"dir":"cw"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,2],[2,3],[2,4]],"target":{"cells":[[2,4],[2,3],[2,2]],"jewelCell":[2,4]}}]},{"id":"2-5","chapter":2,"indexInChapter":5,"name":"Slate Tumbler","subtitle":"Slate arms have no recess — clear them out of the way.","par":9,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"both"},{"kind":"cell","r":3,"c":3,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"slate","cells":[[2,3],[3,3],[2,2]],"target":null}]},{"id":"2-6","chapter":2,"indexInChapter":6,"name":"Perpetual Motion","subtitle":"Tuck one arm into an alcove so both can swap through the opposing ratchets.","par":11,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":2,"dir":"both"},{"kind":"cell","r":2,"c":3,"dir":"ccw"},{"kind":"cell","r":1,"c":2,"dir":"both"},{"kind":"cell","r":3,"c":2,"dir":"both"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[1,2],[1,3]],"jewelCell":[1,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,3],[1,3]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}}]},{"id":"3-1","chapter":3,"indexInChapter":1,"name":"Off By One","subtitle":"Corner crowns shift arms across checkerboard parity.","par":2,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[1,2]],"target":{"cells":[[2,3],[2,2]],"jewelCell":[2,3]}}]},{"id":"3-2","chapter":3,"indexInChapter":2,"name":"Tandem","subtitle":"Every arm touching a crown locks and rotates as one.","par":5,"rows":5,"cols":5,"walls":[],"pivots":[{"kind":"vertex","r":1,"c":1},{"kind":"cell","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[1,1],[2,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,2],[2,3]],"target":{"cells":[[1,1],[1,0]]}}]},{"id":"3-3","chapter":3,"indexInChapter":3,"name":"Uncouple","subtitle":"Peel one arm off the crown before swinging the other.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":3,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[3,1],[3,2]],"target":{"cells":[[3,1],[3,0]],"jewelCell":[3,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4],[2,4]],"target":{"cells":[[1,1],[2,1],[2,2]],"jewelCell":[1,1]}}]},{"id":"3-4","chapter":3,"indexInChapter":4,"name":"The Hitchhiker","subtitle":"Pass the lone cobalt tile between both crowns while steering vermilion.","par":8,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":3}],"pieces":[{"color":"vermilion","cells":[[2,1],[2,2],[1,2]],"target":{"cells":[[3,0],[3,1],[2,1]]}},{"color":"cobalt","cells":[[1,3]],"target":{"cells":[[2,4]]}}]},{"id":"3-5","chapter":3,"indexInChapter":5,"name":"Parity Exchange","subtitle":"Trade sides across both crowns to match each jewel’s parity.","par":11,"rows":5,"cols":6,"walls":[[0,2],[4,3]],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":1,"c":2},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[2,1]],"jewelCell":[3,1]}}]},{"id":"3-6","chapter":3,"indexInChapter":6,"name":"The Sovereign","subtitle":"Peel the slate counterweight aside while trading pieces across twin crowns.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1},{"kind":"vertex","r":2,"c":2},{"kind":"vertex","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[4,2],[3,2]],"jewelCell":[4,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[1,3]],"target":null}]},{"id":"4-1","chapter":4,"indexInChapter":1,"name":"Synchrony","subtitle":"Gold rails (=) turn both linked pins together — step off to spin free.","par":5,"rows":5,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","cells":[[2,1],[1,1]],"target":{"cells":[[2,1],[2,2]]}},{"color":"cobalt","cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[3,4]]}}]},{"id":"4-2","chapter":4,"indexInChapter":2,"name":"Counter-Gear","subtitle":"Copper cross-links (×) spin their twin in the opposite direction.","par":6,"rows":5,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,1],[2,2]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"4-3","chapter":4,"indexInChapter":3,"name":"The Intermesh","subtitle":"Neither arm clears alone — swing both in lockstep.","par":4,"rows":6,"cols":6,"walls":[[1,2]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[3,1],[4,1]],"jewelCell":[2,1]}},{"color":"cobalt","cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[2,4],[1,4],[3,4],[1,5]]}}]},{"id":"4-4","chapter":4,"indexInChapter":4,"name":"Unjam","subtitle":"One arm straddling both linked pins locks them solid.","par":5,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":3,"linkGroup":1,"linkSign":1},{"kind":"cell","r":1,"c":2},{"kind":"cell","r":3,"c":3}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3],[1,2]],"target":{"cells":[[0,1],[1,1],[2,1],[1,2]],"jewelCell":[0,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,4]],"target":{"cells":[[2,2],[2,3]],"jewelCell":[2,2]}}]},{"id":"4-5","chapter":4,"indexInChapter":5,"name":"Twin Escapement","subtitle":"Scissor through the center, then hand cobalt to the outer pin.","par":7,"rows":6,"cols":7,"walls":[[1,2],[4,4]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":4,"c":1},{"kind":"cell","r":2,"c":5}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[2,3]],"target":{"cells":[[2,1],[2,2],[2,3]],"jewelCell":[2,1]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4],[1,4],[3,3]],"target":{"cells":[[1,5],[0,5],[2,5],[0,6]],"jewelCell":[1,5]}}]},{"id":"4-6","chapter":4,"indexInChapter":6,"name":"Ghost Spin","subtitle":"Decouple so each empty linked spin sets up the next return.","par":6,"rows":6,"cols":6,"walls":[[1,3]],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":2,"c":4,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4},{"kind":"cell","r":3,"c":1}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[3,1],[3,2]],"target":{"cells":[[1,0],[2,0],[2,1]],"jewelCell":[1,0]}},{"color":"cobalt","jewelIndex":0,"cells":[[2,4],[3,4]],"target":{"cells":[[2,4],[1,4]],"jewelCell":[2,4]}}]},{"id":"5-1","chapter":5,"indexInChapter":1,"name":"Mirror Caliper","subtitle":"Use the opposing ratchets to slip off the cross-link and re-index.","par":9,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":3,"linkGroup":1,"linkSign":-1},{"kind":"cell","r":3,"c":1,"dir":"cw"},{"kind":"cell","r":2,"c":3,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2],[3,1]],"target":{"cells":[[3,2],[3,1],[2,2]],"jewelCell":[3,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,3],[3,2],[2,3]],"target":{"cells":[[3,3],[3,4],[4,3]],"jewelCell":[3,3]}}]},{"id":"5-2","chapter":5,"indexInChapter":2,"name":"Crown & Link","subtitle":"Cross parity on the crown while respecting the linked rails.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[2,3],[2,4]],"jewelCell":[2,3]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[2,4]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}}]},{"id":"5-3","chapter":5,"indexInChapter":3,"name":"Threefold","subtitle":"Sequence all three arms through the single central crown.","par":10,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":2,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":4,"c":3,"dir":"ccw"},{"kind":"cell","r":2,"c":4}],"pieces":[{"color":"vermilion","cells":[[1,2],[2,2]],"target":{"cells":[[4,3],[4,2]]}},{"color":"cobalt","cells":[[4,3],[3,3]],"target":{"cells":[[1,2],[1,3]]}},{"color":"verdigris","cells":[[2,4],[2,3]],"target":{"cells":[[3,1],[3,2]]}}]},{"id":"5-4","chapter":5,"indexInChapter":4,"name":"The Horologist","subtitle":"Coordinate cross-link, crown, ratchet, and slate counterweight.","par":13,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":2,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":3,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":1,"c":1,"dir":"cw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[1,1]],"target":{"cells":[[3,4],[4,4]],"jewelCell":[3,4]}},{"color":"cobalt","jewelIndex":0,"cells":[[3,4],[3,3]],"target":{"cells":[[2,1],[3,1]],"jewelCell":[2,1]}},{"color":"slate","cells":[[2,3],[2,2]],"target":null}]},{"id":"5-5","chapter":5,"indexInChapter":5,"name":"The Tumbler","subtitle":"Clear the slate counterweight before threading the twin ratchets.","par":12,"rows":6,"cols":6,"walls":[[1,4]],"pivots":[{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":3,"c":4,"dir":"ccw"},{"kind":"cell","r":3,"c":2}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[2,1],[2,2]],"target":{"cells":[[3,4],[2,4]],"jewelCell":[3,4]}},{"color":"slate","cells":[[3,4],[3,3],[2,3]],"target":null}]},{"id":"5-6","chapter":5,"indexInChapter":6,"name":"Vernier","subtitle":"Every mechanism in concert — unwind the ratchets before locking the crown.","par":18,"rows":6,"cols":6,"walls":[],"pivots":[{"kind":"cell","r":1,"c":1,"linkGroup":1,"linkSign":1},{"kind":"cell","r":4,"c":4,"linkGroup":1,"linkSign":-1},{"kind":"vertex","r":2,"c":2},{"kind":"cell","r":2,"c":1,"dir":"cw"},{"kind":"cell","r":3,"c":4,"dir":"ccw"}],"pieces":[{"color":"vermilion","jewelIndex":0,"cells":[[1,1],[2,1],[2,2]],"target":{"cells":[[2,2],[2,1],[3,1]],"jewelCell":[2,2]}},{"color":"cobalt","jewelIndex":0,"cells":[[4,4],[3,4],[3,3]],"target":{"cells":[[5,5],[4,5],[4,4]],"jewelCell":[5,5]}},{"color":"verdigris","cells":[[2,3],[1,3]],"target":{"cells":[[1,1],[1,2]]}}]}];
 const COLLISION_HALF_BOX = 0.45; // Cell center / bridge sweep clearance box half-size
 const PAIR_MIN_DIST = 0.76;      // Min Euclidean distance between simultaneously rotating distinct pieces
 const SWEEP_STEPS = 16;          // Exact deterministic sub-step count along 90° arc
@@ -812,8 +734,8 @@ light: {
 caseOuter: '#3B2F26',
 caseBevel: '#5C4938',
 caseBrass: '#C8A45D',
-plateBg: '#F1EBE0',
-plateChecker: '#EAE2D4',
+plateBg: '#F2ECE1',
+plateChecker: '#E5DCCB',
 plateInnerShadow: 'rgba(59, 47, 38, 0.14)',
 plateTick: 'rgba(92, 73, 56, 0.24)',
 plateLine: 'rgba(92, 73, 56, 0.08)',
@@ -851,8 +773,8 @@ dark: {
 caseOuter: '#14171D',
 caseBevel: '#272C36',
 caseBrass: '#C8A45D',
-plateBg: '#1F242D',
-plateChecker: '#242A35',
+plateBg: '#1E232C',
+plateChecker: '#272E3B',
 plateInnerShadow: 'rgba(0, 0, 0, 0.42)',
 plateTick: 'rgba(214, 195, 155, 0.22)',
 plateLine: 'rgba(214, 195, 155, 0.06)',
@@ -942,47 +864,111 @@ this.layout.originX + (gx + 0.5) * this.layout.cellSize,
 this.layout.originY + (gy + 0.5) * this.layout.cellSize,
 ];
 }
-getWingCenters(pivot) {
+getWingCenters(pivot, levelCtx = null) {
+const cs = this.layout.cellSize;
 const [cx, cy] = this.gridToScreen(pivot.px, pivot.py);
-const offset = Math.max(26, this.layout.cellSize * 0.48);
-const rad = Math.max(13, Math.min(18, this.layout.cellSize * 0.24));
-let leftX = cx - offset;
-let rightX = cx + offset;
-let wingY = cy - Math.min(14, this.layout.cellSize * 0.18);
-if (wingY < rad + 6) wingY = cy + Math.min(24, this.layout.cellSize * 0.34);
-if (leftX < rad + 4) leftX = rad + 4;
-if (rightX > this.layout.width - rad - 4) rightX = this.layout.width - rad - 4;
+const otherPivots = levelCtx
+? levelCtx.pivots.filter((q) => q.index !== pivot.index).map((q) => this.gridToScreen(q.px, q.py))
+: [];
+if (pivot.kind === 'vertex') {
+const rad = Math.max(10, Math.min(13.5, cs * 0.17));
+const dx = Math.max(rad + 5, cs * 0.305);
+const leftX = Math.max(rad + 3, cx - dx);
+const rightX = Math.min(this.layout.width - rad - 3, cx + dx);
 return {
-ccw: { x: leftX, y: wingY, r: rad },
-cw: { x: rightX, y: wingY, r: rad },
+ccw: { x: leftX, y: cy, r: rad },
+cw: { x: rightX, y: cy, r: rad },
+};
+}
+const rad = Math.max(10, Math.min(14.5, cs * 0.185));
+const archDx = Math.min(cs * 0.5 - rad - 1.5, cs * 0.275);
+const archDy = Math.min(cs * 0.5 - rad - 1.5, cs * 0.255);
+const horizDx = Math.min(cs * 0.5 - rad - 1, cs * 0.295);
+const candidates = [
+{ leftX: cx - archDx, rightX: cx + archDx, y: cy - archDy },
+{ leftX: cx - archDx, rightX: cx + archDx, y: cy + archDy },
+{ leftX: cx - horizDx, rightX: cx + horizDx, y: cy },
+];
+const scoreCandidate = (cand) => {
+if (
+cand.leftX < rad + 2 ||
+cand.rightX > this.layout.width - rad - 2 ||
+cand.y < rad + 2 ||
+cand.y > this.layout.height - rad - 2
+) {
+return -1;
+}
+if (otherPivots.length === 0) return Infinity;
+let minD = Infinity;
+for (const [ox, oy] of otherPivots) {
+const dL = Math.hypot(cand.leftX - ox, cand.y - oy);
+const dR = Math.hypot(cand.rightX - ox, cand.y - oy);
+if (dL < minD) minD = dL;
+if (dR < minD) minD = dR;
+}
+return minD;
+};
+let chosen = candidates[0];
+let bestScore = scoreCandidate(chosen);
+if (bestScore < cs * 0.44) {
+for (let i = 1; i < candidates.length; i++) {
+const s = scoreCandidate(candidates[i]);
+if (s > bestScore) {
+bestScore = s;
+chosen = candidates[i];
+}
+}
+}
+return {
+ccw: { x: chosen.leftX, y: chosen.y, r: rad },
+cw: { x: chosen.rightX, y: chosen.y, r: rad },
 };
 }
 hitTest(levelCtx, state, x, y, activePivotIdx) {
 const occ = buildOccupancyMap(state);
+const cs = this.layout.cellSize;
+const otherCoreR = Math.max(12, cs * 0.23);
+for (const p of levelCtx.pivots) {
+if (p.index === activePivotIdx) continue;
+const [px, py] = this.gridToScreen(p.px, p.py);
+if (Math.hypot(x - px, y - py) <= otherCoreR) {
+return { type: 'pivot', pivotIdx: p.index };
+}
+}
 if (activePivotIdx !== null && activePivotIdx !== undefined) {
 const p = levelCtx.pivots[activePivotIdx];
 if (p && p.dir === 'both' && isPivotEngaged(levelCtx, state, activePivotIdx, occ)) {
-const wings = this.getWingCenters(p);
-if (Math.hypot(x - wings.ccw.x, y - wings.ccw.y) <= wings.ccw.r + 5) {
+const wings = this.getWingCenters(p, levelCtx);
+if (Math.hypot(x - wings.ccw.x, y - wings.ccw.y) <= wings.ccw.r + 1.5) {
 return { type: 'wing', pivotIdx: activePivotIdx, turnDir: -1 };
 }
-if (Math.hypot(x - wings.cw.x, y - wings.cw.y) <= wings.cw.r + 5) {
+if (Math.hypot(x - wings.cw.x, y - wings.cw.y) <= wings.cw.r + 1.5) {
 return { type: 'wing', pivotIdx: activePivotIdx, turnDir: 1 };
 }
 }
 }
-const hitRadius = Math.max(18, this.layout.cellSize * 0.36);
-let best = null;
-let bestDist = hitRadius;
+const vertexHitR = Math.max(15, cs * 0.28);
+let bestVertex = null;
+let bestVertexDist = vertexHitR;
 for (const p of levelCtx.pivots) {
+if (p.kind !== 'vertex') continue;
 const [px, py] = this.gridToScreen(p.px, p.py);
 const d = Math.hypot(x - px, y - py);
-if (d < bestDist) {
-bestDist = d;
-best = { type: 'pivot', pivotIdx: p.index };
+if (d <= bestVertexDist) {
+bestVertexDist = d;
+bestVertex = { type: 'pivot', pivotIdx: p.index };
 }
 }
-return best;
+if (bestVertex) return bestVertex;
+const tileHalf = cs * 0.47;
+for (const p of levelCtx.pivots) {
+if (p.kind !== 'cell') continue;
+const [px, py] = this.gridToScreen(p.px, p.py);
+if (Math.abs(x - px) <= tileHalf && Math.abs(y - py) <= tileHalf) {
+return { type: 'pivot', pivotIdx: p.index };
+}
+}
+return null;
 }
 render(viewState) {
 const {
@@ -994,6 +980,7 @@ selectedPivot,
 previewDir,
 hintMove,
 solveCelebration,
+introHighlight,
 time,
 } = viewState;
 const g = this.ctx2d;
@@ -1044,14 +1031,14 @@ activeGroup !== null
 : levelCtx.pivots[anim.rotations.find((r) => levelCtx.pivots[r.pivotIdx].linkGroup !== null).pivotIdx].linkGroup;
 this._drawActiveLinkArc(g, pal, levelCtx, gid, time);
 }
-this._drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, time);
+this._drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, introHighlight, time);
 if (anim && anim.type === 'blocked' && anim.blockedAt) {
 this._drawBlockedSpark(g, pal, anim, cellSize);
 }
 if (!anim && activePivot != null) {
 const pv = levelCtx.pivots[activePivot];
 if (pv && pv.dir === 'both' && isPivotEngaged(levelCtx, state, activePivot, occ)) {
-this._drawWingHandles(g, pal, pv, previewDir, hintMove);
+this._drawWingHandles(g, pal, pv, levelCtx, previewDir, hintMove);
 }
 }
 if (solveCelebration > 0) {
@@ -1457,10 +1444,18 @@ if (pv && pv.kind === 'vertex') {
 g.beginPath();
 g.arc(pivX, pivY, cs * 0.72, 0, Math.PI * 2);
 g.strokeStyle = strokeCol;
-g.lineWidth = 1.4;
+g.lineWidth = 1.6;
 g.setLineDash([4, 4]);
 g.stroke();
 g.setLineDash([]);
+if (rot.pieceIndices.length > 1) {
+for (const pIdx of rot.pieceIndices) {
+this._traceUnifiedPolyominoPath(g, state[pIdx], cs, cs * 0.39, cs * 0.16);
+g.strokeStyle = pal.brassLight;
+g.lineWidth = 2.2;
+g.stroke();
+}
+}
 }
 for (const pIdx of rot.pieceIndices) {
 const cells = state[pIdx];
@@ -1520,13 +1515,20 @@ g.stroke();
 }
 g.restore();
 }
-_drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, time) {
+_drawPivots(g, pal, levelCtx, state, occ, activePivot, anim, hintMove, introHighlight, time) {
 const cs = this.layout.cellSize;
 for (const p of levelCtx.pivots) {
 const [cx, cy] = this.gridToScreen(p.px, p.py);
 const engaged = isPivotEngaged(levelCtx, state, p.index, occ);
 const isHovered = activePivot === p.index;
 const isHinted = hintMove && hintMove.pivotIdx === p.index;
+const isIntroFeature =
+introHighlight &&
+introHighlight.alpha > 0 &&
+((introHighlight.kind === 'ratchet' && p.dir !== 'both') ||
+(introHighlight.kind === 'vertex' && p.kind === 'vertex') ||
+(introHighlight.kind === 'link' && p.linkGroup !== null) ||
+(introHighlight.kind === 'arbor' && p.kind === 'cell' && p.dir === 'both' && p.linkGroup === null));
 let spinAngle = 0;
 if (anim) {
 const rot = anim.rotations.find((r) => r.pivotIdx === p.index);
@@ -1545,6 +1547,16 @@ spinAngle = myDir * (Math.PI / 2) * anim.easedProgress;
 }
 g.save();
 g.translate(cx, cy);
+if (isIntroFeature) {
+const wave = (time * 0.0014) % 1;
+g.beginPath();
+g.arc(0, 0, cs * (0.22 + 0.22 * wave), 0, Math.PI * 2);
+g.strokeStyle = pal.brassLight;
+g.lineWidth = 2.0 * (1 - wave * 0.6);
+g.globalAlpha = introHighlight.alpha * (1 - wave) * 0.85;
+g.stroke();
+g.globalAlpha = 1;
+}
 if (isHinted) {
 const pulse = 0.5 + 0.5 * Math.sin(time * 0.007);
 g.beginPath();
@@ -1598,7 +1610,7 @@ g.lineWidth = 1;
 g.stroke();
 g.restore();
 } else if (p.dir !== 'both') {
-const r = cs * (engaged ? 0.20 : 0.175);
+const r = cs * (engaged ? 0.215 : 0.185);
 const isCW = p.dir === 'cw';
 const toothCol = isCW ? pal.copperMid : pal.steelMid;
 const toothHi = isCW ? pal.copperLight : pal.steelLight;
@@ -1617,13 +1629,13 @@ g.lineWidth = 1.1;
 g.stroke();
 g.restore();
 g.beginPath();
-g.arc(0, 0, r * 0.68, 0, Math.PI * 2);
-g.fillStyle = engaged ? toothHi : toothCol;
+g.arc(0, 0, r * 0.73, 0, Math.PI * 2);
+g.fillStyle = engaged ? toothCol : toothLo;
 g.fill();
-g.strokeStyle = toothLo;
-g.lineWidth = 1;
+g.strokeStyle = toothHi;
+g.lineWidth = 1.15;
 g.stroke();
-this._drawCurvedArrowIcon(g, 0, 0, r * 0.41, isCW ? 1 : -1, '#FFFFFF', 1.8);
+this._drawCurvedArrowIcon(g, 0, 0, r * 0.40, isCW ? 1 : -1, '#FFFFFF', 1.85);
 } else {
 const r = cs * (engaged ? 0.17 : 0.145);
 if (p.linkGroup !== null) {
@@ -1777,8 +1789,8 @@ g.lineTo(mx + 3.8, my + 2.1);
 g.stroke();
 g.restore();
 }
-_drawWingHandles(g, pal, pivot, previewDir, hintMove) {
-const wings = this.getWingCenters(pivot);
+_drawWingHandles(g, pal, pivot, levelCtx, previewDir, hintMove) {
+const wings = this.getWingCenters(pivot, levelCtx);
 const items = [
 { dir: -1, pos: wings.ccw },
 { dir: 1, pos: wings.cw },
@@ -1787,25 +1799,25 @@ for (const it of items) {
 const isFocused = previewDir === it.dir;
 const isHintWing = hintMove && hintMove.pivotIdx === pivot.index && hintMove.turnDir === it.dir;
 g.save();
-g.shadowColor = 'rgba(0,0,0,0.28)';
-g.shadowBlur = isFocused ? 9 : 6;
-g.shadowOffsetY = 2;
+g.shadowColor = 'rgba(0,0,0,0.32)';
+g.shadowBlur = isFocused ? 8 : 5;
+g.shadowOffsetY = 1.8;
 g.beginPath();
 g.arc(it.pos.x, it.pos.y, it.pos.r, 0, Math.PI * 2);
 g.fillStyle = isHintWing ? pal.hintGlow : isFocused ? pal.wingBgHover : pal.wingBg;
 g.fill();
 g.shadowColor = 'transparent';
 g.strokeStyle = isHintWing ? '#FFF5D6' : isFocused ? pal.brassLight : pal.wingBorder;
-g.lineWidth = isFocused || isHintWing ? 2.2 : 1.5;
+g.lineWidth = isFocused || isHintWing ? 2.1 : 1.45;
 g.stroke();
 this._drawCurvedArrowIcon(
 g,
 it.pos.x,
 it.pos.y,
-it.pos.r * 0.48,
+it.pos.r * 0.44,
 it.dir,
 isHintWing ? '#2A1D08' : pal.wingText,
-2.0
+Math.max(1.75, it.pos.r * 0.145)
 );
 g.restore();
 }
@@ -2002,31 +2014,41 @@ g.fillStyle = color;
 g.lineWidth = lineWidth;
 g.lineCap = 'round';
 g.lineJoin = 'round';
-const startA = dir > 0 ? -Math.PI * 0.75 : -Math.PI * 0.25;
-const endA = dir > 0 ? Math.PI * 0.55 : -Math.PI * 1.55;
+const startA = dir > 0 ? Math.PI * 0.64 : Math.PI * 0.36;
+const endA = dir > 0 ? -Math.PI * 0.14 : Math.PI * 1.14;
 g.beginPath();
 g.arc(cx, cy, r, startA, endA, dir < 0);
 g.stroke();
-const tipX = cx + Math.cos(endA) * r;
-const tipY = cy + Math.sin(endA) * r;
-const tangA = endA + (dir > 0 ? Math.PI / 2 : -Math.PI / 2);
-const headLen = Math.max(3.6, r * 0.58);
+const bx = cx + Math.cos(endA) * r;
+const by = cy + Math.sin(endA) * r;
+const fwdA = endA + dir * (Math.PI / 2 + 0.18);
+const headLen = Math.max(5.0, r * 0.98);
+const headHalfW = Math.max(3.3, r * 0.68);
+const cosF = Math.cos(fwdA);
+const sinF = Math.sin(fwdA);
+const perpX = -sinF * headHalfW;
+const perpY = cosF * headHalfW;
+const tipX = bx + cosF * (headLen * 0.78);
+const tipY = by + sinF * (headLen * 0.78);
+const backX = bx - cosF * (headLen * 0.24);
+const backY = by - sinF * (headLen * 0.24);
 g.beginPath();
 g.moveTo(tipX, tipY);
-g.lineTo(
-tipX - Math.cos(tangA - 0.58) * headLen,
-tipY - Math.sin(tangA - 0.58) * headLen
-);
-g.lineTo(
-tipX - Math.cos(tangA + 0.58) * headLen,
-tipY - Math.sin(tangA + 0.58) * headLen
-);
+g.lineTo(backX + perpX, backY + perpY);
+g.lineTo(backX - perpX, backY - perpY);
 g.closePath();
 g.fill();
 g.restore();
 }
 }
 const STORAGE_KEY = 'vernier_horology_save_v1';
+const INTRO_MECHANIC_BY_LEVEL = {
+'1-1': 'arbor',
+'2-1': 'ratchet',
+'3-1': 'vertex',
+'4-1': 'link',
+'4-2': 'link',
+};
 class VernierApp {
 constructor(rootEl) {
 this.root = rootEl;
@@ -2034,7 +2056,7 @@ this.canvas = rootEl.querySelector('#vernier-canvas');
 this.stageEl = rootEl.querySelector('#board-stage');
 this.renderer = new VernierRenderer(this.canvas);
 this.audio = new HorologyAudio();
-this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n } }
+this.progress = this._loadProgress(); // { [levelId]: { solved: true, bestMoves: n }, _meta?: { maxReachedIdx } }
 this.currentIdx = this._getInitialLevelIndex();
 this.levelCtx = null;
 this.state = null;
@@ -2043,13 +2065,17 @@ this.moves = 0;
 this.solved = false;
 this.hoveredPivot = null;
 this.selectedPivot = null;
+this.selectionSource = null; // 'pointer' | 'touch' | 'keyboard' | 'hint' | null
+this.lastPointerPos = null;
 this.previewDir = 1; // +1 CW, -1 CCW
 this.hintMove = null;
 this.statusToast = '';
 this.toastTimer = null;
-this.anim = null; // { type: 'turn'|'blocked', startTime, duration, rotations, nextState, blockedAt, rawProgress, easedProgress }
+this.anim = null;
 this.solveCelebration = 0;
 this.solveStartTime = 0;
+this.introKind = null;
+this.introStartTime = 0;
 this.manualTheme = null;
 this._syncTheme();
 this._bindDOM();
@@ -2079,6 +2105,22 @@ _saveProgress() {
 try {
 window.localStorage.setItem(STORAGE_KEY, JSON.stringify(this.progress));
 } catch {
+}
+}
+_getMaxReachedIdx() {
+let maxIdx = this.progress._meta?.maxReachedIdx ?? 0;
+for (let i = 0; i < LEVELS.length; i++) {
+if (this.progress[LEVELS[i].id]?.solved && i > maxIdx) {
+maxIdx = i;
+}
+}
+return Math.max(maxIdx, this.currentIdx);
+}
+_recordReached(idx) {
+const prev = this.progress._meta?.maxReachedIdx ?? 0;
+if (idx > prev) {
+this.progress._meta = { ...(this.progress._meta || {}), maxReachedIdx: idx };
+this._saveProgress();
 }
 }
 _getInitialLevelIndex() {
@@ -2151,42 +2193,71 @@ if (e.target === el) this._closeModals();
 });
 });
 }
+_syncPointerHover(x, y) {
+if (this.solved || !this.levelCtx || !this.state) {
+this.hoveredPivot = null;
+this.selectedPivot = null;
+this.canvas.style.cursor = 'default';
+return;
+}
+const active = this.hoveredPivot ?? this.selectedPivot;
+const hit = this.renderer.hitTest(this.levelCtx, this.state, x, y, active);
+if (hit && hit.type === 'wing') {
+this.hoveredPivot = hit.pivotIdx;
+this.previewDir = hit.turnDir;
+this.selectionSource = 'pointer';
+this.introKind = null;
+this.canvas.style.cursor = 'pointer';
+} else if (hit && hit.type === 'pivot') {
+const pv = this.levelCtx.pivots[hit.pivotIdx];
+const engaged = isPivotEngaged(this.levelCtx, this.state, hit.pivotIdx);
+if (this.selectedPivot !== null && this.selectedPivot !== hit.pivotIdx) {
+this.selectedPivot = null;
+}
+this.hoveredPivot = hit.pivotIdx;
+this.selectionSource = 'pointer';
+if (engaged) {
+this.introKind = null;
+this.canvas.style.cursor = 'pointer';
+if (pv.dir === 'cw') this.previewDir = 1;
+else if (pv.dir === 'ccw') this.previewDir = -1;
+else {
+const [px] = this.renderer.gridToScreen(pv.px, pv.py);
+this.previewDir = x < px - 4 ? -1 : 1;
+}
+} else {
+this.selectedPivot = null;
+this.canvas.style.cursor = 'default';
+}
+} else {
+this.hoveredPivot = null;
+if (this.selectionSource !== 'keyboard') {
+this.selectedPivot = null;
+this.selectionSource = null;
+}
+this.canvas.style.cursor = 'default';
+}
+}
 _bindCanvasInput() {
 const getPos = (ev) => {
 const rect = this.canvas.getBoundingClientRect();
 return [ev.clientX - rect.left, ev.clientY - rect.top];
 };
 this.canvas.addEventListener('pointermove', (ev) => {
-if (this.anim) return;
+if (ev.pointerType === 'touch') return;
 const [x, y] = getPos(ev);
-const active = this.hoveredPivot ?? this.selectedPivot;
-const hit = this.renderer.hitTest(this.levelCtx, this.state, x, y, active);
-if (hit && hit.type === 'wing') {
-this.hoveredPivot = hit.pivotIdx;
-this.previewDir = hit.turnDir;
-this.canvas.style.cursor = 'pointer';
-} else if (hit && hit.type === 'pivot') {
-const pv = this.levelCtx.pivots[hit.pivotIdx];
-const engaged = isPivotEngaged(this.levelCtx, this.state, hit.pivotIdx);
-this.hoveredPivot = hit.pivotIdx;
-if (engaged) {
-this.canvas.style.cursor = 'pointer';
-if (pv.dir === 'cw') this.previewDir = 1;
-else if (pv.dir === 'ccw') this.previewDir = -1;
-else {
-const [px] = this.renderer.gridToScreen(pv.px, pv.py);
-this.previewDir = x < px - 6 ? -1 : 1;
-}
-} else {
-this.canvas.style.cursor = 'default';
-}
-} else {
-this.hoveredPivot = null;
-this.canvas.style.cursor = 'default';
-}
+this.lastPointerPos = [x, y];
+if (this.anim) return;
+this._syncPointerHover(x, y);
 });
-this.canvas.addEventListener('pointerleave', () => {
+this.canvas.addEventListener('pointerleave', (ev) => {
+if (ev.pointerType === 'touch') return;
+this.lastPointerPos = null;
 this.hoveredPivot = null;
+if (this.selectionSource !== 'keyboard') {
+this.selectedPivot = null;
+this.selectionSource = null;
+}
 this.canvas.style.cursor = 'default';
 });
 this.canvas.addEventListener('contextmenu', (ev) => {
@@ -2203,6 +2274,7 @@ this.hoveredPivot ?? this.selectedPivot
 if (hit) {
 const pv = this.levelCtx.pivots[hit.pivotIdx];
 const dir = pv.dir === 'cw' ? 1 : -1;
+this.selectionSource = 'pointer';
 this._attemptTurn(hit.pivotIdx, dir);
 }
 });
@@ -2211,14 +2283,19 @@ if (ev.button === 2) return; // handled by contextmenu
 if (this.anim || this.solved) return;
 const [x, y] = getPos(ev);
 const isTouch = ev.pointerType === 'touch';
+if (!isTouch) this.lastPointerPos = [x, y];
 const active = this.hoveredPivot ?? this.selectedPivot;
 const hit = this.renderer.hitTest(this.levelCtx, this.state, x, y, active);
 if (!hit) {
 this.selectedPivot = null;
+this.hoveredPivot = null;
+this.selectionSource = null;
 return;
 }
+this.introKind = null;
 if (hit.type === 'wing') {
 this.selectedPivot = hit.pivotIdx;
+this.selectionSource = isTouch ? 'touch' : 'pointer';
 this._attemptTurn(hit.pivotIdx, hit.turnDir);
 return;
 }
@@ -2226,9 +2303,11 @@ const pv = this.levelCtx.pivots[hit.pivotIdx];
 const engaged = isPivotEngaged(this.levelCtx, this.state, hit.pivotIdx);
 if (!engaged) {
 this.selectedPivot = null;
-this._showToast('No piece is resting on that pin.');
+this.selectionSource = null;
+this._showToast('No arm on that pin.');
 return;
 }
+this.selectionSource = isTouch ? 'touch' : 'pointer';
 if (pv.dir === 'cw') {
 this.selectedPivot = hit.pivotIdx;
 this._attemptTurn(hit.pivotIdx, 1);
@@ -2274,6 +2353,7 @@ const pIdx = this._ensureActivePivot();
 if (pIdx !== null) {
 ev.preventDefault();
 this.previewDir = 1;
+this.selectionSource = 'keyboard';
 this._attemptTurn(pIdx, 1);
 }
 } else if (key === 'q' || key === 'arrowleft' || key === 'a') {
@@ -2282,6 +2362,7 @@ const pIdx = this._ensureActivePivot();
 if (pIdx !== null) {
 ev.preventDefault();
 this.previewDir = -1;
+this.selectionSource = 'keyboard';
 this._attemptTurn(pIdx, -1);
 }
 } else if ((key === 'enter' || key === ' ') && this.solved) {
@@ -2298,6 +2379,7 @@ isPivotEngaged(this.levelCtx, this.state, p.index)
 );
 if (engaged) {
 this.selectedPivot = engaged.index;
+this.selectionSource = 'keyboard';
 return engaged.index;
 }
 return null;
@@ -2312,9 +2394,12 @@ const pos = engaged.indexOf(cur);
 const next = engaged[(pos + delta + engaged.length) % engaged.length];
 this.selectedPivot = next;
 this.hoveredPivot = null;
+this.selectionSource = 'keyboard';
+this.introKind = null;
 }
 _loadLevel(index) {
 this.currentIdx = Math.max(0, Math.min(LEVELS.length - 1, index));
+this._recordReached(this.currentIdx);
 const def = LEVELS[this.currentIdx];
 this.levelCtx = createLevelContext(def);
 this.state = cloneState(this.levelCtx.initialState);
@@ -2324,9 +2409,12 @@ this.solved = false;
 this.anim = null;
 this.hoveredPivot = null;
 this.selectedPivot = null;
+this.selectionSource = null;
 this.previewDir = 1;
 this.hintMove = null;
 this.solveCelebration = 0;
+this.introKind = INTRO_MECHANIC_BY_LEVEL[def.id] || null;
+this.introStartTime = performance.now();
 this._clearToast();
 this._closeModals();
 this._resizeCanvas();
@@ -2336,7 +2424,7 @@ _resizeCanvas() {
 if (!this.levelCtx || !this.stageEl) return;
 const rect = this.stageEl.getBoundingClientRect();
 const availW = Math.max(300, rect.width - 16);
-const availH = Math.max(300, Math.min(window.innerHeight - 250, 560));
+const availH = Math.max(280, Math.min(window.innerHeight - 260, 540));
 this.renderer.resize(this.levelCtx, availW, availH);
 }
 _attemptTurn(pivotIdx, turnDir) {
@@ -2353,6 +2441,7 @@ const nextAligned = this.levelCtx.piecesMeta.filter(
 this.history.push(cloneState(this.state));
 this.moves++;
 this.hintMove = null;
+this.introKind = null;
 this._clearToast();
 this.audio.playTurn({
 kind: pv.kind,
@@ -2379,19 +2468,15 @@ this._updateHUD();
 } else {
 this.audio.playBlocked(res.reason);
 if (res.reason === 'jammed') {
-this._showToast('Jammed — one piece straddles both linked pins.');
+this._showToast('Jammed — straddling both linked pins.');
 } else if (res.reason === 'ratchet') {
-this._showToast(
-pv.dir === 'cw'
-? 'Ratchet locked — turns clockwise (↻) only.'
-: 'Ratchet locked — turns counter-clockwise (↺) only.'
-);
+this._showToast(pv.dir === 'cw' ? 'Ratchet turns ↻ only.' : 'Ratchet turns ↺ only.');
 } else if (res.reason === 'wall') {
-this._showToast('Sweep blocked by a stopper.');
+this._showToast('Blocked by stopper.');
 } else if (res.reason === 'bounds') {
-this._showToast('Sweep blocked by the watch case rim.');
+this._showToast('Blocked by case rim.');
 } else if (res.reason === 'piece' || res.reason === 'pair_collision') {
-this._showToast('Sweep blocked by another arm.');
+this._showToast('Blocked by another arm.');
 }
 if (res.rotations && res.rotations.length > 0) {
 this.anim = {
@@ -2416,6 +2501,9 @@ this.solveCelebration = 0;
 this.hintMove = null;
 this._clearToast();
 this.audio.playUndo();
+if (this.lastPointerPos) {
+this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
+}
 this._updateHUD();
 }
 resetLevel() {
@@ -2429,6 +2517,13 @@ this.solveCelebration = 0;
 this.hintMove = null;
 this._clearToast();
 this.audio.playUndo();
+if (this.lastPointerPos) {
+this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
+} else if (this.selectionSource !== 'keyboard') {
+this.hoveredPivot = null;
+this.selectedPivot = null;
+this.selectionSource = null;
+}
 this._updateHUD();
 }
 requestHint() {
@@ -2439,6 +2534,7 @@ const next = res.solution[0];
 this.hintMove = next;
 this.selectedPivot = next.pivotIdx;
 this.hoveredPivot = null;
+this.selectionSource = 'hint';
 this.previewDir = next.turnDir;
 const pv = this.levelCtx.pivots[next.pivotIdx];
 const kindLabel =
@@ -2450,15 +2546,12 @@ pv.kind === 'vertex'
 ? 'ratchet'
 : 'pin';
 const dirLabel = next.turnDir === 1 ? 'clockwise (↻)' : 'counter-clockwise (↺)';
-this._showToast(
-`Hint (${res.optimalMoves} turn${res.optimalMoves === 1 ? '' : 's'} to solve): Turn the highlighted ${kindLabel} ${dirLabel}.`,
-6000
-);
+this._showToast(`Hint: Turn the highlighted ${kindLabel} ${dirLabel}.`, 5200);
 } else if (!res.solvable) {
-this._showToast('No path from this state — press Undo (Z) or Reset (R).', 4500);
+this._showToast('Dead end — press Undo (Z) or Reset (R).', 4200);
 }
 }
-_showToast(msg, ms = 2600) {
+_showToast(msg, ms = 2400) {
 this.statusToast = msg;
 const el = this.root.querySelector('#status-toast');
 if (el) {
@@ -2482,11 +2575,13 @@ this.solved = true;
 this.solveStartTime = performance.now();
 this.hoveredPivot = null;
 this.selectedPivot = null;
+this.selectionSource = null;
 this.hintMove = null;
 const id = this.levelCtx.id;
 const prev = this.progress[id];
 const bestMoves = prev ? Math.min(prev.bestMoves, this.moves) : this.moves;
 this.progress[id] = { solved: true, bestMoves };
+this._recordReached(Math.min(LEVELS.length - 1, this.currentIdx + 1));
 this._saveProgress();
 this._updateHUD();
 }
@@ -2505,6 +2600,13 @@ this.anim = null;
 if (isSolved(this.levelCtx, this.state)) {
 this._onLevelSolved();
 } else {
+if (this.lastPointerPos) {
+this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
+} else if (this.selectionSource === 'pointer') {
+this.hoveredPivot = null;
+this.selectedPivot = null;
+this.selectionSource = null;
+}
 this._updateHUD();
 }
 }
@@ -2513,11 +2615,28 @@ const wave = Math.sin(raw * Math.PI);
 this.anim.easedProgress = wave * this.anim.peakT;
 if (raw >= 1) {
 this.anim = null;
+if (this.lastPointerPos) {
+this._syncPointerHover(this.lastPointerPos[0], this.lastPointerPos[1]);
+} else if (this.selectionSource === 'pointer') {
+this.hoveredPivot = null;
+this.selectedPivot = null;
+this.selectionSource = null;
+}
 }
 }
 }
 if (this.solved) {
 this.solveCelebration = Math.min(1, (now - this.solveStartTime) / 1100);
+}
+let introHighlight = null;
+if (this.introKind && this.moves === 0 && !this.solved) {
+const age = now - this.introStartTime;
+if (age < 2800) {
+const alpha = age < 2000 ? 1 : Math.max(0, 1 - (age - 2000) / 800);
+introHighlight = { kind: this.introKind, alpha };
+} else {
+this.introKind = null;
+}
 }
 if (this.levelCtx && this.state) {
 this.renderer.render({
@@ -2529,6 +2648,7 @@ selectedPivot: this.selectedPivot,
 previewDir: this.previewDir,
 hintMove: this.hintMove,
 solveCelebration: this.solveCelebration,
+introHighlight,
 time: now,
 });
 }
@@ -2538,15 +2658,25 @@ const q = (sel) => this.root.querySelector(sel);
 const ch = CHAPTERS.find((c) => c.id === this.levelCtx.chapter);
 q('#hud-chapter-badge').textContent = `${ch.roman} · ${this.levelCtx.id}`;
 q('#hud-level-name').textContent = this.levelCtx.name;
-q('#hud-subtitle').textContent = this.levelCtx.subtitle;
 const solvedCount = LEVELS.filter((l) => this.progress[l.id]?.solved).length;
 q('#hud-progress-count').textContent = `${solvedCount}/${LEVELS.length}`;
-const best = this.progress[this.levelCtx.id];
-const isOptimalEarned = best && best.bestMoves <= this.levelCtx.par;
+const rec = this.progress[this.levelCtx.id];
+const hasSolved = Boolean(rec?.solved);
+const isOptimalEarned = hasSolved && rec.bestMoves <= this.levelCtx.par;
 q('#hud-turns').textContent = String(this.moves);
+const solvedMetrics = q('#hud-solved-metrics');
+solvedMetrics.classList.toggle('revealed', hasSolved);
+if (hasSolved) {
+q('#hud-best').textContent = String(rec.bestMoves);
 q('#hud-par').textContent = String(this.levelCtx.par);
-const starEl = q('#hud-par-star');
-starEl.classList.toggle('earned', Boolean(isOptimalEarned));
+}
+q('#hud-par-star').classList.toggle('earned', isOptimalEarned);
+const noteEl = q('#hint-popover-note');
+const popEl = q('#hint-popover');
+if (noteEl && popEl) {
+noteEl.textContent = this.levelCtx.subtitle || '';
+popEl.classList.toggle('hidden', this.solved || !this.levelCtx.subtitle);
+}
 q('#btn-undo').disabled = this.history.length === 0;
 q('#btn-reset').disabled = this.moves === 0 && !this.solved;
 q('#btn-hint').disabled = this.solved;
@@ -2563,7 +2693,7 @@ q('#solve-kicker').textContent = isFinal
 : 'MECHANISM ALIGNED';
 q('#solve-detail').textContent = exact
 ? `Solved in exact optimal ${this.moves} turn${this.moves === 1 ? '' : 's'}.`
-: `Solved in ${this.moves} turns (optimal is ${this.levelCtx.par}).`;
+: `Solved in ${this.moves} turns · Best ${rec.bestMoves} · Optimal ${this.levelCtx.par}.`;
 q('#btn-solve-next').textContent = isFinal ? 'View Atlas' : 'Next Plate →';
 plaque.classList.add('visible');
 } else {
@@ -2576,11 +2706,158 @@ if (which === 'atlas') {
 this._renderAtlas();
 this.root.querySelector('#modal-atlas').classList.add('open');
 } else if (which === 'guide') {
+this._renderGuide();
 this.root.querySelector('#modal-guide').classList.add('open');
 }
 }
 _closeModals() {
 this.root.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+}
+_getEncounteredMechanics() {
+const maxIdx = this._getMaxReachedIdx();
+const seen = {
+arbor: true,
+jewel: false,
+ratchet: false,
+slate: false,
+crown: false,
+linkSame: false,
+linkCross: false,
+};
+const inspectLevel = (lvl) => {
+if (lvl.pieces.some((p) => p.jewelIndex != null)) seen.jewel = true;
+if (lvl.pieces.some((p) => p.color === 'slate')) seen.slate = true;
+if (lvl.pivots.some((p) => p.dir && p.dir !== 'both')) seen.ratchet = true;
+if (lvl.pivots.some((p) => p.kind === 'vertex')) seen.crown = true;
+const groups = new Map();
+for (const p of lvl.pivots) {
+if (p.linkGroup != null) {
+if (!groups.has(p.linkGroup)) groups.set(p.linkGroup, []);
+groups.get(p.linkGroup).push(p);
+}
+}
+for (const pins of groups.values()) {
+if (pins.length >= 2) {
+if (pins[0].linkSign !== pins[1].linkSign) seen.linkCross = true;
+else seen.linkSame = true;
+}
+}
+};
+for (let i = 0; i <= maxIdx && i < LEVELS.length; i++) {
+inspectLevel(LEVELS[i]);
+}
+for (const lvl of LEVELS) {
+if (this.progress[lvl.id]?.solved) inspectLevel(lvl);
+}
+return seen;
+}
+_renderGuide() {
+const body = this.root.querySelector('#guide-body');
+const seen = this._getEncounteredMechanics();
+const entries = [
+{
+unlocked: true,
+title: 'Brass Pin',
+desc: 'Turns resting arm 90° along a clear circular arc.',
+svg: `<svg width="26" height="26" viewBox="0 0 28 28">
+<circle cx="14" cy="14" r="9" fill="#C59E52" stroke="#7D5E26" stroke-width="1.6"/>
+<line x1="9" y1="14" x2="19" y2="14" stroke="#7D5E26" stroke-width="2" stroke-linecap="round"/>
+</svg>`,
+},
+{
+unlocked: seen.jewel,
+title: 'Keystone Star',
+desc: 'Align the gold star onto its matching socket.',
+svg: `<svg width="26" height="26" viewBox="0 0 28 28">
+<circle cx="14" cy="14" r="8.5" fill="#7D5E26" stroke="#E8CC88" stroke-width="1.4"/>
+<polygon points="14,7.5 15.6,12.2 20.5,14 15.6,15.8 14,20.5 12.4,15.8 7.5,14 12.4,12.2" fill="#FFE8A3"/>
+</svg>`,
+},
+{
+unlocked: seen.ratchet,
+title: 'Ratchet (↻ / ↺)',
+desc: 'Turns in its engraved direction only.',
+svg: `<svg width="26" height="26" viewBox="0 0 28 28">
+<circle cx="14" cy="14" r="10" fill="#B8643E" stroke="#6E351B" stroke-width="1.6"/>
+<path d="M11.6 18.8 A5.4 5.4 0 1 1 18.8 11.7" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+<polygon points="21.4,15.6 21.1,9.5 15.8,12.8" fill="#FFF"/>
+</svg>`,
+},
+{
+unlocked: seen.slate,
+title: 'Slate Arm',
+desc: 'No target — counterweight or obstacle.',
+svg: `<svg width="26" height="26" viewBox="0 0 28 28">
+<rect x="6" y="6" width="16" height="16" rx="4" fill="#5B616C" stroke="#B7BDC8" stroke-width="1.6"/>
+<path d="M11 11 L17 17 M17 11 L11 17" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+</svg>`,
+},
+{
+unlocked: seen.crown,
+title: 'Vertex Crown',
+desc: 'Rotates all touching arms together around a corner.',
+svg: `<svg width="26" height="26" viewBox="0 0 28 28">
+<line x1="6" y1="6" x2="22" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="22" y1="6" x2="6" y2="22" stroke="#C59E52" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="14,5 17,9 22,10 19,14 22,18 17,19 14,23 11,19 6,18 9,14 6,10 11,9" fill="#E8CC88" stroke="#7D5E26" stroke-width="1.4"/>
+<circle cx="14" cy="14" r="3.2" fill="#FAF6EE" stroke="#7D5E26" stroke-width="1.2"/>
+</svg>`,
+},
+{
+unlocked: seen.linkSame || seen.linkCross,
+title: seen.linkCross ? 'Linked Pins (= / ×)' : 'Parallel Link (=)',
+desc: seen.linkCross
+? 'Turn pairs in unison (=) or opposite (×). Straddling jams.'
+: 'Turns linked pins in unison (=). Straddling jams.',
+svg: seen.linkCross
+? `<svg width="26" height="26" viewBox="0 0 28 28">
+<line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
+<line x1="5" y1="16" x2="23" y2="16" stroke="#C59E52" stroke-width="2"/>
+<circle cx="14" cy="14" r="5.5" fill="#FAF6EE" stroke="#B8643E" stroke-width="1.6"/>
+<path d="M11.8 11.8 L16.2 16.2 M16.2 11.8 L11.8 16.2" stroke="#6E351B" stroke-width="1.5"/>
+</svg>`
+: `<svg width="26" height="26" viewBox="0 0 28 28">
+<line x1="5" y1="12" x2="23" y2="12" stroke="#C59E52" stroke-width="2"/>
+<line x1="5" y1="16" x2="23" y2="16" stroke="#C59E52" stroke-width="2"/>
+<circle cx="14" cy="14" r="5.5" fill="#FAF6EE" stroke="#A67E33" stroke-width="1.6"/>
+<path d="M11 12.6 L17 12.6 M11 15.4 L17 15.4" stroke="#7D5E26" stroke-width="1.5"/>
+</svg>`,
+},
+];
+const unlockedItems = entries.filter((e) => e.unlocked);
+const remainingCount = entries.length - unlockedItems.length;
+const subEl = this.root.querySelector('#guide-sub');
+if (subEl) {
+subEl.textContent =
+remainingCount > 0
+? `${unlockedItems.length} of ${entries.length} mechanisms encountered`
+: 'All mechanisms unlocked';
+}
+const cardsHtml = unlockedItems
+.map(
+(item) => `
+<div class="guide-item">
+<div class="guide-icon">${item.svg}</div>
+<div>
+<h3>${item.title}</h3>
+<p>${item.desc}</p>
+</div>
+</div>`
+)
+.join('');
+const lockedHtml =
+remainingCount > 0
+? `<div class="guide-locked">${remainingCount} further mechanism${remainingCount === 1 ? '' : 's'} unlock${remainingCount === 1 ? 's' : ''} as you advance.</div>`
+: '';
+body.innerHTML = `
+<div class="guide-list${unlockedItems.length === 1 ? ' single' : ''}">${cardsHtml}</div>
+${lockedHtml}
+<div class="guide-footnote">
+<strong>Controls:</strong> Click ↺ / ↻ wings (or right-click ↺) · <strong>Tab + Q / E</strong> keyboard · <strong>Z</strong> Undo · <strong>R</strong> Reset · Hover <strong>Hint</strong> for a free note, or press <strong>H</strong> for the exact next turn.
+<div class="guide-footnote-sep"></div>
+<strong>Credits:</strong> Designed &amp; built by <strong>Antigravity</strong> (Google DeepMind) · Playtesting, UX critique &amp; pacing feedback by <strong>koktszfung</strong>.
+</div>
+`;
 }
 _renderAtlas() {
 const body = this.root.querySelector('#atlas-body');
@@ -2601,7 +2878,6 @@ head.innerHTML = `
 <span class="atlas-roman">${ch.roman}</span>
 <span>${ch.name}</span>
 </div>
-<p class="atlas-tagline">${ch.tagline}</p>
 `;
 sec.appendChild(head);
 const grid = document.createElement('div');
@@ -2624,7 +2900,7 @@ btn.innerHTML = `
 <span class="atlas-tile-mark">${isOpt ? '★' : rec?.solved ? '✓' : '·'}</span>
 </div>
 <div class="atlas-tile-name">${lvl.name}</div>
-<div class="atlas-tile-par">${rec?.solved ? `${rec.bestMoves}/${lvl.par}` : `par ${lvl.par}`}</div>
+<div class="atlas-tile-par">${rec?.solved ? `best ${rec.bestMoves} · opt ${lvl.par}` : '—'}</div>
 `;
 btn.addEventListener('click', () => this._loadLevel(globalIdx));
 grid.appendChild(btn);

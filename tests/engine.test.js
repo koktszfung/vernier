@@ -247,3 +247,70 @@ test('Full 30-level VERNIER campaign solves in exact declared par via step-by-st
     assert.equal(isSolved(ctx, state), true, `Level ${lvl.id} must end in solved state`);
   }
 });
+
+test('Wing handles stay strictly within cell tile bounds and clear of neighboring pivots across all 30 levels', async () => {
+  const { LEVELS } = await import('../src/levels.js');
+  const { VernierRenderer } = await import('../src/renderer.js');
+
+  const fakeCanvas = {
+    width: 0,
+    height: 0,
+    style: {},
+    getContext: () => ({ setTransform() {} }),
+  };
+  globalThis.window = globalThis.window || { devicePixelRatio: 1 };
+  const renderer = new VernierRenderer(fakeCanvas);
+
+  for (const lvl of LEVELS) {
+    const ctx = createLevelContext(lvl);
+    renderer.resize(ctx, 560, 520);
+    const cs = renderer.layout.cellSize;
+
+    for (const p of ctx.pivots) {
+      if (p.dir !== 'both') continue;
+      const wings = renderer.getWingCenters(p, ctx);
+      const [cx, cy] = renderer.gridToScreen(p.px, p.py);
+
+      if (p.kind === 'cell') {
+        // Wing buttons must never spill outside their own tile (±0.5 * cellSize)
+        for (const w of [wings.ccw, wings.cw]) {
+          assert.ok(
+            Math.abs(w.x - cx) + w.r <= cs * 0.505,
+            `${lvl.id} cell pivot #${p.index} wing X spills past tile boundary`
+          );
+          assert.ok(
+            Math.abs(w.y - cy) + w.r <= cs * 0.505,
+            `${lvl.id} cell pivot #${p.index} wing Y spills past tile boundary`
+          );
+        }
+      }
+
+      // Wing buttons must never overlap the core of any neighboring pivot
+      for (const q of ctx.pivots) {
+        if (q.index === p.index) continue;
+        const [qx, qy] = renderer.gridToScreen(q.px, q.py);
+        for (const w of [wings.ccw, wings.cw]) {
+          const dist = Math.hypot(w.x - qx, w.y - qy);
+          assert.ok(
+            dist >= w.r + cs * 0.14,
+            `${lvl.id} pivot #${p.index} wing overlaps neighbor #${q.index} (dist=${dist.toFixed(1)})`
+          );
+        }
+      }
+    }
+  }
+});
+
+test('Information-theoretic difficulty analyzer computes consistent metrics', async () => {
+  const { LEVELS } = await import('../src/levels.js');
+  const { analyzeDifficulty } = await import('../tools/audit.js');
+
+  const first = analyzeDifficulty(LEVELS[0]);
+  const finale = analyzeDifficulty(LEVELS[LEVELS.length - 1]);
+  assert.ok(first && finale);
+  assert.equal(first.par, LEVELS[0].par);
+  assert.equal(finale.par, LEVELS[LEVELS.length - 1].par);
+  assert.ok(finale.dScore > first.dScore * 5, 'Grand finale must score significantly harder than 1-1');
+  assert.ok(finale.nbSurprisal > first.nbSurprisal, 'Finale must have higher decision surprisal than 1-1');
+});
+
